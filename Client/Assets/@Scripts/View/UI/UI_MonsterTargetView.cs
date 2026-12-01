@@ -1,5 +1,6 @@
 using Incheol.Controller;
 using Incheol.Utils;
+using Incheol.View.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -18,6 +19,7 @@ public class UI_MonsterTargetView : MonoBehaviour
 
     private RemoteMonsterController targetMonster;
     private bool wasLiveTarget;
+    private UI_HpBarHitEffect hpHitEffect;
 
     public bool HasTarget => targetMonster != null;
 
@@ -82,6 +84,7 @@ public class UI_MonsterTargetView : MonoBehaviour
         {
             UnsubscribeTarget();
             targetMonster = _monster;
+            SkipHpHitEffect();
 
             if (targetMonster != null)
             {
@@ -129,8 +132,24 @@ public class UI_MonsterTargetView : MonoBehaviour
         }
     }
 
+    // 타겟 교체/표시 초기화로 체력바 값이 점프할 때는 피격 연출(잔상/플래시/흔들림)을 재생하지 않는다.
+    private void SkipHpHitEffect()
+    {
+        if (hpHitEffect == null && monsterHpBarSlider != null)
+        {
+            monsterHpBarSlider.TryGetComponent(out hpHitEffect);
+        }
+
+        if (hpHitEffect != null)
+        {
+            hpHitEffect.SkipNextChange();
+        }
+    }
+
     private void ResetDisplay()
     {
+        SkipHpHitEffect();
+
         if (monsterHpBarSlider != null)
         {
             monsterHpBarSlider.value = 0;

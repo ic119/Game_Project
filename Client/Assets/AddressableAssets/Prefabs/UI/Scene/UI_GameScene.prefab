@@ -783,6 +783,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7162431447847897498}
   - component: {fileID: 6490735949441082414}
+  - component: {fileID: 7152468148769719454}
   m_Layer: 5
   m_Name: HpBar
   m_TagString: Untagged
@@ -863,6 +864,27 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &7152468148769719454
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 504318620393290217}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b94d571bf6984d488310d561f463535, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.View.UI.UI_HpBarHitEffect
+  ghostColor: {r: 1, g: 0.92, b: 0.55, a: 0.95}
+  ghostHoldDuration: 0.3
+  ghostDrainSpeed: 1
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashDuration: 0.12
+  shakeDuration: 0.2
+  shakeMinAmplitude: 2
+  shakeMaxAmplitude: 8
+  maxShakeDropRatio: 0.2
 --- !u!1 &550455697665858758
 GameObject:
   m_ObjectHideFlags: 0
@@ -8145,6 +8167,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8071680502042315806}
   - component: {fileID: 4274161674760042386}
+  - component: {fileID: 8486371827039489828}
   m_Layer: 5
   m_Name: MonsterHpBar
   m_TagString: Untagged
@@ -8225,6 +8248,27 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8486371827039489828
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4984034009907326448}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b94d571bf6984d488310d561f463535, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.View.UI.UI_HpBarHitEffect
+  ghostColor: {r: 1, g: 0.92, b: 0.55, a: 0.95}
+  ghostHoldDuration: 0.3
+  ghostDrainSpeed: 1
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashDuration: 0.12
+  shakeDuration: 0.2
+  shakeMinAmplitude: 2
+  shakeMaxAmplitude: 8
+  maxShakeDropRatio: 0.2
 --- !u!1 &5097736837754087323
 GameObject:
   m_ObjectHideFlags: 0
