@@ -14,6 +14,15 @@ namespace MainServer.CharacterServer.Services
         // 이 값이 달라지면 밸런싱 문서의 DangerScore/ExpReward 역산이 전부 어긋난다.
         private const int DefaultStat = 10;
 
+        // 캐릭터 생성 시 장착된 상태로 지급하는 기본 장비 (ItemId, EquipSlot). ItemId/슬롯은 GameServer의
+        // Items/ItemDefinitions.json 정의(equipSlot)와 일치해야 한다 - 생성 시 ItemEquipSlotCatalog.CanEquip으로 검증한다.
+        private static readonly (string ItemId, string EquipSlot)[] StarterEquipment =
+        {
+            ("weapon_sword_bronze", "Weapon"), // 청동 검 (공격력 +5, 한손검 중 최저)
+            ("armor_body04", "Armor"),        // 천 갑옷
+            ("helmet_headarmor01", "Helmet"), // 가죽 투구
+        };
+
         private readonly AppDbContext _db;
 
         public CharacterService(AppDbContext db) => _db = db;
@@ -78,6 +87,23 @@ namespace MainServer.CharacterServer.Services
             };
 
             _db.Characters.Add(character);
+
+            // 기본 장비를 장착 상태로 함께 지급한다. Character 내비게이션으로 연결해 같은 SaveChangesAsync에서
+            // 캐릭터 Id가 채워진 뒤 함께 INSERT된다(슬롯이 모두 달라 (CharacterId, EquipSlot) 유니크 인덱스와 충돌하지 않는다).
+            foreach (var (itemId, equipSlot) in StarterEquipment)
+            {
+                if (!ItemEquipSlotCatalog.CanEquip(itemId, equipSlot))
+                    throw new InvalidOperationException($"기본 장비 정의가 잘못됐습니다: {itemId} -> {equipSlot}");
+
+                _db.CharacterItems.Add(new CharacterItem
+                {
+                    Character = character,
+                    ItemId = itemId,
+                    Quantity = 1,
+                    EquipSlot = equipSlot
+                });
+            }
+
             slot.CurrentCount++;
             await _db.SaveChangesAsync();
             await transaction.CommitAsync();
