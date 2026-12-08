@@ -56,6 +56,19 @@ namespace Incheol.Modules
         private bool keepLoadingBarAfterLoad;
 
         private const string loadingBarTitle = "게임 데이터를 불러오는 중...";
+
+        /// <summary>
+        /// 로딩바를 다음 씬에 넘기는 전환(_keepLoadingBar)에서 이 매니저가 채우는 최대 진행률(0~1).
+        /// 나머지 구간은 다음 씬(GameScene의 InitialLoadingTracker)이 맵/플레이어 생성, 서버 입장 단계로 이어 채운다.
+        /// 예전에는 프리로드만으로 100%를 채운 뒤 GameScene 초기화가 이어져, 100%인 채로 한참 멈춰 보였다.
+        /// </summary>
+        public const float HandoffProgress = 0.7f;
+
+        /// <summary>HandoffProgress 중 Addressable 프리로드가 차지하는 구간. 그 위(~HandoffProgress)는 대상 씬 로드 구간이다.</summary>
+        private const float HandoffPreloadProgress = 0.55f;
+
+        /// <summary>SetLoadProgress(0~100)를 로딩바(0~1)로 옮길 때 곱하는 상한. 로딩바를 넘기는 전환이면 HandoffPreloadProgress, 아니면 1.</summary>
+        private float preloadDisplayMax = 1.0f;
         #endregion
 
         #region Method
@@ -128,6 +141,7 @@ private async Awaitable SceneLoadAsync(Incheol.Models.SO.SceneDataModel _previou
             {
                 reportToLoadingBar = _showLoadingBar && GameManager.Instance != null;
                 keepLoadingBarAfterLoad = reportToLoadingBar && _keepLoadingBar;
+                preloadDisplayMax = keepLoadingBarAfterLoad ? HandoffPreloadProgress : 1.0f;
                 if (reportToLoadingBar)
                 {
                     GameManager.Instance.ShowLoadingBar();
@@ -174,8 +188,13 @@ private async Awaitable SceneLoadAsync(Incheol.Models.SO.SceneDataModel _previou
 
                 if (loadScenesAfterPreload)
                 {
-                    // 100%가 화면에 보이도록 잠깐 두었다가 씬을 로드한다.
-                    await Awaitable.WaitForSecondsAsync(0.2f);
+                    // 로딩바를 숨기는 전환은 100%가 화면에 보이도록 잠깐 두었다가 씬을 로드한다.
+                    // 다음 씬에 넘기는 전환은 아직 100%가 아니므로 기다리지 않고 바로 이어간다.
+                    if (!keepLoadingBarAfterLoad)
+                    {
+                        await Awaitable.WaitForSecondsAsync(0.2f);
+                    }
+
                     await LoadTargetScenesAsync(_target);
                 }
 
@@ -232,7 +251,7 @@ private async Awaitable SceneLoadAsync(Incheol.Models.SO.SceneDataModel _previou
 
             if (reportToLoadingBar)
             {
-                GameManager.Instance?.LoadingBarView?.UpdateProgress(_percent / 100.0f);
+                GameManager.Instance?.LoadingBarView?.UpdateProgress(_percent / 100.0f * preloadDisplayMax);
             }
         }
 
@@ -262,7 +281,7 @@ private async Awaitable SceneLoadAsync(Incheol.Models.SO.SceneDataModel _previou
         }
 
         /// <summary>
-        /// 프리로드가 모두 끝난 뒤에 대상 씬들을 순서대로 Additive 로드한다(진행률은 이미 100%).
+        /// 프리로드가 모두 끝난 뒤에 대상 씬들을 순서대로 Additive 로드한다.
         /// 한 씬이 실패해도 나머지 정리(이전 씬 언로드, 로딩바 처리)가 이어지도록 예외는 여기서 흡수한다.
         /// </summary>
         private async Awaitable LoadTargetScenesAsync(Incheol.Models.SO.SceneDataModel _target)
@@ -278,6 +297,18 @@ private async Awaitable SceneLoadAsync(Incheol.Models.SO.SceneDataModel _previou
                 {
                     DebugLogManager.GenerateErrorMessage<SceneLoadManager>($"대상 씬 로드 중 예외 발생 Scene : {sceneTargets[i]}, Exception : {exception}");
                 }
+
+                // 로딩바를 다음 씬에 넘기는 전환이면 씬 하나가 끝날 때마다 HandoffPreloadProgress~HandoffProgress 구간을 채운다.
+                if (reportToLoadingBar && keepLoadingBarAfterLoad)
+                {
+                    float sceneRatio = (float)(i + 1) / sceneTargets.Count;
+                    GameManager.Instance?.LoadingBarView?.UpdateProgress(Mathf.Lerp(HandoffPreloadProgress, HandoffProgress, sceneRatio));
+                }
+            }
+
+            if (reportToLoadingBar && keepLoadingBarAfterLoad)
+            {
+                GameManager.Instance?.LoadingBarView?.UpdateProgress(HandoffProgress);
             }
         }
 

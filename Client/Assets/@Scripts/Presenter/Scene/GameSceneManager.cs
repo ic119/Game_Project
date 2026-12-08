@@ -289,7 +289,8 @@ namespace Incheol.Presenter.Scene
                 return;
             }
 
-            loadingTracker.Report("맵과 UI를 구성하는 중...");
+            // 진행률 구간: SceneLoadManager가 HandoffProgress(70%)까지 채운 뒤 아래 단계들이 100%까지 이어 채운다.
+            loadingTracker.Report("맵과 UI를 구성하는 중...", 0.72f, 0.80f);
 
             foreach (AddressableAssetKey key in keys)
             {
@@ -389,7 +390,7 @@ namespace Incheol.Presenter.Scene
 
             ApplySelectedCharacterCustomization(_playerInstance);
 
-            loadingTracker.Report("캐릭터 정보를 불러오는 중...");
+            loadingTracker.Report("캐릭터 정보를 불러오는 중...", 0.82f, 0.88f);
         }
 
         private static Transform FindChildRecursive(Transform _root, string _name)
@@ -528,7 +529,7 @@ namespace Incheol.Presenter.Scene
                 Exp = spawnedPlayerModel != null ? spawnedPlayerModel.CurrentExp : 0
             };
 
-            loadingTracker.Report("게임 서버에 접속하는 중...");
+            loadingTracker.Report("게임 서버에 접속하는 중...", 0.90f, 0.97f);
 
             GameServerConnectManager.Instance.ConnectAndEnter(localInfo);
 
