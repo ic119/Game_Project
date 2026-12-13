@@ -1,5 +1,51 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &251945005629873173
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2362538308567698696}
+  - component: {fileID: 8205550681250636484}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn050
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2362538308567698696
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 251945005629873173}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -63.5, y: 0.024646305, z: 219.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8205550681250636484
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 251945005629873173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 3
+  interactRadius: 1.5
 --- !u!1 &372666185643888553
 GameObject:
   m_ObjectHideFlags: 0
@@ -48,6 +94,46 @@ Transform:
   - {fileID: 7033343936887025303}
   - {fileID: 2965295318823571098}
   - {fileID: 6506523573911117159}
+  - {fileID: 8159742296272590869}
+  - {fileID: 5960498583753188750}
+  - {fileID: 1878463162662891723}
+  - {fileID: 4345340695458059804}
+  - {fileID: 7798037607031396525}
+  - {fileID: 6344483781950932768}
+  - {fileID: 7760925465278017261}
+  - {fileID: 6259594776502038596}
+  - {fileID: 1079566728920217992}
+  - {fileID: 2109600018542293450}
+  - {fileID: 4684806093489640666}
+  - {fileID: 3877048378816545476}
+  - {fileID: 4605383084696184401}
+  - {fileID: 3380600601681691900}
+  - {fileID: 652704808426958092}
+  - {fileID: 4585282081665337337}
+  - {fileID: 309350739791481223}
+  - {fileID: 4613844405636723819}
+  - {fileID: 3571354727654213623}
+  - {fileID: 3217281906000959000}
+  - {fileID: 1067541651823831260}
+  - {fileID: 6731123559551483175}
+  - {fileID: 1617174953690353398}
+  - {fileID: 839015309647442397}
+  - {fileID: 3557371517230340766}
+  - {fileID: 4389436236600307925}
+  - {fileID: 7907089962305101116}
+  - {fileID: 2427742512794723386}
+  - {fileID: 347061000902153262}
+  - {fileID: 4051542762099825117}
+  - {fileID: 292479775245624810}
+  - {fileID: 2362538308567698696}
+  - {fileID: 4125787859277595996}
+  - {fileID: 1660769744973925997}
+  - {fileID: 8490562513044553416}
+  - {fileID: 3036206030193749007}
+  - {fileID: 7926746272142054176}
+  - {fileID: 835540632685349952}
+  - {fileID: 5871186236906782429}
+  - {fileID: 7286561928598834713}
   m_Father: {fileID: 6007807673566773243}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &9125251195966834727
@@ -64,17 +150,63 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Incheol.Controller.Interaction.TreasureChestSpawnPlan
   counts:
   - lootTableKey: 1
-    count: 3
+    count: 10
     respawnSeconds: 180
     despawnDelaySeconds: 20
   - lootTableKey: 2
-    count: 1
+    count: 3
     respawnSeconds: 420
     despawnDelaySeconds: 20
   - lootTableKey: 3
-    count: 1
+    count: 3
     respawnSeconds: 900
     despawnDelaySeconds: 20
+--- !u!1 &432301530284784544
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 292479775245624810}
+  - component: {fileID: 2935045300622637290}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn049
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &292479775245624810
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 432301530284784544}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 40.5, y: 0.000001902105, z: -19.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2935045300622637290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 432301530284784544}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 3
+  interactRadius: 1.5
 --- !u!1 &753971591116199795
 GameObject:
   m_ObjectHideFlags: 0
@@ -120,6 +252,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
   lootTableKey: 3
+  interactRadius: 1.5
+--- !u!1 &951007058902715702
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2109600018542293450}
+  - component: {fileID: 3732172302306467101}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn028
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2109600018542293450
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 951007058902715702}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -127.5, y: 0.000001902105, z: 75.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3732172302306467101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 951007058902715702}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 1
   interactRadius: 1.5
 --- !u!1 &1103326079898336337
 GameObject:
@@ -211,6 +389,52 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &1341534416353681961
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8490562513044553416}
+  - component: {fileID: 543547487588258557}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn053
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8490562513044553416
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1341534416353681961}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 103.5, y: 0, z: 186.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &543547487588258557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1341534416353681961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 3
+  interactRadius: 1.5
 --- !u!1 &1615706137399097574
 GameObject:
   m_ObjectHideFlags: 0
@@ -237,7 +461,7 @@ Transform:
   m_GameObject: {fileID: 1615706137399097574}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -109, y: 0, z: 2}
+  m_LocalPosition: {x: -95.67, y: 0, z: 20.47}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -256,6 +480,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
   lootTableKey: 2
+  interactRadius: 1.5
+--- !u!1 &1712308727916630760
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7760925465278017261}
+  - component: {fileID: 7196315082335284785}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn025
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7760925465278017261
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1712308727916630760}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -22.5, y: 5.025039, z: 116.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7196315082335284785
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1712308727916630760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 1
   interactRadius: 1.5
 --- !u!1 &1911161016181098525
 GameObject:
@@ -305,6 +575,98 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Incheol.Controller.Interaction.DungeonGateSpawnPlan
   targetMapKey: 25
   targetMapEntryPointName: RespawnPoint
+--- !u!1 &1981432921661610073
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3217281906000959000}
+  - component: {fileID: 2148434240768353084}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn038
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3217281906000959000
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1981432921661610073}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -56.5, y: 2.5, z: 174.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2148434240768353084
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1981432921661610073}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 2
+  interactRadius: 1.5
+--- !u!1 &2002438194587826385
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8159742296272590869}
+  - component: {fileID: 3402688354342694977}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn019
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8159742296272590869
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2002438194587826385}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -25.5, y: 5, z: 82.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3402688354342694977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2002438194587826385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 1
+  interactRadius: 1.5
 --- !u!1 &2125202132595946859
 GameObject:
   m_ObjectHideFlags: 0
@@ -506,7 +868,7 @@ Transform:
   m_GameObject: {fileID: 2482575805838017536}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -69, y: 0, z: -35}
+  m_LocalPosition: {x: -54.54, y: 0, z: -35.17}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -524,6 +886,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 1
+  interactRadius: 1.5
+--- !u!1 &2698736022290827566
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6344483781950932768}
+  - component: {fileID: 2418830259381436203}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn024
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6344483781950932768
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2698736022290827566}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 24.5, y: 5.439657, z: 65.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2418830259381436203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2698736022290827566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
   lootTableKey: 1
   interactRadius: 1.5
 --- !u!1 &2774008365033330925
@@ -623,6 +1031,190 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 4300000, guid: 30bd480e8ead81444891babc7801db16, type: 3}
+--- !u!1 &2804897661211311327
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2427742512794723386}
+  - component: {fileID: 2373378403741719507}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn046
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2427742512794723386
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2804897661211311327}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 58.5, y: 5, z: 152.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2373378403741719507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2804897661211311327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 2
+  interactRadius: 1.5
+--- !u!1 &2907101453822816462
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7926746272142054176}
+  - component: {fileID: 8635576843674718806}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn055
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7926746272142054176
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2907101453822816462}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -15.5, y: 0.024646055, z: 238.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8635576843674718806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2907101453822816462}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 3
+  interactRadius: 1.5
+--- !u!1 &2991131462786226530
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5960498583753188750}
+  - component: {fileID: 8970172898805446493}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn020
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5960498583753188750
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2991131462786226530}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -12.63, y: 0.000001902105, z: 49.26}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8970172898805446493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2991131462786226530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 1
+  interactRadius: 1.5
+--- !u!1 &2993428444713466086
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 652704808426958092}
+  - component: {fileID: 6256937905192860907}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn033
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &652704808426958092
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2993428444713466086}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 24.5, y: 0.0000019021049, z: 19.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6256937905192860907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2993428444713466086}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 1
+  interactRadius: 1.5
 --- !u!1 &3089188331541175612
 GameObject:
   m_ObjectHideFlags: 0
@@ -791,7 +1383,7 @@ Transform:
   m_GameObject: {fileID: 3341634082347796458}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -139.2, y: 0, z: 37.05}
+  m_LocalPosition: {x: -136.31, y: 0, z: 40.91}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -810,6 +1402,190 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
   lootTableKey: 1
+  interactRadius: 1.5
+--- !u!1 &3347787013413942871
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1079566728920217992}
+  - component: {fileID: 6862572433635656314}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn027
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1079566728920217992
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3347787013413942871}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -13.5, y: 0.0246463, z: -17.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6862572433635656314
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3347787013413942871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 1
+  interactRadius: 1.5
+--- !u!1 &3368815469864162125
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3571354727654213623}
+  - component: {fileID: 6462269974669912654}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn037
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3571354727654213623
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3368815469864162125}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 77.5, y: 5, z: 78.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6462269974669912654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3368815469864162125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 2
+  interactRadius: 1.5
+--- !u!1 &3502447860633227301
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 835540632685349952}
+  - component: {fileID: 2837700215040490110}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn056
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &835540632685349952
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3502447860633227301}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 46.5, y: 0.0000019021049, z: 244.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2837700215040490110
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3502447860633227301}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 3
+  interactRadius: 1.5
+--- !u!1 &3525211267509502628
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3557371517230340766}
+  - component: {fileID: 4801087779526019063}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn044
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3557371517230340766
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3525211267509502628}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 119.5, y: 0.024646606, z: 42.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4801087779526019063
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3525211267509502628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 2
   interactRadius: 1.5
 --- !u!1 &3533734220708418154
 GameObject:
@@ -901,6 +1677,52 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &3573572264438796812
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4389436236600307925}
+  - component: {fileID: 3483773695147716034}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn045
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4389436236600307925
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3573572264438796812}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 139.5, y: 0.0000019021052, z: 81.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3483773695147716034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3573572264438796812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 2
+  interactRadius: 1.5
 --- !u!1 &3600232384610589077
 GameObject:
   m_ObjectHideFlags: 0
@@ -1043,6 +1865,98 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &3821585288325145861
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3036206030193749007}
+  - component: {fileID: 3791607716345853498}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn054
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3036206030193749007
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3821585288325145861}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 133.5, y: 0, z: 154.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3791607716345853498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3821585288325145861}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 3
+  interactRadius: 1.5
+--- !u!1 &3938820515435429648
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4605383084696184401}
+  - component: {fileID: 1997496619652726991}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn031
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4605383084696184401
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3938820515435429648}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 57.5, y: 2.5, z: 41.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1997496619652726991
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3938820515435429648}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 1
+  interactRadius: 1.5
 --- !u!1 &3997128742875581318
 GameObject:
   m_ObjectHideFlags: 0
@@ -1247,6 +2161,98 @@ Transform:
   - {fileID: 3998135335244588943}
   m_Father: {fileID: 6007807673566773243}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4305381536235508164
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4585282081665337337}
+  - component: {fileID: 3285341870455086209}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn034
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4585282081665337337
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4305381536235508164}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -19.5, y: 7.5, z: 152.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3285341870455086209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4305381536235508164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 1
+  interactRadius: 1.5
+--- !u!1 &4383255028492138733
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1067541651823831260}
+  - component: {fileID: 8409983171200564681}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn039
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1067541651823831260
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4383255028492138733}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 37.4, y: 7.5, z: 161.53}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8409983171200564681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4383255028492138733}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 2
+  interactRadius: 1.5
 --- !u!1 &4421495881546495063
 GameObject:
   m_ObjectHideFlags: 0
@@ -1273,7 +2279,7 @@ Transform:
   m_GameObject: {fileID: 4421495881546495063}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -96, y: 0, z: -10.4}
+  m_LocalPosition: {x: -80.19, y: 0, z: -7.77}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1291,6 +2297,236 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 1
+  interactRadius: 1.5
+--- !u!1 &4753339722638365950
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7286561928598834713}
+  - component: {fileID: 2810863869406276401}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn058
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7286561928598834713
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4753339722638365950}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 15.5, y: 0.0000019021052, z: 246.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2810863869406276401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4753339722638365950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 3
+  interactRadius: 1.5
+--- !u!1 &4818815264424291742
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4613844405636723819}
+  - component: {fileID: 1329141342691049807}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn036
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4613844405636723819
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4818815264424291742}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 30.5, y: 7.5, z: 121.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1329141342691049807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4818815264424291742}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 1
+  interactRadius: 1.5
+--- !u!1 &4912081978178161427
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3877048378816545476}
+  - component: {fileID: 1814886603067598170}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn030
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3877048378816545476
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4912081978178161427}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -98.5, y: 0.0000019021049, z: 92.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1814886603067598170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4912081978178161427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 1
+  interactRadius: 1.5
+--- !u!1 &5137229602182137497
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7798037607031396525}
+  - component: {fileID: 6319123651180972506}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn023
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7798037607031396525
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5137229602182137497}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 8.5, y: 2.5199997, z: 93.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6319123651180972506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5137229602182137497}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 1
+  interactRadius: 1.5
+--- !u!1 &5177151148829915930
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6259594776502038596}
+  - component: {fileID: 6012148375664446340}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn026
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6259594776502038596
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5177151148829915930}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -72.5, y: 5.0000005, z: 122.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6012148375664446340
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5177151148829915930}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
   lootTableKey: 1
   interactRadius: 1.5
 --- !u!1 &5210609466684688815
@@ -1339,6 +2575,98 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
   lootTableKey: 1
   interactRadius: 1.5
+--- !u!1 &5260690053157380049
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4051542762099825117}
+  - component: {fileID: 6038050496218183056}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn048
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4051542762099825117
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5260690053157380049}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -31.5, y: 2.4690678, z: 208.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6038050496218183056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5260690053157380049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 3
+  interactRadius: 1.5
+--- !u!1 &5265969902478018837
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 347061000902153262}
+  - component: {fileID: 5803285461347422980}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn047
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &347061000902153262
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5265969902478018837}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 6.5, y: 12.420835, z: 195.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5803285461347422980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5265969902478018837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 2
+  interactRadius: 1.5
 --- !u!1 &5424146309636103440
 GameObject:
   m_ObjectHideFlags: 0
@@ -1365,7 +2693,7 @@ Transform:
   m_GameObject: {fileID: 5424146309636103440}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -64, y: 0, z: 47.5}
+  m_LocalPosition: {x: -70.37, y: 0, z: 47.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1475,6 +2803,52 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1 &5596544897480309022
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4125787859277595996}
+  - component: {fileID: 4662123306561793843}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn051
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4125787859277595996
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5596544897480309022}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 136.5, y: 0.024646606, z: 118.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4662123306561793843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5596544897480309022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 3
+  interactRadius: 1.5
 --- !u!1 &5873463555494476727
 GameObject:
   m_ObjectHideFlags: 0
@@ -1501,7 +2875,7 @@ Transform:
   m_GameObject: {fileID: 5873463555494476727}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -90.02, y: 0, z: -17.43}
+  m_LocalPosition: {x: -88.98, y: 0, z: -6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1547,7 +2921,7 @@ Transform:
   m_GameObject: {fileID: 5936651115983680084}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -119, y: 0, z: 30}
+  m_LocalPosition: {x: -116.75, y: 0, z: 30}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1566,6 +2940,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
   lootTableKey: 2
+  interactRadius: 1.5
+--- !u!1 &6176513174452935880
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3380600601681691900}
+  - component: {fileID: 7565002019030607690}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn032
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3380600601681691900
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6176513174452935880}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 55.5, y: 2.8462703, z: 101.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7565002019030607690
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6176513174452935880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 1
   interactRadius: 1.5
 --- !u!1 &6180043668920996343
 GameObject:
@@ -1593,7 +3013,7 @@ Transform:
   m_GameObject: {fileID: 6180043668920996343}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -66.5, y: 0, z: -27.5}
+  m_LocalPosition: {x: -61.95, y: 0, z: -29.64}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1612,6 +3032,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
   lootTableKey: 3
+  interactRadius: 1.5
+--- !u!1 &6191550216433319479
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6731123559551483175}
+  - component: {fileID: 5871430907202666195}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn040
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6731123559551483175
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6191550216433319479}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -138.5, y: 0.0000019021052, z: 146.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5871430907202666195
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6191550216433319479}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 2
   interactRadius: 1.5
 --- !u!1 &6304565640191297576
 GameObject:
@@ -1639,7 +3105,7 @@ Transform:
   m_GameObject: {fileID: 6304565640191297576}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -66.5, y: 0, z: 30}
+  m_LocalPosition: {x: -62.11, y: 0, z: 25.61}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1657,6 +3123,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 2
+  interactRadius: 1.5
+--- !u!1 &6369047505243330008
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1617174953690353398}
+  - component: {fileID: 2110155356692734585}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn041
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1617174953690353398
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6369047505243330008}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 20.5, y: 0.0000019021052, z: -43.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2110155356692734585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6369047505243330008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
   lootTableKey: 2
   interactRadius: 1.5
 --- !u!1 &6381306605304114339
@@ -1703,6 +3215,98 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4da4cf22ca1adc46901578014f1fa9c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Incheol.Controller.Interaction.DungeonGateSpawnPointMarker
+--- !u!1 &6388103183666405671
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5871186236906782429}
+  - component: {fileID: 7851223705277403580}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn057
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5871186236906782429
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6388103183666405671}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 81.5, y: 0, z: 211.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7851223705277403580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6388103183666405671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 3
+  interactRadius: 1.5
+--- !u!1 &6518855601237774836
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1878463162662891723}
+  - component: {fileID: 6429008346553733029}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn021
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1878463162662891723
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6518855601237774836}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -67.5, y: 0.0000019021052, z: 82.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6429008346553733029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6518855601237774836}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 1
+  interactRadius: 1.5
 --- !u!1 &6634177458618863693
 GameObject:
   m_ObjectHideFlags: 0
@@ -1951,7 +3555,7 @@ Transform:
   m_GameObject: {fileID: 7102912464790714953}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -89, y: 0, z: 27.5}
+  m_LocalPosition: {x: -79.51, y: 0, z: 27.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1997,7 +3601,7 @@ Transform:
   m_GameObject: {fileID: 7334570597846169438}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -61.5, y: 0, z: -42.5}
+  m_LocalPosition: {x: -60.94, y: 0, z: -36.47}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2124,7 +3728,7 @@ Transform:
   m_GameObject: {fileID: 7536828852321849645}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -147.22, y: 0, z: 43.05}
+  m_LocalPosition: {x: -138.18, y: 0, z: 48.57}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2438,6 +4042,190 @@ MonoBehaviour:
   confineToArea: 0
   areaCenter: {x: 0, y: 0}
   areaSize: {x: 8, y: 8}
+--- !u!1 &8359624638620209881
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 839015309647442397}
+  - component: {fileID: 8834198566217722906}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn042
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &839015309647442397
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8359624638620209881}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 81.5, y: 0, z: 3.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8834198566217722906
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8359624638620209881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 2
+  interactRadius: 1.5
+--- !u!1 &8402307853286015361
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4684806093489640666}
+  - component: {fileID: 559377728647023844}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn029
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4684806093489640666
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8402307853286015361}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -111.5, y: 0.0000019021049, z: 122.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &559377728647023844
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8402307853286015361}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 1
+  interactRadius: 1.5
+--- !u!1 &8466640139006230997
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4345340695458059804}
+  - component: {fileID: 956961712980246159}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn022
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4345340695458059804
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8466640139006230997}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -38.5, y: 0.024646286, z: 7.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &956961712980246159
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8466640139006230997}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 1
+  interactRadius: 1.5
+--- !u!1 &8515173824179053638
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1660769744973925997}
+  - component: {fileID: 516456979226333653}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn052
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1660769744973925997
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8515173824179053638}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 47.5, y: 5, z: 207.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &516456979226333653
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8515173824179053638}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 3
+  interactRadius: 1.5
 --- !u!1 &8523375755951189539
 GameObject:
   m_ObjectHideFlags: 0
@@ -2487,6 +4275,52 @@ MonoBehaviour:
   blendDistance: 0
   weight: 1
   sharedProfile: {fileID: 11400000, guid: 7389d9d8454215545a7dbeeb47cab778, type: 2}
+--- !u!1 &8870589482765980677
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7907089962305101116}
+  - component: {fileID: 8405238545029296193}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn043
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7907089962305101116
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8870589482765980677}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 98.5, y: 0, z: 127.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8405238545029296193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8870589482765980677}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 2
+  interactRadius: 1.5
 --- !u!1 &8890060904674840339
 GameObject:
   m_ObjectHideFlags: 0
@@ -2539,6 +4373,52 @@ MonoBehaviour:
   confineToArea: 0
   areaCenter: {x: 0, y: 0}
   areaSize: {x: 8, y: 8}
+--- !u!1 &8949597095074350292
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 309350739791481223}
+  - component: {fileID: 4200173245121298473}
+  m_Layer: 0
+  m_Name: TreasureChestSpawn035
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &309350739791481223
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8949597095074350292}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -117.24, y: 0, z: 160.29}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 9106437629382833732}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4200173245121298473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8949597095074350292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fcec356e92ec9e4a9f250aecba5c54a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
+  lootTableKey: 1
+  interactRadius: 1.5
 --- !u!1 &8970461205618403521
 GameObject:
   m_ObjectHideFlags: 0
@@ -3418,10 +5298,6 @@ PrefabInstance:
       propertyPath: m_LocalReferencePoint.y
       value: 2.0645568
       objectReference: {fileID: 0}
-    - target: {fileID: 1511312960863707022, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
-      propertyPath: m_LODs.Array.data[0].renderers.Array.data[0].renderer
-      value: 
-      objectReference: {fileID: 1637686227620120490}
     - target: {fileID: 1593134953227429618, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -3582,10 +5458,6 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: -1633821710574564935, guid: a385bde97703efd46857d80590652394, type: 3}
-    - target: {fileID: 3104906854444597091, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
-      propertyPath: m_LODs.Array.data[0].renderers.Array.data[0].renderer
-      value: 
-      objectReference: {fileID: 3370065364924206972}
     - target: {fileID: 3105311022010412399, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -3610,10 +5482,6 @@ PrefabInstance:
       propertyPath: m_LocalReferencePoint.y
       value: 0.6249964
       objectReference: {fileID: 0}
-    - target: {fileID: 3494295416977046952, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
-      propertyPath: m_LODs.Array.data[0].renderers.Array.data[0].renderer
-      value: 
-      objectReference: {fileID: 5350809967534702552}
     - target: {fileID: 3655196488803006370, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -3766,10 +5634,6 @@ PrefabInstance:
       propertyPath: m_LocalReferencePoint.y
       value: 0.6250001
       objectReference: {fileID: 0}
-    - target: {fileID: 9130507183038264824, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
-      propertyPath: m_LODs.Array.data[0].renderers.Array.data[0].renderer
-      value: 
-      objectReference: {fileID: 2777938022214771011}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 4557583859762304566, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
@@ -3791,6 +5655,10 @@ PrefabInstance:
     - {fileID: 2553508863572765258, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
     - {fileID: 3166969956286189899, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
     - {fileID: 6605140855420215352, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
+    - {fileID: 4955073748142791337, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
+    - {fileID: 2886569777785324594, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
+    - {fileID: 2325810806031903245, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
+    - {fileID: 1745192068381450971, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 3548496628596836364, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
       insertIndex: -1
@@ -3824,11 +5692,6 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 8011610456609810412, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
   m_PrefabInstance: {fileID: 8811781081083466867}
   m_PrefabAsset: {fileID: 0}
---- !u!23 &1637686227620120490 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 7850766763127215065, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
-  m_PrefabInstance: {fileID: 8811781081083466867}
-  m_PrefabAsset: {fileID: 0}
 --- !u!23 &2440862900865015182 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 6599484107879729661, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
@@ -3839,24 +5702,9 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 6864391500272471224, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
   m_PrefabInstance: {fileID: 8811781081083466867}
   m_PrefabAsset: {fileID: 0}
---- !u!23 &2777938022214771011 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 6684621529945568560, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
-  m_PrefabInstance: {fileID: 8811781081083466867}
-  m_PrefabAsset: {fileID: 0}
 --- !u!23 &2916581089380720579 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 5922368992979454896, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
-  m_PrefabInstance: {fileID: 8811781081083466867}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &3370065364924206972 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 6092627768101264143, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
-  m_PrefabInstance: {fileID: 8811781081083466867}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &5350809967534702552 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 3461114600068131755, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
   m_PrefabInstance: {fileID: 8811781081083466867}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &5437945740096920703 stripped
@@ -3922,10 +5770,6 @@ PrefabInstance:
       propertyPath: m_LocalReferencePoint.y
       value: 2.2680483
       objectReference: {fileID: 0}
-    - target: {fileID: 314191349402399457, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
-      propertyPath: m_LODs.Array.data[0].renderers.Array.data[0].renderer
-      value: 
-      objectReference: {fileID: 5146603167787074545}
     - target: {fileID: 597557921224885434, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
       propertyPath: m_LocalPosition.x
       value: -22.820293
@@ -3950,10 +5794,6 @@ PrefabInstance:
       propertyPath: m_LocalReferencePoint.y
       value: 2.2680478
       objectReference: {fileID: 0}
-    - target: {fileID: 2127810440784716804, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
-      propertyPath: m_LODs.Array.data[0].renderers.Array.data[0].renderer
-      value: 
-      objectReference: {fileID: 6825156155399935252}
     - target: {fileID: 2154804016923939977, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -3982,10 +5822,6 @@ PrefabInstance:
       propertyPath: m_LocalReferencePoint.y
       value: 2.2680488
       objectReference: {fileID: 0}
-    - target: {fileID: 2402035145349380632, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
-      propertyPath: m_LODs.Array.data[0].renderers.Array.data[0].renderer
-      value: 
-      objectReference: {fileID: 7090333990790728456}
     - target: {fileID: 2535930198693257524, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
       propertyPath: m_Size
       value: 4.549075
@@ -4014,10 +5850,6 @@ PrefabInstance:
       propertyPath: m_LocalReferencePoint.y
       value: 2.2680483
       objectReference: {fileID: 0}
-    - target: {fileID: 2881385483883896353, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
-      propertyPath: m_LODs.Array.data[0].renderers.Array.data[0].renderer
-      value: 
-      objectReference: {fileID: 7263444022392647473}
     - target: {fileID: 3155189055693361385, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
       propertyPath: m_LocalPosition.x
       value: -46.960598
@@ -4098,10 +5930,6 @@ PrefabInstance:
       propertyPath: m_LocalReferencePoint.y
       value: 2.2680478
       objectReference: {fileID: 0}
-    - target: {fileID: 6568820160071715776, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
-      propertyPath: m_LODs.Array.data[0].renderers.Array.data[0].renderer
-      value: 
-      objectReference: {fileID: 1736542482134989520}
     - target: {fileID: 6694164987411822171, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
       propertyPath: m_Size
       value: 4.549075
@@ -4110,10 +5938,6 @@ PrefabInstance:
       propertyPath: m_LocalReferencePoint.y
       value: 2.2680478
       objectReference: {fileID: 0}
-    - target: {fileID: 6694164987411822171, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
-      propertyPath: m_LODs.Array.data[0].renderers.Array.data[0].renderer
-      value: 
-      objectReference: {fileID: 2294056899780396875}
     - target: {fileID: 7261240445206834912, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
       propertyPath: m_Size
       value: 4.549076
@@ -4134,10 +5958,6 @@ PrefabInstance:
       propertyPath: m_LocalReferencePoint.y
       value: 2.2680483
       objectReference: {fileID: 0}
-    - target: {fileID: 7546470425426113494, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
-      propertyPath: m_LODs.Array.data[0].renderers.Array.data[0].renderer
-      value: 
-      objectReference: {fileID: 3137357268811219654}
     - target: {fileID: 8624181708888141703, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -4193,6 +6013,13 @@ PrefabInstance:
     - {fileID: 5156002017922593175, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
     - {fileID: 8795169344129277089, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
     - {fileID: 944229602302547752, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
+    - {fileID: 7971672155485375869, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
+    - {fileID: 1566090300118541575, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
+    - {fileID: 2443167185351893130, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
+    - {fileID: 1329844349260142748, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
+    - {fileID: 6114248993638643544, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
+    - {fileID: 5548881263888736701, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
+    - {fileID: 7496263015382411588, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
@@ -4206,29 +6033,9 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 7616513140985465059, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
   m_PrefabInstance: {fileID: 9126072379441763150}
   m_PrefabAsset: {fileID: 0}
---- !u!23 &1736542482134989520 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 7403674065084787102, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
-  m_PrefabInstance: {fileID: 9126072379441763150}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &2294056899780396875 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 7021238136991683589, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
-  m_PrefabInstance: {fileID: 9126072379441763150}
-  m_PrefabAsset: {fileID: 0}
 --- !u!23 &2879287494673211376 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 6436517715201608894, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
-  m_PrefabInstance: {fileID: 9126072379441763150}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &3137357268811219654 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 6137407567923171720, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
-  m_PrefabInstance: {fileID: 9126072379441763150}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &5146603167787074545 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 4164204757738066111, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
   m_PrefabInstance: {fileID: 9126072379441763150}
   m_PrefabAsset: {fileID: 0}
 --- !u!23 &6738026563229859090 stripped
@@ -4236,24 +6043,9 @@ MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 2532172047062625884, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
   m_PrefabInstance: {fileID: 9126072379441763150}
   m_PrefabAsset: {fileID: 0}
---- !u!23 &6825156155399935252 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 2310770086443370074, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
-  m_PrefabInstance: {fileID: 9126072379441763150}
-  m_PrefabAsset: {fileID: 0}
 --- !u!23 &6917876586581856292 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 2208855502926201706, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
-  m_PrefabInstance: {fileID: 9126072379441763150}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &7090333990790728456 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 2072710573385373766, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
-  m_PrefabInstance: {fileID: 9126072379441763150}
-  m_PrefabAsset: {fileID: 0}
---- !u!23 &7263444022392647473 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 1903542290690129023, guid: f1f3774beaa4e664298c71675cf23dfe, type: 3}
   m_PrefabInstance: {fileID: 9126072379441763150}
   m_PrefabAsset: {fileID: 0}
 --- !u!23 &8685983705570428891 stripped
