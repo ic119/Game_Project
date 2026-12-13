@@ -1,3 +1,4 @@
+using DG.Tweening;
 using Incheol.Controller;
 using Incheol.Models.Define;
 using Incheol.Modules;
@@ -143,6 +144,9 @@ namespace Incheol.Presenter.Scene
             {
                 ItemDatabaseManager.Instance.OnDatabaseLoaded += HandleItemDatabaseLoaded;
             }
+
+            // 상자 보상 팝업은 개봉 연출이 "공개 시점"에 도달할 때까지 보류한다(GameSceneManager.Inventory.HandleLootReceived).
+            Incheol.Controller.Interaction.TreasureChestInteractionController.OnLocalChestRevealed += HandleLocalChestRevealed;
         }
 
         private void OnDisable()
@@ -174,6 +178,9 @@ namespace Incheol.Presenter.Scene
             {
                 ItemDatabaseManager.Instance.OnDatabaseLoaded -= HandleItemDatabaseLoaded;
             }
+
+            Incheol.Controller.Interaction.TreasureChestInteractionController.OnLocalChestRevealed -= HandleLocalChestRevealed;
+            pendingChestLootFallback?.Kill();
         }
 
         private void Update()

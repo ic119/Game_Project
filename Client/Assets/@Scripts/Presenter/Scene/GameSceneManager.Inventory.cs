@@ -1,3 +1,4 @@
+using DG.Tweening;
 using Incheol.Controller;
 using Incheol.Models.Define;
 using Incheol.Modules;
@@ -15,6 +16,15 @@ namespace Incheol.Presenter.Scene
     // 인벤토리/장비/아이템 사용·드롭과 드롭 보상 표시, 스탯 패널 갱신.
     public partial class GameSceneManager
     {
+        #region Variable
+        // 상자 개봉 연출이 끝날 때까지 보류 중인 보상(HandleLootReceived 참고).
+        private const float ChestLootRevealFallbackSeconds = 3f;
+        private bool hasPendingChestLoot;
+        private int pendingChestGold;
+        private List<GameLootItemEntry> pendingChestItems;
+        private Tween pendingChestLootFallback;
+        #endregion
+
         #region Method
         /// <summary>
         /// 내가 몬스터를 처치해 GameServer가 굴린 골드/아이템 드롭(Game_LootBroadcast, 처치자 본인에게만 옴)을 화면에 반영한다.
@@ -39,7 +49,52 @@ namespace Incheol.Presenter.Scene
 
             RefreshInventoryDisplay();
 
+            // MonsterId == 0은 보물상자 보상이다(서버 ClientSession.HandleChestOpenRequest). 서버는 보상을 열림 브로드캐스트보다
+            // 먼저 보내므로, 여기서 바로 팝업을 띄우면 상자 이펙트보다 획득 내용이 먼저 보인다 - 개봉 연출이 공개 시점에
+            // 도달할 때(TreasureChestInteractionController.OnLocalChestRevealed)까지 팝업만 보류한다(재화/인벤토리 반영은 즉시).
+            if (packet.MonsterId == 0)
+            {
+                HoldChestLootPopup(packet.GoldGained, packet.Items);
+                return;
+            }
+
             ShowDropItemPopup(packet.GoldGained, packet.Items);
+        }
+
+        private void HoldChestLootPopup(int goldGained, List<GameLootItemEntry> items)
+        {
+            // 이전 상자의 보류분이 아직 남아 있다면(연출 중 바로 다음 상자를 연 경우) 먼저 보여준다.
+            FlushPendingChestLoot();
+
+            pendingChestGold = goldGained;
+            pendingChestItems = items;
+            hasPendingChestLoot = true;
+
+            // 안전장치: 연출 도중 상자가 사라지거나(리스폰/맵 전환) 신호가 오지 않으면 일정 시간 뒤 그냥 보여준다.
+            pendingChestLootFallback?.Kill();
+            pendingChestLootFallback = DOVirtual.DelayedCall(ChestLootRevealFallbackSeconds, FlushPendingChestLoot).SetLink(gameObject);
+        }
+
+        private void HandleLocalChestRevealed(ChestLootTableKey grade)
+        {
+            // 다른 사람이 먼저 열어 내가 받은 보상이 없으면 보류분도 없으므로 아무 일도 일어나지 않는다.
+            FlushPendingChestLoot();
+        }
+
+        private void FlushPendingChestLoot()
+        {
+            pendingChestLootFallback?.Kill();
+            pendingChestLootFallback = null;
+
+            if (!hasPendingChestLoot)
+            {
+                return;
+            }
+
+            hasPendingChestLoot = false;
+            List<GameLootItemEntry> items = pendingChestItems;
+            pendingChestItems = null;
+            ShowDropItemPopup(pendingChestGold, items);
         }
 
 

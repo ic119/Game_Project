@@ -237,6 +237,14 @@ MonoBehaviour:
   openAngle: -130
   openDuration: 0.6
   openEase: 4
+  openBurstEffectPrefab: {fileID: 1475618779179179817, guid: 07799b25da23d9c4d97a417f6f0d0f31, type: 3}
+  effectOffset: {x: 0, y: 0.6, z: 0}
+  effectLifetime: 3
+  anticipationDuration: 0.4
+  shakeStrength: 6
+  lightPeakIntensity: 6
+  lightRange: 4
+  revealDelay: 0.9
   despawnDuration: 0.6
   despawnSinkDistance: 0.4
   despawnEase: 26

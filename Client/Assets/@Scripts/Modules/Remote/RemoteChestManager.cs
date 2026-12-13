@@ -235,7 +235,7 @@ namespace Incheol.Modules
                 return;
             }
 
-            controller.Initialize(info.Id);
+            controller.Initialize(info.Id, info.LootTableKey);
             spawnedChests[info.Id] = controller;
 
             if (openedChestIds.Contains(info.Id))

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using Incheol.Modules.Networking;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,6 +20,12 @@ namespace Incheol.View.UI
         [SerializeField] private string goldDisplayName = "골드";
         // 아직 골드용 2D 스프라이트가 없으면 비워둬도 된다(아이콘 없이 이름/수량만 표시된다).
         [SerializeField] private Sprite goldIcon;
+
+        [Header("등장 연출")]
+        [Tooltip("획득 줄 하나가 튀어나오는 시간(초)")]
+        [SerializeField, Min(0.01f)] private float rowRevealDuration = 0.3f;
+        [Tooltip("획득 줄 사이의 등장 간격(초)")]
+        [SerializeField, Min(0f)] private float rowRevealInterval = 0.12f;
 
         // contentRect 아래에 Show()가 런타임에 생성한 아이템 줄 목록. 다음 Show() 호출(또는 Close())에서 정리한다.
         private readonly List<UI_DropListItemView> spawnedItemViews = new();
@@ -83,6 +90,24 @@ namespace Incheol.View.UI
             if (dropItemListContainer != null)
             {
                 dropItemListContainer.SetActive(true);
+                PlayRevealAnimation();
+            }
+        }
+
+        // 팝업이 톡 튀어나온 뒤 획득 줄이 위에서부터 하나씩 나타난다. 줄의 크기(scale)만 바꾸므로 Layout Group 배치에는 영향이 없다.
+        private void PlayRevealAnimation()
+        {
+            Transform container = dropItemListContainer.transform;
+            container.DOKill();
+            container.localScale = Vector3.one * 0.85f;
+            container.DOScale(1f, 0.25f).SetEase(Ease.OutBack).SetUpdate(true).SetLink(dropItemListContainer);
+
+            for (int i = 0; i < spawnedItemViews.Count; i++)
+            {
+                Transform row = spawnedItemViews[i].transform;
+                row.localScale = Vector3.zero;
+                row.DOScale(1f, rowRevealDuration).SetEase(Ease.OutBack).SetDelay(0.15f + i * rowRevealInterval)
+                    .SetUpdate(true).SetLink(row.gameObject);
             }
         }
 
