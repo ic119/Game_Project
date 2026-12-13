@@ -245,6 +245,21 @@ MonoBehaviour:
   lightPeakIntensity: 6
   lightRange: 4
   revealDelay: 0.9
+  legendaryChargeEffects:
+  - prefab: {fileID: 4124775738041080689, guid: 2e8727a2bedb0d644837e708157a9328, type: 3}
+    offset: {x: 0, y: 0.05, z: 0}
+  - prefab: {fileID: 6170856838689370701, guid: ec3cff1577a87f24cb0ba889019ca252, type: 3}
+    offset: {x: 0, y: 0.6, z: 0}
+  legendaryBurstEffects:
+  - prefab: {fileID: 4654283702912762952, guid: f134c315cba9a074aaf365efc7901d8f, type: 3}
+    offset: {x: 0, y: 0.6, z: 0}
+  - prefab: {fileID: 3083726464446560820, guid: da6a811c29e698e4d854e1477664e8e6, type: 3}
+    offset: {x: 0, y: 0.8, z: 0}
+  tintLegendaryEffects: 1
+  legendaryAnticipationDuration: 1.2
+  legendaryIntensityScale: 2.2
+  legendaryExtraRevealDelay: 0.6
+  legendaryLingerDuration: 2.5
   despawnDuration: 0.6
   despawnSinkDistance: 0.4
   despawnEase: 26

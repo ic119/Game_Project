@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using DG.Tweening;
 using Incheol.Modules.Networking;
+using Incheol.Utils;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -29,6 +30,9 @@ namespace Incheol.View.UI
 
         // contentRect 아래에 Show()가 런타임에 생성한 아이템 줄 목록. 다음 Show() 호출(또는 Close())에서 정리한다.
         private readonly List<UI_DropListItemView> spawnedItemViews = new();
+
+        // spawnedItemViews 중 전설 아이템 줄(등장 연출에서 한 번 더 강조한다).
+        private readonly HashSet<UI_DropListItemView> legendaryItemViews = new();
         #endregion
 
         #region LifeCycle
@@ -84,6 +88,12 @@ namespace Incheol.View.UI
                 ItemData itemData = _itemLookup?.Invoke(entry.ItemId);
                 UI_DropListItemView itemView = Instantiate(dropListItemViewPrefab, contentRect);
                 itemView.SetItem(itemData != null ? itemData.itemName : entry.ItemId, itemData?.icon, entry.Qty);
+                if (itemData != null && itemData.itemGrade == ItemGrade.Legendary)
+                {
+                    itemView.SetNameColor(ItemGrade.Legendary.GetGradeColor());
+                    legendaryItemViews.Add(itemView);
+                }
+
                 spawnedItemViews.Add(itemView);
             }
 
@@ -106,8 +116,15 @@ namespace Incheol.View.UI
             {
                 Transform row = spawnedItemViews[i].transform;
                 row.localScale = Vector3.zero;
-                row.DOScale(1f, rowRevealDuration).SetEase(Ease.OutBack).SetDelay(0.15f + i * rowRevealInterval)
-                    .SetUpdate(true).SetLink(row.gameObject);
+                float delay = 0.15f + i * rowRevealInterval;
+                Sequence rowSequence = DOTween.Sequence().SetDelay(delay).SetUpdate(true).SetLink(row.gameObject);
+                rowSequence.Append(row.DOScale(1f, rowRevealDuration).SetEase(Ease.OutBack));
+
+                // 전설 아이템 줄은 나타난 뒤 한 번 더 크게 튄다.
+                if (legendaryItemViews.Contains(spawnedItemViews[i]))
+                {
+                    rowSequence.Append(row.DOPunchScale(Vector3.one * 0.25f, 0.45f, 6, 0.5f));
+                }
             }
         }
 
@@ -130,6 +147,7 @@ namespace Incheol.View.UI
             }
 
             spawnedItemViews.Clear();
+            legendaryItemViews.Clear();
         }
         #endregion
     }

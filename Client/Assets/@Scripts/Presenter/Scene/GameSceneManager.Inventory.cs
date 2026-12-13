@@ -70,9 +70,33 @@ namespace Incheol.Presenter.Scene
             pendingChestItems = items;
             hasPendingChestLoot = true;
 
+            // 곧 이어 올 열림 브로드캐스트의 연출이 보상 등급을 알 수 있게 알려 둔다(전설이면 전설 전용 연출로 격상).
+            Incheol.Controller.Interaction.TreasureChestInteractionController.SetPendingLocalLootGrade(GetHighestItemGrade(items));
+
             // 안전장치: 연출 도중 상자가 사라지거나(리스폰/맵 전환) 신호가 오지 않으면 일정 시간 뒤 그냥 보여준다.
             pendingChestLootFallback?.Kill();
             pendingChestLootFallback = DOVirtual.DelayedCall(ChestLootRevealFallbackSeconds, FlushPendingChestLoot).SetLink(gameObject);
+        }
+
+        // 보상 중 가장 높은 아이템 등급. ItemDatabaseSO가 아직 로드되지 않았으면 등급을 알 수 없어 Common으로 본다.
+        private static ItemGrade GetHighestItemGrade(List<GameLootItemEntry> items)
+        {
+            ItemGrade highest = ItemGrade.Common;
+            if (items == null || ItemDatabaseManager.Instance == null)
+            {
+                return highest;
+            }
+
+            foreach (GameLootItemEntry entry in items)
+            {
+                ItemData data = ItemDatabaseManager.Instance.FindById(entry.ItemId);
+                if (data != null && data.itemGrade > highest)
+                {
+                    highest = data.itemGrade;
+                }
+            }
+
+            return highest;
         }
 
         private void HandleLocalChestRevealed(ChestLootTableKey grade)
@@ -85,6 +109,9 @@ namespace Incheol.Presenter.Scene
         {
             pendingChestLootFallback?.Kill();
             pendingChestLootFallback = null;
+
+            // 연출이 이미 소비했거나(정상) 상자가 사라져 소비되지 못한 경우 모두, 다음 상자로 넘어가지 않게 지운다.
+            Incheol.Controller.Interaction.TreasureChestInteractionController.ClearPendingLocalLootGrade();
 
             if (!hasPendingChestLoot)
             {

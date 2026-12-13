@@ -36,6 +36,17 @@ namespace Incheol.View.UI
             SetRow(_goldName, _icon, $"{_amount:N0} G");
         }
 
+        /// <summary>
+        /// 이름 글자색을 바꿔 줄을 강조한다(예: 전설 아이템을 금색으로). 행은 매번 프리팹에서 새로 만들어지므로 되돌릴 필요가 없다.
+        /// </summary>
+        public void SetNameColor(Color _color)
+        {
+            if (dropItemNameLabel != null)
+            {
+                dropItemNameLabel.color = _color;
+            }
+        }
+
         private void SetRow(string _name, Sprite _icon, string _countText)
         {
             if (itemIcon != null)

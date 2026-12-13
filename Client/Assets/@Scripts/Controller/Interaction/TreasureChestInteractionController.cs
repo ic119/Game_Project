@@ -27,6 +27,25 @@ namespace Incheol.Controller.Interaction
         /// </summary>
         public static event Action<ChestLootTableKey> OnLocalChestRevealed;
 
+        /// <summary>
+        /// 상자 연출에 쓰는 이펙트 하나와 생성 위치(상자 기준 로컬 오프셋).
+        /// </summary>
+        [Serializable]
+        public struct ChestEffectEntry
+        {
+            public GameObject prefab;
+            public Vector3 offset;
+        }
+
+        // 내가 방금 연 상자의 보상 중 최고 아이템 등급. 서버는 보상(Game_LootBroadcast)을 열림 브로드캐스트보다 먼저 보내므로
+        // GameSceneManager가 보상을 받는 즉시 여기에 적어 두면, 이어서 오는 열림 브로드캐스트의 연출이 이 값을 읽어 전설 연출로
+        // 격상한다. 보상 패킷에 ChestId가 없어 "다음에 열리는, 내가 요청한 상자"가 소비하는 방식이다.
+        private static ItemGrade? pendingLocalLootGrade;
+
+        public static void SetPendingLocalLootGrade(ItemGrade grade) => pendingLocalLootGrade = grade;
+
+        public static void ClearPendingLocalLootGrade() => pendingLocalLootGrade = null;
+
         [Tooltip("MapData/{mapId}.json의 chests[].id와 정확히 일치해야 하는 고유 식별자. " +
             "Tools/Map/Export Map Data From Selected Prefab이 이 값을 그대로 내보낸다.")]
         [SerializeField] private string chestId;
@@ -72,6 +91,28 @@ namespace Incheol.Controller.Interaction
 
         [Tooltip("뚜껑이 열리기 시작한 뒤 획득 내용(팝업)을 보여주기까지의 시간(초)")]
         [SerializeField, Min(0f)] private float revealDelay = 0.9f;
+
+        [Header("전설 연출 (내가 연 상자에서 전설 아이템이 나왔을 때만)")]
+        [Tooltip("떨리는 동안(기대감 구간) 깔리는 이펙트. 뚜껑이 열리는 순간 방출을 멈춘다.")]
+        [SerializeField] private ChestEffectEntry[] legendaryChargeEffects;
+
+        [Tooltip("뚜껑이 열리는 순간 기본 폭발 이펙트와 함께 터지는 이펙트. 반복 이펙트는 legendaryLingerDuration 뒤 방출을 멈춘다.")]
+        [SerializeField] private ChestEffectEntry[] legendaryBurstEffects;
+
+        [Tooltip("전설 이펙트의 Start Color를 전설 등급 색(금색)으로 바꿀지 여부. 끄면 이펙트 원본 색을 쓴다.")]
+        [SerializeField] private bool tintLegendaryEffects = true;
+
+        [Tooltip("전설일 때 떨림(기대감) 시간(초). 일반 연출보다 길게 뜸을 들인다.")]
+        [SerializeField, Min(0f)] private float legendaryAnticipationDuration = 1.2f;
+
+        [Tooltip("전설일 때 떨림/빛/기본 폭발 이펙트 크기 배율")]
+        [SerializeField, Min(1f)] private float legendaryIntensityScale = 2.2f;
+
+        [Tooltip("전설일 때 revealDelay에 더해지는 시간(초) - 이펙트를 더 오래 보여준 뒤 획득 내용을 공개한다.")]
+        [SerializeField, Min(0f)] private float legendaryExtraRevealDelay = 0.6f;
+
+        [Tooltip("전설 폭발 이펙트 중 반복 재생되는 것(반짝임 등)이 남아 있는 시간(초)")]
+        [SerializeField, Min(0f)] private float legendaryLingerDuration = 2.5f;
 
         [Header("사라지는 연출 (리스폰으로 제거될 때)")]
         [Tooltip("상자가 땅으로 가라앉으며 작아지는 데 걸리는 시간(초)")]
@@ -227,25 +268,47 @@ namespace Incheol.Controller.Interaction
         private void PlayOpenSequence()
         {
             ChestLootTableKey grade = Grade;
-            Color color = grade.GetChestColor();
-            float gradeScale = GetGradeIntensityScale(grade);
-            float peak = lightPeakIntensity * gradeScale;
             bool notifyReveal = requestedByLocalPlayer;
+
+            // 전설 아이템은 개봉한 본인만 안다(보상은 본인에게만 온다) - 그래서 전설 연출도 본인 화면에서만 나온다.
+            bool isLegendary = notifyReveal && pendingLocalLootGrade == ItemGrade.Legendary;
+            if (notifyReveal)
+            {
+                pendingLocalLootGrade = null;
+            }
+
+            Color color = isLegendary ? ItemGrade.Legendary.GetGradeColor() : grade.GetChestColor();
+            float gradeScale = isLegendary ? legendaryIntensityScale : GetGradeIntensityScale(grade);
+            float anticipation = isLegendary ? legendaryAnticipationDuration : anticipationDuration;
+            float reveal = revealDelay + (isLegendary ? legendaryExtraRevealDelay : 0f);
+            float peak = lightPeakIntensity * gradeScale;
+            Color? legendaryTint = tintLegendaryEffects ? color : (Color?)null;
 
             Light light = EnsureGradeLight(color);
 
             openSequence = DOTween.Sequence().SetLink(gameObject);
 
             // 1) 기대감: 상자가 좌우로 떨리고 등급 색 빛이 서서히 차오른다. 등급이 높을수록 더 세게 떨린다.
-            if (anticipationDuration > 0f)
+            //    전설이면 마법진/충전 이펙트가 깔리고 더 길게 뜸을 들인다.
+            GameObject[] chargeEffects = isLegendary ? SpawnEffects(legendaryChargeEffects, legendaryTint) : null;
+            if (anticipation > 0f)
             {
-                openSequence.Append(transform.DOShakeRotation(anticipationDuration, new Vector3(0f, 0f, shakeStrength * gradeScale),
-                    20, 0f, false));
-                openSequence.Join(light.DOIntensity(peak * 0.35f, anticipationDuration).SetEase(Ease.InQuad));
+                openSequence.Append(transform.DOShakeRotation(anticipation, new Vector3(0f, 0f, shakeStrength * gradeScale),
+                    Mathf.Max(10, Mathf.RoundToInt(anticipation * 50f)), 0f, false));
+                openSequence.Join(light.DOIntensity(peak * 0.35f, anticipation).SetEase(Ease.InQuad));
             }
 
             // 2) 개봉: 뚜껑이 열리는 순간 등급 색 폭발 이펙트 + 빛 플래시 + 상자가 통통 튄다.
-            openSequence.AppendCallback(() => SpawnBurstEffect(color, gradeScale));
+            openSequence.AppendCallback(() =>
+            {
+                SpawnBurstEffect(color, gradeScale);
+                if (isLegendary)
+                {
+                    StopEmittingAll(chargeEffects);
+                    GameObject[] burstEffects = SpawnEffects(legendaryBurstEffects, legendaryTint);
+                    DOVirtual.DelayedCall(legendaryLingerDuration, () => StopEmittingAll(burstEffects));
+                }
+            });
             float openTime = openSequence.Duration();
             openSequence.Append(chestLid.DOLocalRotate(new Vector3(openAngle, 0f, 0f), openDuration, RotateMode.LocalAxisAdd)
                 .SetEase(openEase));
@@ -256,10 +319,15 @@ namespace Incheol.Controller.Interaction
             // 3) 공개: 이펙트를 충분히 본 뒤 획득 내용을 보여준다(내가 연 상자일 때만).
             if (notifyReveal)
             {
-                openSequence.InsertCallback(openTime + revealDelay, () => OnLocalChestRevealed?.Invoke(grade));
+                openSequence.InsertCallback(openTime + reveal, () => OnLocalChestRevealed?.Invoke(grade));
             }
 
-            // 4) 잔광: 열린 상자에 은은하게 남았다가 꺼진다.
+            // 4) 잔광: 열린 상자에 은은하게 남았다가 꺼진다(전설은 반짝임이 끝날 때까지 더 오래 남는다).
+            if (isLegendary)
+            {
+                openSequence.AppendInterval(Mathf.Max(0f, legendaryLingerDuration - openSequence.Duration() + openTime));
+            }
+
             openSequence.Append(light.DOIntensity(0f, 1.2f).SetEase(Ease.InQuad));
             openSequence.OnComplete(() => light.enabled = false);
 
@@ -292,10 +360,62 @@ namespace Incheol.Controller.Interaction
                 return;
             }
 
-            GameObject effect = Instantiate(openBurstEffectPrefab, transform.TransformPoint(effectOffset), Quaternion.identity);
+            GameObject effect = Instantiate(openBurstEffectPrefab, transform.TransformPoint(effectOffset), openBurstEffectPrefab.transform.rotation);
             effect.transform.localScale *= gradeScale;
             TintParticles(effect, color);
             Destroy(effect, effectLifetime);
+        }
+
+        // 상자 기준 오프셋에 이펙트들을 만든다. 반복 이펙트도 있으므로 StopEmittingAll로 멈추고, 수명이 지나면 지운다.
+        private GameObject[] SpawnEffects(ChestEffectEntry[] entries, Color? tint)
+        {
+            if (entries == null || entries.Length == 0)
+            {
+                return Array.Empty<GameObject>();
+            }
+
+            var spawned = new GameObject[entries.Length];
+            for (int i = 0; i < entries.Length; i++)
+            {
+                if (entries[i].prefab == null)
+                {
+                    continue;
+                }
+
+                // 프리팹 루트의 회전(예: 바닥에 눕힌 마법진)을 그대로 쓴다 - 월드 기준이라 상자가 떨리며 기울어도 영향받지 않는다.
+                GameObject effect = Instantiate(entries[i].prefab, transform.TransformPoint(entries[i].offset), entries[i].prefab.transform.rotation);
+                if (tint.HasValue)
+                {
+                    TintParticles(effect, tint.Value);
+                }
+
+                // 전설 연출 전체(기대감 + 잔광)보다 넉넉히 남겨 두되, 방출이 멈춘 뒤 남은 파티클이 자연스럽게 사라질 시간을 준다.
+                Destroy(effect, legendaryAnticipationDuration + legendaryLingerDuration + effectLifetime);
+                spawned[i] = effect;
+            }
+
+            return spawned;
+        }
+
+        private static void StopEmittingAll(GameObject[] effects)
+        {
+            if (effects == null)
+            {
+                return;
+            }
+
+            foreach (GameObject effect in effects)
+            {
+                if (effect == null)
+                {
+                    continue;
+                }
+
+                foreach (ParticleSystem particle in effect.GetComponentsInChildren<ParticleSystem>())
+                {
+                    particle.Stop(false, ParticleSystemStopBehavior.StopEmitting);
+                }
+            }
         }
 
         // 이펙트 원본 색 대신 등급 색을 쓰되, 원본의 알파(투명도 연출)는 유지한다.
