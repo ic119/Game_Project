@@ -94,7 +94,7 @@ namespace Shared.Networking
         // 다른 플레이어의 마나는 화면에 그리지 않으므로 주변에 보내지 않는다.
         Game_PlayerMpUpdate = 0x022D,
 
-        // 액티브 스킬(숫자 키 1~4). 클라이언트가 슬롯과 방향으로 요청하면(Game_SkillRequest) 서버가 해금 레벨/쿨다운/마나를 검증해
+        // 액티브 스킬(숫자 키 1~4). 클라이언트가 스킬 id와 방향으로 요청하면(Game_SkillRequest) 서버가 습득/핫바/무기/쿨다운/마나를 검증해
         // 결과를 본인에게 알리고(Game_SkillResult), 승인된 시전은 주변 플레이어에게 모션/이펙트용으로 중계한다(Game_SkillCastBroadcast).
         // 피해는 타격 시점에 기존 Game_MonsterDamageBroadcast로 나간다.
         Game_SkillRequest = 0x022E,
@@ -107,6 +107,18 @@ namespace Shared.Networking
         // 사망한 플레이어의 부활 선택(마을/제자리). 서버가 사망 상태를 검증해 부활시키고 결과는 Game_PlayerRevived로 방 전체에 알린다.
         // 제한 시간(CombatTuning.ReviveTimeoutSeconds) 안에 요청하지 않으면 서버가 마을 부활로 자동 처리한다.
         Game_ReviveRequest = 0x0232,
+
+        // 핫바(숫자 1~4) 배정. 클라이언트가 4칸의 스킬 id를 보내면(Game_HotbarSetRequest) 서버가 습득 여부/중복을 검증해 바꾸고, 결과로
+        // 서버가 가진 현재 핫바를 본인에게 알린다(Game_HotbarNotify). 입장 직후에도 Game_HotbarNotify가 온다. 스킬 시전(Game_SkillRequest)은
+        // 핫바에 있는 스킬만 승인된다.
+        Game_HotbarSetRequest = 0x0233,
+        Game_HotbarNotify = 0x0234,
+
+        // 스킬 트리 노드 습득(비용 없음). 서버가 선행 노드 단계를 검증해 결과(Game_SkillLearnResult)를 알리고, 습득했으면 바뀐 진행도 전체를
+        // Game_SkillBookNotify로 보낸다. Game_SkillBookNotify는 입장 직후에도 온다.
+        Game_SkillLearnRequest = 0x0235,
+        Game_SkillLearnResult = 0x0236,
+        Game_SkillBookNotify = 0x0237,
 
         // 0x03XX = Dungeon
     }

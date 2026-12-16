@@ -41,6 +41,33 @@ namespace MainServer.CharacterServer.Controllers
                 : NoContent(); // 204 - GameServer는 응답 바디를 쓰지 않는다
         }
 
+        // GET /api/internal/characters/{characterId}/skills — 스킬 상태(습득 노드/등급/레벨/숙련도/핫바)와 저장 버전. GameServer가 입장 시 읽는다.
+        [HttpGet("{characterId:long}/skills")]
+        public async Task<IActionResult> GetSkillState(long characterId)
+        {
+            var result = await _characterService.GetSkillStateAsync(characterId);
+            return result is null
+                ? NotFound(new { message = "캐릭터를 찾을 수 없습니다." }) // 404
+                : Ok(result); // 200
+        }
+
+        // PUT /api/internal/characters/{characterId}/skills — GameServer가 판정한 스킬 상태 전체를 저장한다. 저장된 버전 이하의 요청은
+        // 반영하지 않고 성공(204)으로 응답한다 - 재시도한 요청이 이미 반영된 뒤일 수 있으므로 같은 결과로 취급한다.
+        [HttpPut("{characterId:long}/skills")]
+        public async Task<IActionResult> SaveSkillState(long characterId, [FromBody] SaveSkillStateRequest request)
+        {
+            try
+            {
+                return await _characterService.SaveSkillStateAsync(characterId, request)
+                    ? NoContent() // 204
+                    : NotFound(new { message = "캐릭터를 찾을 수 없습니다." }); // 404
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new { message = ex.Message }); // 400
+            }
+        }
+
         // POST /api/internal/characters/{characterId}/items/{itemId}/consume — 소비 아이템(물약 등) 1개 차감.
         // GameServer가 효과(회복)를 적용하기 직전에 호출한다. 보유하지 않은 아이템이면 400.
         [HttpPost("{characterId:long}/items/{itemId}/consume")]

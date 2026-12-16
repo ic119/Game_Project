@@ -123,10 +123,10 @@ namespace Incheol.Controller
         }
 
         /// <summary>
-        /// Game_SkillCastBroadcast 수신 시(RemotePlayerManager가 중계) 호출된다. 그 무기/슬롯의 스킬 모션을 재생한다. 모션 길이는 서버의
+        /// Game_SkillCastBroadcast 수신 시(RemotePlayerManager가 중계) 호출된다. 그 스킬의 모션을 재생한다(weaponType은 무기 자세). 모션 길이는 서버의
         /// 시전 잠금 시간(SkillTable.CastLockSeconds)과 같고, 대쉬/피격으로 먼저 끊길 수 있다. 이펙트는 스킬 이펙트 단계에서 붙인다.
         /// </summary>
-        public void PlaySkillAnimation(int slot, WeaponType weaponType)
+        public void PlaySkillAnimation(string skillId, WeaponType weaponType)
         {
             // 사망 패킷 뒤에 늦게 도착한 알림이 Die 모션을 덮지 않게 한다.
             if (playerCharacterModel != null && playerCharacterModel.IsDead)
@@ -134,7 +134,7 @@ namespace Incheol.Controller
                 return;
             }
 
-            if (animator == null || attackLayerIndex < 0 || !SkillTable.TryGet((int)weaponType, slot, out SkillTable.Entry skill))
+            if (animator == null || attackLayerIndex < 0 || !SkillTable.TryGetById(skillId, out SkillTable.Entry skill))
             {
                 return;
             }

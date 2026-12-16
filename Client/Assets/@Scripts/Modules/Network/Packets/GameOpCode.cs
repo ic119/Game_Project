@@ -56,6 +56,11 @@ namespace Incheol.Modules.Networking
         Game_SkillResult = 0x022F,
         Game_SkillCastBroadcast = 0x0230,
         Game_PlayerEffectBroadcast = 0x0231,
-        Game_ReviveRequest = 0x0232
+        Game_ReviveRequest = 0x0232,
+        Game_HotbarSetRequest = 0x0233,
+        Game_HotbarNotify = 0x0234,
+        Game_SkillLearnRequest = 0x0235,
+        Game_SkillLearnResult = 0x0236,
+        Game_SkillBookNotify = 0x0237
     }
 }

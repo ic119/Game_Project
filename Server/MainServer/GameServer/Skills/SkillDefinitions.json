@@ -1,101 +1,267 @@
 [
   {
-    "id": "ohs_pierce", "name": "돌진 찌르기", "weaponType": "OneHanded", "slot": 1, "unlockLevel": 3,
+    "id": "knight_slash", "name": "나이트 슬래시", "kind": "Basic", "build": "Physical", "tier": 0,
+    "damageMultiplier": 1.0
+  },
+  {
+    "id": "arcane_bolt", "name": "아케인 볼트", "kind": "Basic", "build": "Magic", "tier": 0,
+    "damageMultiplier": 1.0
+  },
+
+  {
+    "id": "ohs_pierce", "name": "스위프트 피어스", "kind": "Active", "build": "Physical", "branch": "OneHanded", "tier": 1, "role": "Poke",
+    "parent": "knight_slash", "parentMinStep": 3,
+    "weaponType": "OneHanded", "slot": 1, "unlockLevel": 3,
     "manaCost": 8, "cooldownSeconds": 5, "castLockSeconds": 0.6,
     "shape": "Line", "length": 3.5, "width": 1.2,
     "damageMultiplier": 2.5, "hitDelaySeconds": 0.3
   },
   {
-    "id": "ohs_whirlwind", "name": "회전 베기", "weaponType": "OneHanded", "slot": 2, "unlockLevel": 6,
+    "id": "ohs_whirlwind", "name": "블레이드 사이클론", "kind": "Active", "build": "Physical", "branch": "OneHanded", "tier": 2, "role": "Area",
+    "parent": "ohs_pierce", "parentMinStep": 3,
+    "weaponType": "OneHanded", "slot": 2, "unlockLevel": 6,
     "manaCost": 13, "cooldownSeconds": 8, "castLockSeconds": 0.7,
     "shape": "Circle", "radius": 2.5, "forwardOffset": 0,
     "damageMultiplier": 2.1, "hitDelaySeconds": 0.3
   },
   {
-    "id": "ohs_leap_slam", "name": "도약 내려찍기", "weaponType": "OneHanded", "slot": 3, "unlockLevel": 9,
+    "id": "ohs_leap_slam", "name": "스카이폴 스트라이크", "kind": "Active", "build": "Physical", "branch": "OneHanded", "tier": 3, "role": "Burst",
+    "parent": "ohs_whirlwind", "parentMinStep": 3,
+    "weaponType": "OneHanded", "slot": 3, "unlockLevel": 9,
     "manaCost": 18, "cooldownSeconds": 12, "castLockSeconds": 0.95,
     "shape": "Circle", "radius": 2.5, "forwardOffset": 3,
     "damageMultiplier": 3.5, "hitDelaySeconds": 0.5
   },
   {
-    "id": "ohs_sword_wave", "name": "검기 참격", "weaponType": "OneHanded", "slot": 4, "unlockLevel": 12,
+    "id": "ohs_sword_wave", "name": "스텔라 엣지", "kind": "Active", "build": "Physical", "branch": "OneHanded", "tier": 4, "role": "Pierce",
+    "parent": "ohs_leap_slam", "parentMinStep": 3,
+    "weaponType": "OneHanded", "slot": 4, "unlockLevel": 12,
     "manaCost": 25, "cooldownSeconds": 20, "castLockSeconds": 0.8,
     "shape": "Line", "length": 6, "width": 1.5,
-    "damageMultiplier": 4.9, "hitDelaySeconds": 0.45
+    "damageMultiplier": 5.0, "hitDelaySeconds": 0.45
   },
 
   {
-    "id": "wand_fireball", "name": "파이어볼", "weaponType": "Wand", "slot": 1, "unlockLevel": 3,
-    "manaCost": 8, "cooldownSeconds": 5, "castLockSeconds": 0.6,
-    "shape": "Line", "length": 6, "width": 1,
-    "damageMultiplier": 2.5, "hitDelaySeconds": 0.3
-  },
-  {
-    "id": "wand_frost_nova", "name": "프로스트 노바", "weaponType": "Wand", "slot": 2, "unlockLevel": 6,
-    "manaCost": 13, "cooldownSeconds": 8, "castLockSeconds": 0.7,
-    "shape": "Circle", "radius": 3, "forwardOffset": 0,
-    "damageMultiplier": 2.2, "hitDelaySeconds": 0.2
-  },
-  {
-    "id": "wand_lightning", "name": "낙뢰", "weaponType": "Wand", "slot": 3, "unlockLevel": 9,
-    "manaCost": 18, "cooldownSeconds": 12, "castLockSeconds": 1.35,
-    "shape": "Circle", "radius": 2.5, "forwardOffset": 6,
-    "damageMultiplier": 3.6, "hitDelaySeconds": 1.0
-  },
-  {
-    "id": "wand_meteor", "name": "메테오", "weaponType": "Wand", "slot": 4, "unlockLevel": 12,
-    "manaCost": 27, "cooldownSeconds": 22, "castLockSeconds": 1.45,
-    "shape": "Circle", "radius": 4, "forwardOffset": 7,
-    "damageMultiplier": 6.3, "hitDelaySeconds": 1.4
-  },
-
-  {
-    "id": "ths_smash", "name": "내려치기", "weaponType": "TwoHanded", "slot": 1, "unlockLevel": 3,
+    "id": "ths_smash", "name": "타이탄 스매시", "kind": "Active", "build": "Physical", "branch": "TwoHanded", "tier": 1, "role": "Poke",
+    "parent": "knight_slash", "parentMinStep": 3,
+    "weaponType": "TwoHanded", "slot": 1, "unlockLevel": 3,
     "manaCost": 10, "cooldownSeconds": 6, "castLockSeconds": 0.55,
     "shape": "Cone", "length": 2.5, "angle": 120,
     "damageMultiplier": 2.8, "hitDelaySeconds": 0.25
   },
   {
-    "id": "ths_great_spin", "name": "대회전", "weaponType": "TwoHanded", "slot": 2, "unlockLevel": 6,
+    "id": "ths_great_spin", "name": "워윈드 스핀", "kind": "Active", "build": "Physical", "branch": "TwoHanded", "tier": 2, "role": "Area",
+    "parent": "ths_smash", "parentMinStep": 3,
+    "weaponType": "TwoHanded", "slot": 2, "unlockLevel": 6,
     "manaCost": 14, "cooldownSeconds": 9, "castLockSeconds": 0.55,
     "shape": "Circle", "radius": 3, "forwardOffset": 0,
     "damageMultiplier": 2.5, "hitDelaySeconds": 0.4
   },
   {
-    "id": "ths_earth_cleave", "name": "대지 가르기", "weaponType": "TwoHanded", "slot": 3, "unlockLevel": 9,
+    "id": "ths_earth_cleave", "name": "레이라인 클리브", "kind": "Active", "build": "Physical", "branch": "TwoHanded", "tier": 3, "role": "Pierce",
+    "parent": "ths_great_spin", "parentMinStep": 3,
+    "weaponType": "TwoHanded", "slot": 3, "unlockLevel": 9,
     "manaCost": 20, "cooldownSeconds": 13, "castLockSeconds": 1.15,
     "shape": "Line", "length": 5, "width": 2,
     "damageMultiplier": 3.9, "hitDelaySeconds": 0.8
   },
   {
-    "id": "ths_fury_strike", "name": "분노의 일격", "weaponType": "TwoHanded", "slot": 4, "unlockLevel": 12,
+    "id": "ths_fury_strike", "name": "버서커 레이지", "kind": "Active", "build": "Physical", "branch": "TwoHanded", "tier": 4, "role": "Burst",
+    "parent": "ths_earth_cleave", "parentMinStep": 3,
+    "weaponType": "TwoHanded", "slot": 4, "unlockLevel": 12,
     "manaCost": 27, "cooldownSeconds": 22, "castLockSeconds": 1.05,
     "shape": "Circle", "radius": 4, "forwardOffset": 3,
     "damageMultiplier": 6.3, "hitDelaySeconds": 1.0
   },
 
   {
-    "id": "spear_flurry", "name": "연속 찌르기", "weaponType": "Spear", "slot": 1, "unlockLevel": 3,
+    "id": "spear_flurry", "name": "랜서 플러리", "kind": "Active", "build": "Physical", "branch": "Spear", "tier": 1, "role": "Combo",
+    "parent": "knight_slash", "parentMinStep": 3,
+    "weaponType": "Spear", "slot": 1, "unlockLevel": 3,
     "manaCost": 8, "cooldownSeconds": 5, "castLockSeconds": 0.6,
     "shape": "Line", "length": 3.5, "width": 1,
     "damageMultiplier": 1.0, "hits": 3, "hitIntervalSeconds": 0.1, "hitDelaySeconds": 0.25
   },
   {
-    "id": "spear_charge", "name": "돌진", "weaponType": "Spear", "slot": 2, "unlockLevel": 6,
+    "id": "spear_charge", "name": "크루세이더 차지", "kind": "Active", "build": "Physical", "branch": "Spear", "tier": 2, "role": "Pierce",
+    "parent": "spear_flurry", "parentMinStep": 3,
+    "weaponType": "Spear", "slot": 2, "unlockLevel": 6,
     "manaCost": 13, "cooldownSeconds": 8, "castLockSeconds": 0.7,
     "shape": "Line", "length": 5, "width": 1.2,
     "damageMultiplier": 2.8, "hitDelaySeconds": 0.25
   },
   {
-    "id": "spear_throw", "name": "투창", "weaponType": "Spear", "slot": 3, "unlockLevel": 9,
+    "id": "spear_throw", "name": "썬더 재블린", "kind": "Active", "build": "Physical", "branch": "Spear", "tier": 3, "role": "Focus",
+    "parent": "spear_charge", "parentMinStep": 3,
+    "weaponType": "Spear", "slot": 3, "unlockLevel": 9,
     "manaCost": 18, "cooldownSeconds": 12, "castLockSeconds": 1.05,
     "shape": "Line", "length": 8, "width": 1,
     "damageMultiplier": 4.2, "hitDelaySeconds": 0.45
   },
   {
-    "id": "spear_ascension", "name": "승천창", "weaponType": "Spear", "slot": 4, "unlockLevel": 12,
+    "id": "spear_ascension", "name": "드래곤 어센트", "kind": "Active", "build": "Physical", "branch": "Spear", "tier": 4, "role": "Pierce",
+    "parent": "spear_throw", "parentMinStep": 3,
+    "weaponType": "Spear", "slot": 4, "unlockLevel": 12,
     "manaCost": 25, "cooldownSeconds": 20, "castLockSeconds": 0.8,
     "shape": "Line", "length": 7, "width": 2,
     "damageMultiplier": 5.9, "hitDelaySeconds": 0.45
+  },
+
+  {
+    "id": "wand_fireball", "name": "파이어볼", "kind": "Active", "build": "Magic", "branch": "Fire", "tier": 1, "role": "Poke",
+    "parent": "arcane_bolt", "parentMinStep": 3,
+    "weaponType": "Wand", "slot": 1, "unlockLevel": 3,
+    "manaCost": 8, "cooldownSeconds": 5, "castLockSeconds": 0.6,
+    "shape": "Line", "length": 6, "width": 1,
+    "damageMultiplier": 2.5, "hitDelaySeconds": 0.3
+  },
+  {
+    "id": "wand_blazing_bloom", "name": "블레이징 블룸", "kind": "Active", "build": "Magic", "branch": "Fire", "tier": 2, "role": "Area",
+    "parent": "wand_fireball", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 13, "cooldownSeconds": 8, "castLockSeconds": 0.5,
+    "shape": "Circle", "radius": 2.6, "forwardOffset": 0,
+    "damageMultiplier": 2.15, "hitDelaySeconds": 0.25, "maxTargets": 8
+  },
+  {
+    "id": "wand_magma_eruption", "name": "마그마 이럽션", "kind": "Active", "build": "Magic", "branch": "Fire", "tier": 3, "role": "Burst",
+    "parent": "wand_blazing_bloom", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 18, "cooldownSeconds": 12, "castLockSeconds": 1.15,
+    "shape": "Circle", "radius": 2.2, "forwardOffset": 4,
+    "damageMultiplier": 3.95, "hitDelaySeconds": 1.0, "maxTargets": 6
+  },
+  {
+    "id": "wand_meteor", "name": "메테오 스트라이크", "kind": "Active", "build": "Magic", "branch": "Fire", "tier": 4, "role": "Burst",
+    "parent": "wand_magma_eruption", "parentMinStep": 3,
+    "weaponType": "Wand", "slot": 4, "unlockLevel": 12,
+    "manaCost": 27, "cooldownSeconds": 22, "castLockSeconds": 1.45,
+    "shape": "Circle", "radius": 4, "forwardOffset": 7,
+    "damageMultiplier": 6.3, "hitDelaySeconds": 1.4
+  },
+
+  {
+    "id": "wand_frost_dagger", "name": "프로스트 대거", "kind": "Active", "build": "Magic", "branch": "Ice", "tier": 1, "role": "Poke",
+    "parent": "arcane_bolt", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 6, "cooldownSeconds": 4, "castLockSeconds": 0.45,
+    "shape": "Line", "length": 5, "width": 0.9,
+    "damageMultiplier": 2.0, "hitDelaySeconds": 0.3, "maxTargets": 1
+  },
+  {
+    "id": "wand_frost_nova", "name": "프로스트 노바", "kind": "Active", "build": "Magic", "branch": "Ice", "tier": 2, "role": "Area",
+    "parent": "wand_frost_dagger", "parentMinStep": 3,
+    "weaponType": "Wand", "slot": 2, "unlockLevel": 6,
+    "manaCost": 13, "cooldownSeconds": 8, "castLockSeconds": 0.7,
+    "shape": "Circle", "radius": 3, "forwardOffset": 0,
+    "damageMultiplier": 2.2, "hitDelaySeconds": 0.2
+  },
+
+  {
+    "id": "wand_static_field", "name": "스태틱 필드", "kind": "Active", "build": "Magic", "branch": "Lightning", "tier": 1, "role": "Area",
+    "parent": "arcane_bolt", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 8, "cooldownSeconds": 5, "castLockSeconds": 0.4,
+    "shape": "Circle", "radius": 2.2, "forwardOffset": 0,
+    "damageMultiplier": 1.35, "hitDelaySeconds": 0.25, "maxTargets": 6
+  },
+  {
+    "id": "wand_thunder_clap", "name": "썬더 클랩", "kind": "Active", "build": "Magic", "branch": "Lightning", "tier": 2, "role": "Burst",
+    "parent": "wand_static_field", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 14, "cooldownSeconds": 9, "castLockSeconds": 0.95,
+    "shape": "Circle", "radius": 1.8, "forwardOffset": 3,
+    "damageMultiplier": 2.7, "hitDelaySeconds": 0.8, "maxTargets": 5
+  },
+  {
+    "id": "wand_lightning", "name": "디바인 라이트닝", "kind": "Active", "build": "Magic", "branch": "Lightning", "tier": 3, "role": "Burst",
+    "parent": "wand_thunder_clap", "parentMinStep": 3,
+    "weaponType": "Wand", "slot": 3, "unlockLevel": 9,
+    "manaCost": 18, "cooldownSeconds": 12, "castLockSeconds": 1.35,
+    "shape": "Circle", "radius": 2.5, "forwardOffset": 6,
+    "damageMultiplier": 3.6, "hitDelaySeconds": 1.0
+  },
+
+  {
+    "id": "passive_battle_tempering", "name": "배틀 템퍼링", "kind": "Passive", "build": "Physical",
+    "parent": "knight_slash", "parentMinStep": 3, "progressEvent": "BuildHit",
+    "effects": [
+      { "stat": "MaxHp", "scope": "Character", "percent": 20, "unlockGrade": "Beginner" },
+      { "stat": "AttackPower", "scope": "Character", "percent": 6, "unlockGrade": "Intermediate" },
+      { "stat": "Defense", "scope": "Character", "percent": 10, "unlockGrade": "Advanced" }
+    ]
+  },
+  {
+    "id": "passive_steel_skin", "name": "스틸 스킨", "kind": "Passive", "build": "Physical",
+    "parent": "passive_battle_tempering", "parentMinStep": 3, "progressEvent": "Damaged",
+    "effects": [
+      { "stat": "Defense", "scope": "Character", "percent": 50, "unlockGrade": "Beginner" },
+      { "stat": "MaxHp", "scope": "Character", "percent": 6, "unlockGrade": "Intermediate" },
+      { "stat": "ManaRegen", "scope": "Character", "percent": 10, "unlockGrade": "Advanced" }
+    ]
+  },
+  {
+    "id": "passive_blade_mastery", "name": "블레이드 마스터리", "kind": "Passive", "build": "Physical", "branch": "OneHanded",
+    "parent": "ohs_pierce", "parentMinStep": 3, "progressEvent": "BranchHit",
+    "effects": [
+      { "stat": "SkillCooldown", "scope": "Branch", "percent": -14, "unlockGrade": "Beginner" },
+      { "stat": "SkillDamage", "scope": "Branch", "percent": 4, "unlockGrade": "Intermediate" },
+      { "stat": "AttackPower", "scope": "Character", "percent": 5, "unlockGrade": "Advanced" }
+    ]
+  },
+  {
+    "id": "passive_titan_might", "name": "타이탄 마이트", "kind": "Passive", "build": "Physical", "branch": "TwoHanded",
+    "parent": "ths_smash", "parentMinStep": 3, "progressEvent": "BranchHit",
+    "effects": [
+      { "stat": "SkillDamage", "scope": "Branch", "percent": 16, "unlockGrade": "Beginner" },
+      { "stat": "SkillManaCost", "scope": "Branch", "percent": -8, "unlockGrade": "Intermediate" },
+      { "stat": "MaxHp", "scope": "Character", "percent": 6, "unlockGrade": "Advanced" }
+    ]
+  },
+  {
+    "id": "passive_dragonlance_mastery", "name": "드래곤랜스 마스터리", "kind": "Passive", "build": "Physical", "branch": "Spear",
+    "parent": "spear_flurry", "parentMinStep": 3, "progressEvent": "BranchHit",
+    "effects": [
+      { "stat": "SkillLength", "scope": "Branch", "percent": 40, "unlockGrade": "Beginner" },
+      { "stat": "SkillDamage", "scope": "Branch", "percent": 4, "unlockGrade": "Intermediate" },
+      { "stat": "Defense", "scope": "Character", "percent": 10, "unlockGrade": "Advanced" }
+    ]
+  },
+
+  {
+    "id": "passive_arcane_well", "name": "아케인 웰", "kind": "Passive", "build": "Magic",
+    "parent": "arcane_bolt", "parentMinStep": 3, "progressEvent": "BuildHit",
+    "effects": [
+      { "stat": "MaxMp", "scope": "Character", "percent": 20, "unlockGrade": "Beginner" },
+      { "stat": "ManaRegen", "scope": "Character", "percent": 8, "unlockGrade": "Intermediate" },
+      { "stat": "AttackPower", "scope": "Character", "percent": 6, "unlockGrade": "Advanced" }
+    ]
+  },
+  {
+    "id": "passive_moonlight_meditation", "name": "문라이트 메디테이션", "kind": "Passive", "build": "Magic",
+    "parent": "passive_arcane_well", "parentMinStep": 3, "progressEvent": "ManaSpent",
+    "effects": [
+      { "stat": "ManaRegen", "scope": "Character", "percent": 30, "unlockGrade": "Beginner" },
+      { "stat": "MaxMp", "scope": "Character", "percent": 6, "unlockGrade": "Intermediate" },
+      { "stat": "SkillManaCost", "scope": "Build", "percent": -6, "unlockGrade": "Advanced" }
+    ]
+  },
+  {
+    "id": "passive_flame_contract", "name": "플레임 컨트랙트", "kind": "Passive", "build": "Magic", "branch": "Fire",
+    "parent": "wand_fireball", "parentMinStep": 3, "progressEvent": "BranchHit",
+    "effects": [
+      { "stat": "SkillDamage", "scope": "Branch", "percent": 16, "unlockGrade": "Beginner" },
+      { "stat": "SkillManaCost", "scope": "Branch", "percent": -6, "unlockGrade": "Intermediate" },
+      { "stat": "AttackPower", "scope": "Character", "percent": 5, "unlockGrade": "Advanced" }
+    ]
+  },
+  {
+    "id": "passive_frost_oath", "name": "프로스트 오스", "kind": "Passive", "build": "Magic", "branch": "Ice",
+    "parent": "wand_frost_dagger", "parentMinStep": 3, "progressEvent": "BranchHit",
+    "effects": [
+      { "stat": "SkillManaCost", "scope": "Branch", "percent": -25, "unlockGrade": "Beginner" },
+      { "stat": "SkillDamage", "scope": "Branch", "percent": 5, "unlockGrade": "Intermediate" },
+      { "stat": "MaxMp", "scope": "Character", "percent": 8, "unlockGrade": "Advanced" }
+    ]
   }
 ]

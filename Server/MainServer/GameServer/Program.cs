@@ -6,6 +6,7 @@ using GameServer.Maps;
 using GameServer.Monsters;
 using GameServer.Navigation;
 using GameServer.Networking;
+using GameServer.Skills;
 using Microsoft.Extensions.Configuration;
 
 const int Port = 9000;
@@ -46,6 +47,10 @@ MonsterSpawnCatalog.EnsureLoaded();
 ItemCatalog.EnsureLoaded();
 DropTableCatalog.EnsureLoaded();
 MapDataCatalog.EnsureLoaded();
+
+// 스킬 트리(노드 구조/밸런스)와 숙련/등급 곡선도 첫 시전 때가 아니라 여기서 검증한다 - 잘못된 데이터가 플레이 중 세션 안에서 터지지 않게 한다.
+SkillCatalog.EnsureLoaded();
+SkillProgression.EnsureLoaded();
 
 using var cts = new CancellationTokenSource();
 Console.CancelKeyPress += (_, e) =>

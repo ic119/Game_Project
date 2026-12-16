@@ -114,8 +114,8 @@ namespace Incheol.Tests
         [Test]
         public void CenterForwardDistance_UsesOffsetForCircleAndHalfLengthOtherwise()
         {
-            SkillTable.TryGet(1, 3, out var circle); // 도약 내려찍기: Circle(2.5, offset 3)
-            SkillTable.TryGet(1, 1, out var line);   // 돌진 찌르기: Line(3.5)
+            SkillTable.TryGet(1, 3, out var circle); // 스카이폴 스트라이크: Circle(2.5, offset 3)
+            SkillTable.TryGet(1, 1, out var line);   // 스위프트 피어스: Line(3.5)
 
             Assert.AreEqual(3f, circle.Area.CenterForwardDistance);
             Assert.AreEqual(1.75f, line.Area.CenterForwardDistance);

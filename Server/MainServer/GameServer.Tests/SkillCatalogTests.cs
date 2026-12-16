@@ -4,13 +4,30 @@ using Shared;
 
 namespace GameServer.Tests;
 
-// 실제 Skills/SkillDefinitions.json(서버가 쓰는 파일 그대로)과 로드 검증 규칙을 확인한다.
+// 실제 Skills/SkillDefinitions.json(서버가 쓰는 파일 그대로)과 로드 검증 규칙(노드 필드, 트리 구조, 밸런스)을 확인한다.
 public class SkillCatalogTests
 {
-    private static SkillDefinition Valid(string id = "s1", int slot = 1, int unlockLevel = 3, string shape = "Line") => new()
+    private static SkillDefinition Root(string build = "Physical", string id = "root") => new()
     {
         Id = id,
         Name = id,
+        Kind = "Basic",
+        Build = build,
+        DamageMultiplier = 1f
+    };
+
+    // 한손검 갈래의 유효한 액티브(쿨다운당 총 배율 1.5 / 5 = 0.3).
+    private static SkillDefinition Active(string id = "s1", int tier = 1, string parent = "root", int slot = 0, int unlockLevel = 0, string shape = "Line") => new()
+    {
+        Id = id,
+        Name = id,
+        Kind = "Active",
+        Build = "Physical",
+        Branch = "OneHanded",
+        Tier = tier,
+        Role = "Poke",
+        Parent = parent,
+        ParentMinStep = 3,
         WeaponType = "OneHanded",
         Slot = slot,
         UnlockLevel = unlockLevel,
@@ -25,6 +42,35 @@ public class SkillCatalogTests
         DamageMultiplier = 1.5f,
         HitDelaySeconds = 0.2f
     };
+
+    private static SkillDefinition Passive(string id = "p1", string parent = "root", string branch = "", string progressEvent = "BuildHit", params PassiveEffectDefinition[] effects) => new()
+    {
+        Id = id,
+        Name = id,
+        Kind = "Passive",
+        Build = "Physical",
+        Branch = branch,
+        Parent = parent,
+        ParentMinStep = 3,
+        ProgressEvent = progressEvent,
+        Effects = effects.Length > 0 ? effects.ToList() : new List<PassiveEffectDefinition> { Effect("MaxHp", "Character", 20, "Beginner") }
+    };
+
+    private static PassiveEffectDefinition Effect(string stat, string scope, float percent, string unlockGrade) => new()
+    {
+        Stat = stat,
+        Scope = scope,
+        Percent = percent,
+        UnlockGrade = unlockGrade
+    };
+
+    private static void AssertRejected(string expectedMessagePart, params SkillDefinition[] definitions)
+    {
+        var exception = Assert.Throws<InvalidOperationException>(() => SkillCatalog.Build(definitions));
+        Assert.Contains(expectedMessagePart, exception.Message);
+    }
+
+    // --- 실제 데이터 ---
 
     [Theory]
     [InlineData(WeaponKind.OneHanded)]
@@ -61,10 +107,79 @@ public class SkillCatalogTests
     }
 
     [Fact]
-    public void RealCatalog_NoWeaponWithoutSkillsCanCast_AndSkillCountMatchesWeapons()
+    public void RealCatalog_SlotPathKeepsSixteenSkills_AndNoWeaponCanCast()
     {
-        Assert.Equal(16, SkillCatalog.All().Count());
+        Assert.Equal(16, SkillCatalog.SlotSkills().Count());
         Assert.False(SkillCatalog.TryGet(WeaponKind.None, 1, out _));
+    }
+
+    [Fact]
+    public void RealCatalog_HasBothRoots_AndIdLookupFindsEveryNode()
+    {
+        Assert.True(SkillCatalog.TryGet("knight_slash", out SkillDefinition knight));
+        Assert.Equal(SkillKind.Basic, knight.KindValue);
+        Assert.Equal(SkillBuild.Physical, knight.BuildValue);
+
+        Assert.True(SkillCatalog.TryGet("arcane_bolt", out SkillDefinition arcane));
+        Assert.Equal(SkillKind.Basic, arcane.KindValue);
+        Assert.Equal(SkillBuild.Magic, arcane.BuildValue);
+
+        foreach (SkillDefinition skill in SkillCatalog.All())
+        {
+            Assert.True(SkillCatalog.TryGet(skill.Id, out SkillDefinition found));
+            Assert.Same(skill, found);
+        }
+
+        Assert.False(SkillCatalog.TryGet("no_such_skill", out _));
+    }
+
+    // 기존 16개의 새 이름(기획서 갈래별 표). id는 바뀌지 않았다.
+    [Theory]
+    [InlineData("ohs_pierce", "스위프트 피어스")]
+    [InlineData("ohs_whirlwind", "블레이드 사이클론")]
+    [InlineData("ohs_leap_slam", "스카이폴 스트라이크")]
+    [InlineData("ohs_sword_wave", "스텔라 엣지")]
+    [InlineData("ths_smash", "타이탄 스매시")]
+    [InlineData("ths_great_spin", "워윈드 스핀")]
+    [InlineData("ths_earth_cleave", "레이라인 클리브")]
+    [InlineData("ths_fury_strike", "버서커 레이지")]
+    [InlineData("spear_flurry", "랜서 플러리")]
+    [InlineData("spear_charge", "크루세이더 차지")]
+    [InlineData("spear_throw", "썬더 재블린")]
+    [InlineData("spear_ascension", "드래곤 어센트")]
+    [InlineData("wand_fireball", "파이어볼")]
+    [InlineData("wand_frost_nova", "프로스트 노바")]
+    [InlineData("wand_lightning", "디바인 라이트닝")]
+    [InlineData("wand_meteor", "메테오 스트라이크")]
+    public void RealCatalog_ExistingSkillsHaveNewNames(string id, string name)
+    {
+        Assert.True(SkillCatalog.TryGet(id, out SkillDefinition skill));
+        Assert.Equal(name, skill.Name);
+    }
+
+    [Fact]
+    public void RealCatalog_DivineLightningIsLightningTier3()
+    {
+        Assert.True(SkillCatalog.TryGet("wand_lightning", out SkillDefinition skill));
+        Assert.Equal(SkillBranch.Lightning, skill.BranchValue);
+        Assert.Equal(3, skill.Tier);
+    }
+
+    [Fact]
+    public void RealCatalog_MagicActivesNeedWand_PhysicalActivesNeedTheirBranchWeapon()
+    {
+        foreach (SkillDefinition skill in SkillCatalog.All().Where(s => s.KindValue == SkillKind.Active))
+        {
+            var weapon = Enum.Parse<WeaponKind>(skill.WeaponType, ignoreCase: true);
+            if (skill.BuildValue == SkillBuild.Magic)
+            {
+                Assert.Equal(WeaponKind.Wand, weapon);
+            }
+            else
+            {
+                Assert.NotEqual(WeaponKind.Wand, weapon);
+            }
+        }
     }
 
     [Fact]
@@ -74,50 +189,168 @@ public class SkillCatalogTests
 
         Assert.Equal(3, flurry.Hits);
         Assert.True(flurry.HitIntervalSeconds > 0f);
-        Assert.Equal(3.0f, flurry.Hits * flurry.DamageMultiplier, 2);
+        Assert.Equal(3.0f, flurry.TotalMultiplier, 2);
     }
 
     [Fact]
-    public void RealCatalog_LastHitHappensWithinCastLock_ForEverySkill()
+    public void RealCatalog_EveryActiveIsWithinBalanceRules()
     {
-        // 마지막 타격이 시전 잠금이 풀린 뒤에 일어나면, 그 사이 새 시전(CastSerial 증가)이 남은 타격을 무효로 만들 수 있다.
-        foreach (SkillDefinition skill in SkillCatalog.All())
+        foreach (SkillDefinition skill in SkillCatalog.All().Where(s => s.KindValue == SkillKind.Active))
         {
-            float lastHit = skill.HitDelaySeconds + (skill.Hits - 1) * skill.HitIntervalSeconds;
-            Assert.True(lastHit <= skill.CastLockSeconds, $"{skill.Id}: 마지막 타격({lastHit}s)이 시전 잠금({skill.CastLockSeconds}s)보다 늦음");
+            float perCooldown = skill.TotalMultiplier / skill.CooldownSeconds;
+            Assert.InRange(perCooldown, SkillCatalog.MinTotalMultiplierPerCooldown - 0.0001f, SkillCatalog.MaxTotalMultiplierPerCooldown + 0.0001f);
+
+            // 마지막 타격이 시전 잠금이 풀린 뒤에 일어나면, 그 사이 새 시전(CastSerial 증가)이 남은 타격을 무효로 만들 수 있다.
+            Assert.True(skill.LastHitSeconds <= skill.CastLockSeconds + 0.0001f,
+                $"{skill.Id}: 마지막 타격({skill.LastHitSeconds}s)이 시전 잠금({skill.CastLockSeconds}s)보다 늦음");
         }
     }
 
     [Fact]
-    public void Build_AcceptsValidDefinitions()
+    public void RealCatalog_PassivesHaveMainEffect_AndApplyOnlyServerStats()
     {
-        var result = SkillCatalog.Build(new[] { Valid("a", 1, 3), Valid("b", 2, 6, "Circle"), Valid("c", 3, 9, "Cone") });
+        List<SkillDefinition> passives = SkillCatalog.All().Where(s => s.KindValue == SkillKind.Passive).ToList();
+        Assert.NotEmpty(passives);
 
-        Assert.Equal(3, result.Count);
+        foreach (SkillDefinition passive in passives)
+        {
+            Assert.Single(passive.Effects, e => e.UnlockGradeKind == SkillGrade.Beginner);
+            Assert.Equal(0, passive.ManaCost);
+            Assert.Equal(0f, passive.CooldownSeconds);
+        }
+    }
+
+    // --- 검증 규칙 ---
+
+    [Fact]
+    public void Build_AcceptsValidTree()
+    {
+        SkillCatalogData result = SkillCatalog.Build(new[]
+        {
+            Root(),
+            Active("a", 1, slot: 1, unlockLevel: 3),
+            Active("b", 2, "a", shape: "Circle"),
+            Active("c", 3, "b", shape: "Cone"),
+            Passive("p", "a", "OneHanded", "BranchHit", Effect("SkillCooldown", "Branch", -14, "Beginner"))
+        });
+
+        Assert.Equal(5, result.ById.Count);
+        Assert.Single(result.BySlot);
     }
 
     [Fact]
     public void Build_RejectsWrongUnlockLevelForSlot()
     {
-        Assert.Throws<InvalidOperationException>(() => SkillCatalog.Build(new[] { Valid(slot: 2, unlockLevel: 3) }));
+        AssertRejected("UnlockLevel", Root(), Active(slot: 2, unlockLevel: 3));
+        AssertRejected("UnlockLevel", Root(), Active(slot: 0, unlockLevel: 3));
     }
 
     [Fact]
     public void Build_RejectsDuplicateWeaponSlotAndDuplicateId()
     {
-        Assert.Throws<InvalidOperationException>(() => SkillCatalog.Build(new[] { Valid("a"), Valid("b") }));
-        Assert.Throws<InvalidOperationException>(() => SkillCatalog.Build(new[] { Valid("a", 1, 3), Valid("a", 2, 6) }));
+        AssertRejected("중복", Root(), Active("a", slot: 1, unlockLevel: 3), Active("b", slot: 1, unlockLevel: 3));
+        AssertRejected("중복", Root(), Active("a"), Active("a"));
     }
 
     [Fact]
     public void Build_RejectsUnknownShapeWeaponAndNonPositiveValues()
     {
-        Assert.Throws<InvalidOperationException>(() => SkillCatalog.Build(new[] { Valid(shape: "Triangle") }));
-        Assert.Throws<InvalidOperationException>(() => SkillCatalog.Build(new[] { Valid().with0("WeaponType", "Bow") }));
-        Assert.Throws<InvalidOperationException>(() => SkillCatalog.Build(new[] { Valid().with0("ManaCost", 0) }));
-        Assert.Throws<InvalidOperationException>(() => SkillCatalog.Build(new[] { Valid().with0("CooldownSeconds", 0f) }));
-        Assert.Throws<InvalidOperationException>(() => SkillCatalog.Build(new[] { Valid().with0("DamageMultiplier", 0f) }));
-        Assert.Throws<InvalidOperationException>(() => SkillCatalog.Build(new[] { Valid().with0("Hits", 3) })); // 연타인데 간격 없음
+        AssertRejected("Shape", Root(), Active(shape: "Triangle"));
+        AssertRejected("WeaponType", Root(), Active().with0("WeaponType", "Bow"));
+        AssertRejected("ManaCost", Root(), Active().with0("ManaCost", 0));
+        AssertRejected("CooldownSeconds", Root(), Active().with0("CooldownSeconds", 0f));
+        AssertRejected("DamageMultiplier", Root(), Active().with0("DamageMultiplier", 0f));
+        AssertRejected("HitIntervalSeconds", Root(), Active().with0("Hits", 3)); // 연타인데 간격 없음
+    }
+
+    [Fact]
+    public void Build_RejectsMissingParent()
+    {
+        AssertRejected("선행 노드 'ghost'", Root(), Active(parent: "ghost"));
+        AssertRejected("선행 노드가 필요", Root(), Active(parent: "").with0("ParentMinStep", 0));
+    }
+
+    [Fact]
+    public void Build_RejectsParentCycle()
+    {
+        AssertRejected("순환", Root(), Passive("p1", "p2"), Passive("p2", "p1"));
+    }
+
+    [Fact]
+    public void Build_RejectsMissingOrDuplicateRoot()
+    {
+        AssertRejected("루트", Active());
+        AssertRejected("루트", Root(id: "r1"), Root(id: "r2"), Active(parent: "r1"));
+    }
+
+    [Fact]
+    public void Build_RejectsBrokenTierChain()
+    {
+        // 2단계가 루트에 바로 붙음, 3단계가 1단계에 붙음(단계 건너뜀), 같은 단계끼리 연결.
+        AssertRejected("2단계 스킬의 선행", Root(), Active("a", 2, "root"));
+        AssertRejected("3단계 스킬의 선행", Root(), Active("a", 1), Active("b", 3, "a"));
+        AssertRejected("2단계 스킬의 선행", Root(), Active("a", 1), Active("b", 2, "a"), Active("c", 2, "b"));
+        AssertRejected("1단계 스킬의 선행 노드는 루트", Root(), Active("a", 1), Active("b", 1, "a"));
+    }
+
+    [Fact]
+    public void Build_RejectsBranchThatDoesNotMatchBuildOrWeapon()
+    {
+        AssertRejected("빌드가 아닙니다", Root(), Active().with0("Branch", "Fire"));
+        AssertRejected("WeaponType은 OneHanded", Root(), Active().with0("WeaponType", "Wand"));
+        AssertRejected("빌드가 다릅니다", Root(), Root("Magic", "magic_root"), Active().with0("Parent", "magic_root"));
+    }
+
+    [Fact]
+    public void Build_RejectsMissingNodeFields()
+    {
+        AssertRejected("Kind", Root(), Active().with0("Kind", ""));
+        AssertRejected("Build", Root(), Active().with0("Build", "Hybrid"));
+        AssertRejected("Role", Root(), Active().with0("Role", ""));
+        AssertRejected("Tier", Root(), Active().with0("Tier", 5));
+        AssertRejected("ParentMinStep", Root(), Active().with0("ParentMinStep", 0));
+        AssertRejected("ParentMinStep", Root(), Active().with0("ParentMinStep", 31));
+        AssertRejected("Name", Root(), Active().with0("Name", ""));
+    }
+
+    [Fact]
+    public void Build_RejectsTotalMultiplierPerCooldownOutsideRange()
+    {
+        AssertRejected("쿨다운당 총 배율", Root(), Active().with0("DamageMultiplier", 1.2f)); // 0.24
+        AssertRejected("쿨다운당 총 배율", Root(), Active().with0("DamageMultiplier", 3.1f)); // 0.62
+        SkillCatalog.Build(new[] { Root(), Active().with0("DamageMultiplier", 1.25f) }); // 경계값 0.25는 통과
+    }
+
+    [Fact]
+    public void Build_RejectsHitAfterCastLock()
+    {
+        AssertRejected("마지막 타격", Root(), Active().with0("HitDelaySeconds", 0.6f));
+
+        // 연타: 0.2 + 2 x 0.2 = 0.6 > 잠금 0.5. 총 배율은 0.5 x 3 / 5 = 0.3으로 범위 안.
+        SkillDefinition combo = Active().with0("Hits", 3).with0("HitIntervalSeconds", 0.2f).with0("DamageMultiplier", 0.5f);
+        AssertRejected("마지막 타격", Root(), combo);
+    }
+
+    [Fact]
+    public void Build_RejectsInvalidRootAndPassiveFields()
+    {
+        AssertRejected("루트는", Root().with0("ManaCost", 5));
+        AssertRejected("루트는", Root().with0("Parent", "x").with0("ParentMinStep", 3));
+        AssertRejected("패시브는", Root(), Passive().with0("ManaCost", 5));
+        AssertRejected("ProgressEvent", Root(), Passive().with0("ProgressEvent", "Jump"));
+        AssertRejected("BranchHit 패시브는 Branch", Root(), Passive(progressEvent: "BranchHit"));
+    }
+
+    [Fact]
+    public void Build_RejectsInvalidPassiveEffects()
+    {
+        // 주 효과 없음, 감소 효과인데 양수, 스킬 보정인데 캐릭터 범위, 갈래 없는 패시브의 갈래 범위, 같은 등급 효과 중복.
+        AssertRejected("주 효과", Root(), Passive(effects: new[] { Effect("MaxHp", "Character", 5, "Intermediate") }));
+        AssertRejected("부호", Root(), Passive(effects: new[] { Effect("SkillCooldown", "Build", 14, "Beginner") }));
+        AssertRejected("Scope", Root(), Passive(effects: new[] { Effect("SkillDamage", "Character", 10, "Beginner") }));
+        AssertRejected("갈래 패시브에만", Root(), Passive(effects: new[] { Effect("SkillDamage", "Branch", 10, "Beginner") }));
+        AssertRejected("중복", Root(), Passive(effects: new[] { Effect("MaxHp", "Character", 5, "Beginner"), Effect("MaxMp", "Character", 5, "Beginner") }));
+        AssertRejected("Stat", Root(), Passive(effects: new[] { Effect("CritChance", "Character", 5, "Beginner") }));
     }
 
     [Fact]

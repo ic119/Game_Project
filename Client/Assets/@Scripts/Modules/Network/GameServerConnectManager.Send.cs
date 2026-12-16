@@ -196,18 +196,55 @@ namespace Incheol.Modules
         }
 
         /// <summary>
-        /// 액티브 스킬 사용을 GameServer에 요청한다(Game_SkillRequest). 슬롯(숫자 키 1~4)과 시전 방향(yaw, 도)만 보낸다 - 어떤 스킬인지, 해금 레벨,
+        /// 액티브 스킬 사용을 GameServer에 요청한다(Game_SkillRequest). 스킬 id와 시전 방향(yaw, 도)만 보낸다 - 습득/핫바 등록/무기 조건,
         /// 마나, 쿨다운, 범위, 피해는 모두 서버가 판정하고 결과는 OnSkillResultReceived로 돌아온다. 접속 전이면 false를 반환한다.
         /// </summary>
-        public bool SendSkill(int slot, float rotationY)
+        public bool SendSkill(string skillId, float rotationY)
         {
-            if (!isConnected)
+            if (!isConnected || string.IsNullOrEmpty(skillId))
             {
                 return false;
             }
 
-            var request = new GameSkillRequestPacket { PlayerId = localPlayerId, Slot = slot, RotationY = rotationY };
+            var request = new GameSkillRequestPacket { PlayerId = localPlayerId, SkillId = skillId, RotationY = rotationY };
             _ = SendAsync(GameOpCode.Game_SkillRequest, request.Encode());
+            return true;
+        }
+
+        /// <summary>
+        /// 핫바(숫자 1~4) 배정을 GameServer에 요청한다(Game_HotbarSetRequest). 4칸의 스킬 id(빈 칸은 빈 문자열)를 한 번에 보낸다.
+        /// 서버가 습득 여부/중복을 검증하고, 결과로 서버의 현재 핫바가 OnHotbarReceived로 온다. 접속 전이면 false를 반환한다.
+        /// </summary>
+        public bool SendHotbarSet(System.Collections.Generic.IReadOnlyList<string> skillIds)
+        {
+            if (!isConnected || skillIds == null)
+            {
+                return false;
+            }
+
+            var request = new GameHotbarSetRequestPacket { PlayerId = localPlayerId };
+            foreach (string id in skillIds)
+            {
+                request.SkillIds.Add(id ?? string.Empty);
+            }
+
+            _ = SendAsync(GameOpCode.Game_HotbarSetRequest, request.Encode());
+            return true;
+        }
+
+        /// <summary>
+        /// 스킬 트리 노드 습득을 GameServer에 요청한다(Game_SkillLearnRequest). 선행 노드 단계 검증은 서버가 하고, 결과는 OnSkillLearnResultReceived,
+        /// 바뀐 진행도는 OnSkillBookReceived로 온다. 접속 전이면 false를 반환한다.
+        /// </summary>
+        public bool SendSkillLearn(string skillId)
+        {
+            if (!isConnected || string.IsNullOrEmpty(skillId))
+            {
+                return false;
+            }
+
+            var request = new GameSkillLearnRequestPacket { PlayerId = localPlayerId, SkillId = skillId };
+            _ = SendAsync(GameOpCode.Game_SkillLearnRequest, request.Encode());
             return true;
         }
 

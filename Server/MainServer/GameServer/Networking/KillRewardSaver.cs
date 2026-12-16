@@ -1,8 +1,9 @@
 using GameServer.Logging;
+using GameServer.Skills;
 using Microsoft.Extensions.Logging;
 namespace GameServer.Networking
 {
-    // 몬스터 처치 보상을 MainServer에 저장한다. 세션과 분리된 백그라운드 작업으로, 실패하면 잠시 뒤 다시 보낸다.
+    // 몬스터 처치 보상(과 스킬 상태, EnqueueSkillSave)을 MainServer에 저장한다. 세션과 분리된 백그라운드 작업으로, 실패하면 잠시 뒤 다시 보낸다.
     // 예전에는 처치한 세션의 수신 루프가 저장을 직접 기다렸다(ClientSession.HandleMonsterAttackRequest) -
     // 한 번 실패하면(MainServer 순단/타임아웃) 골드/아이템이 로그만 남기고 사라졌고, 세션 종료 토큰으로 호출해 처치 직후
     // 접속을 끊으면 저장이 중간에 취소됐으며, MainServer가 느린 동안 그 플레이어의 이동/공격 처리까지 멈췄다.
@@ -44,11 +45,24 @@ namespace GameServer.Networking
         public void Enqueue(long characterId, int level, int exp, int goldGained, IReadOnlyList<(string ItemId, int Qty)> items)
         {
             var reward = new PendingKillReward(Guid.NewGuid(), characterId, level, exp, goldGained, items);
+            EnqueueSave(characterId, "처치 보상", reward.ToString(),
+                ct => _mainServerApi.SaveKillRewardsAsync(reward.RewardId, reward.CharacterId, reward.Level, reward.Exp, reward.GoldGained, reward.Items, ct));
+        }
 
+        // 스킬 상태(습득/등급/레벨/숙련도/핫바) 전체 저장을 같은 캐릭터별 순서로 예약한다. 처치 보상과 한 줄로 묶여 있어 입장 시
+        // WaitForPendingAsync가 둘 다 기다린다(옛 스킬 상태를 읽고 시작하지 않게). 같은 상태를 다시 보내도 MainServer가 버전으로 걸러 중복 반영이 없다.
+        public void EnqueueSkillSave(long characterId, SkillSaveData data)
+        {
+            EnqueueSave(characterId, "스킬 상태", $"CharacterId={characterId}, Revision={data.Revision}, Skills={data.Skills.Count}",
+                ct => _mainServerApi.SaveSkillStateAsync(characterId, data, ct));
+        }
+
+        private void EnqueueSave(long characterId, string kind, string description, Func<CancellationToken, Task<InternalApiResult>> save)
+        {
             lock (_lock)
             {
                 Task previous = _tails.TryGetValue(characterId, out Task? tail) ? tail : Task.CompletedTask;
-                Task next = SaveAfterAsync(previous, reward);
+                Task next = SaveAfterAsync(previous, kind, description, save);
                 _tails[characterId] = next;
 
                 // 끝났을 때 자신이 여전히 마지막이면 목록에서 뺀다(그 사이 새 저장이 뒤에 붙었으면 그대로 둔다).
@@ -106,7 +120,7 @@ namespace GameServer.Networking
         }
 
         // 예외를 밖으로 내보내지 않는다 - 뒤에 붙은 저장이 이 작업을 기다리므로, 여기서 실패해도 다음 저장은 진행돼야 한다.
-        private async Task SaveAfterAsync(Task previous, PendingKillReward reward)
+        private async Task SaveAfterAsync(Task previous, string kind, string description, Func<CancellationToken, Task<InternalApiResult>> save)
         {
             // Enqueue의 lock 안에서 HTTP 호출까지 동기로 진행되지 않도록 먼저 양보한다.
             await Task.Yield();
@@ -117,27 +131,26 @@ namespace GameServer.Networking
             {
                 for (int attempt = 0; ; attempt++)
                 {
-                    InternalApiResult result = await _mainServerApi.SaveKillRewardsAsync(
-                        reward.RewardId, reward.CharacterId, reward.Level, reward.Exp, reward.GoldGained, reward.Items, ct);
+                    InternalApiResult result = await save(ct);
 
                     if (result == InternalApiResult.Success)
                     {
                         if (attempt > 0)
                         {
-                            Log.LogInformation("처치 보상 저장 재시도 성공 ({Attempt}회 재시도) : {Reward}", attempt, reward);
+                            Log.LogInformation("{Kind} 저장 재시도 성공 ({Attempt}회 재시도) : {Description}", kind, attempt, description);
                         }
                         return;
                     }
 
                     if (result == InternalApiResult.PermanentFailure)
                     {
-                        Log.LogWarning("처치 보상 저장 거부 - 보상이 반영되지 않았습니다 : {Reward}", reward);
+                        Log.LogWarning("{Kind} 저장 거부 - 반영되지 않았습니다 : {Description}", kind, description);
                         return;
                     }
 
                     if (attempt >= RetryDelays.Length)
                     {
-                        Log.LogError("처치 보상 저장 재시도 한도 초과 - 보상이 반영되지 않았습니다 : {Reward}", reward);
+                        Log.LogError("{Kind} 저장 재시도 한도 초과 - 반영되지 않았습니다 : {Description}", kind, description);
                         return;
                     }
 
@@ -146,11 +159,11 @@ namespace GameServer.Networking
             }
             catch (OperationCanceledException)
             {
-                Log.LogWarning("서버 종료로 처치 보상 저장 취소 - 보상이 반영되지 않았습니다 : {Reward}", reward);
+                Log.LogWarning("서버 종료로 {Kind} 저장 취소 - 반영되지 않았습니다 : {Description}", kind, description);
             }
             catch (Exception ex)
             {
-                Log.LogError(ex, "처치 보상 저장 중 오류 - 보상이 반영되지 않았습니다 : {Reward}", reward);
+                Log.LogError(ex, "{Kind} 저장 중 오류 - 반영되지 않았습니다 : {Description}", kind, description);
             }
         }
 

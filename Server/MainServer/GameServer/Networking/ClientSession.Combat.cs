@@ -154,7 +154,9 @@ namespace GameServer.Networking
                 return;
             }
 
-            MonsterAttackResult result = room.ApplyMonsterAttack(request.MonsterId, playerId, attacker.AttackPower, request.Timestamp);
+            // 무기를 들고 있으면 빌드 루트(나이트 슬래시/아케인 볼트)가 기본 공격을 대체한다 - 루트 배율과 등급/패시브를 적용한 공격력이다.
+            int attackPower = room.CalculateBasicAttackPower(playerId, attacker);
+            MonsterAttackResult result = room.ApplyMonsterAttack(request.MonsterId, playerId, attackPower, request.Timestamp);
             ProcessMonsterAttackResult(request.MonsterId, playerId, attacker, result);
         }
 

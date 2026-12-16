@@ -131,6 +131,9 @@ namespace Incheol.View.UI
                 GameSkillCastStatus.LevelTooLow => "아직 사용할 수 없는 스킬입니다",
                 GameSkillCastStatus.OnCooldown => "재사용 대기 중입니다",
                 GameSkillCastStatus.NoSkill => "사용할 수 없는 스킬입니다",
+                GameSkillCastStatus.NotLearned => "아직 배우지 않은 스킬입니다",
+                GameSkillCastStatus.NotOnHotbar => "단축키에 등록되지 않은 스킬입니다",
+                GameSkillCastStatus.WrongWeapon => "지금 무기로는 쓸 수 없는 스킬입니다",
                 _ => null,
             };
 

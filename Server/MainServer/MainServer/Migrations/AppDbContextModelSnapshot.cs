@@ -135,6 +135,9 @@ namespace MainServer.Migrations
                         .IsRequired()
                         .HasColumnType("longtext");
 
+                    b.Property<long>("SkillRevision")
+                        .HasColumnType("bigint");
+
                     b.Property<int>("Str")
                         .HasColumnType("int");
 
@@ -181,6 +184,51 @@ namespace MainServer.Migrations
                         .IsUnique();
 
                     b.ToTable("character_items", (string)null);
+                });
+
+            modelBuilder.Entity("MainServer.CharacterServer.Entities.CharacterSkill", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("CharacterId")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("Grade")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("HotbarSlot")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Proficiency")
+                        .HasColumnType("int");
+
+                    b.Property<int>("PromotionProgress")
+                        .HasColumnType("int");
+
+                    b.Property<string>("SkillId")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CharacterId", "HotbarSlot")
+                        .IsUnique();
+
+                    b.HasIndex("CharacterId", "SkillId")
+                        .IsUnique();
+
+                    b.ToTable("character_skills", (string)null);
                 });
 
             modelBuilder.Entity("MainServer.CharacterServer.Entities.CharacterSlot", b =>
@@ -240,6 +288,17 @@ namespace MainServer.Migrations
                 });
 
             modelBuilder.Entity("MainServer.CharacterServer.Entities.CharacterItem", b =>
+                {
+                    b.HasOne("MainServer.CharacterServer.Entities.Character", "Character")
+                        .WithMany()
+                        .HasForeignKey("CharacterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Character");
+                });
+
+            modelBuilder.Entity("MainServer.CharacterServer.Entities.CharacterSkill", b =>
                 {
                     b.HasOne("MainServer.CharacterServer.Entities.Character", "Character")
                         .WithMany()

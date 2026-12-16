@@ -372,6 +372,85 @@ namespace MainServer.CharacterServer.Services
         // 예전에는 각 요청이 "읽고 -> 메모리에서 더하고/빼고 -> 쓰기"를 따로 해서, 처치 보상 저장(GameServer 백그라운드)과 물약 차감,
         // 아이템 버리기가 겹치면 한쪽의 수량 변경이 사라지거나, 지워진 행을 갱신하려다 저장 자체가 실패했다.
         // 잠금은 이 행에만 걸리고(다른 캐릭터와는 무관) 반드시 먼저 잡은 뒤 데이터를 읽어야 최신 값을 본다.
+        // 서버 간 API 전용(GameServer가 입장 시 호출). 캐릭터가 없으면 null.
+        public async Task<SkillStateResponse?> GetSkillStateAsync(long characterId)
+        {
+            var character = await _db.Characters.AsNoTracking().FirstOrDefaultAsync(c => c.Id == characterId);
+            if (character is null)
+                return null;
+
+            var skills = await _db.CharacterSkills.AsNoTracking()
+                .Where(cs => cs.CharacterId == characterId)
+                .OrderBy(cs => cs.Id)
+                .Select(cs => new CharacterSkillDto(cs.SkillId, cs.Grade, cs.Level, cs.Proficiency, cs.PromotionProgress, cs.HotbarSlot))
+                .ToListAsync();
+
+            return new SkillStateResponse(character.SkillRevision, skills);
+        }
+
+        // 서버 간 API 전용. GameServer가 판정한 스킬 상태 전체로 캐릭터의 CharacterSkill 행을 바꾼다. 저장된 버전보다 _revision이
+        // 크지 않으면 아무것도 바꾸지 않는다(재시도/지연된 옛 상태). 값 형식만 검사하고(노드 존재/선행 조건은 GameServer가 판정한다),
+        // 잘못된 형식이면 InvalidOperationException(400). 캐릭터가 없으면 false.
+        public async Task<bool> SaveSkillStateAsync(long characterId, SaveSkillStateRequest request)
+        {
+            ValidateSkillState(request);
+
+            await using var transaction = await BeginCharacterLockAsync(characterId);
+
+            var character = await _db.Characters.FirstOrDefaultAsync(c => c.Id == characterId);
+            if (character is null)
+                return false;
+
+            if (request._revision <= character.SkillRevision)
+                return true;
+
+            var existing = await _db.CharacterSkills.Where(cs => cs.CharacterId == characterId).ToListAsync();
+            _db.CharacterSkills.RemoveRange(existing);
+            // 지운 행과 새 행의 (CharacterId, HotbarSlot)/(CharacterId, SkillId) 유니크 인덱스가 같은 저장 안에서 부딪히지 않게 먼저 지운다.
+            await _db.SaveChangesAsync();
+
+            var now = DateTime.UtcNow;
+            foreach (var skill in request._skills)
+            {
+                _db.CharacterSkills.Add(new CharacterSkill
+                {
+                    CharacterId = characterId,
+                    SkillId = skill._skillId,
+                    Grade = skill._grade,
+                    Level = skill._level,
+                    Proficiency = skill._proficiency,
+                    PromotionProgress = skill._promotionProgress,
+                    HotbarSlot = skill._hotbarSlot,
+                    UpdatedAt = now
+                });
+            }
+
+            character.SkillRevision = request._revision;
+            character.UpdatedAt = now;
+
+            await _db.SaveChangesAsync();
+            await transaction.CommitAsync();
+            return true;
+        }
+
+        private static void ValidateSkillState(SaveSkillStateRequest request)
+        {
+            if (request._revision <= 0 || request._skills is null)
+                throw new InvalidOperationException("스킬 상태 버전/목록이 잘못됐습니다.");
+
+            var ids = new HashSet<string>();
+            var slots = new HashSet<int>();
+            foreach (var skill in request._skills)
+            {
+                if (string.IsNullOrEmpty(skill._skillId) || skill._skillId.Length > 64 || !ids.Add(skill._skillId))
+                    throw new InvalidOperationException($"스킬 id가 비었거나 너무 길거나 중복됩니다: {skill._skillId}");
+                if (skill._grade is < 1 or > 3 || skill._level is < 1 or > 10 || skill._proficiency < 0 || skill._promotionProgress < 0)
+                    throw new InvalidOperationException($"스킬 등급/레벨/숙련도가 범위를 벗어났습니다: {skill._skillId}");
+                if (skill._hotbarSlot is { } slot && (slot is < 1 or > 4 || !slots.Add(slot)))
+                    throw new InvalidOperationException($"핫바 칸이 범위를 벗어났거나 중복됩니다: {skill._skillId}");
+            }
+        }
+
         private async Task<IDbContextTransaction> BeginCharacterLockAsync(long characterId)
         {
             var transaction = await _db.Database.BeginTransactionAsync();

@@ -122,7 +122,8 @@ namespace GameServer.Networking
             info.RotationY = destination.RotationY;
 
             GameRoom nextRoom = _mapRooms.GetOrCreate(request.MapId);
-            var (visiblePlayers, visibleMonsters) = nextRoom.Join(info, this);
+            // 스킬 상태(쿨다운 포함)는 같은 객체를 새 방에 넘긴다 - 맵 이동으로 쿨다운이 초기화되지 않는다.
+            var (visiblePlayers, visibleMonsters) = nextRoom.Join(info, this, _skillBook);
 
             _room = nextRoom;
             _mapId = request.MapId;

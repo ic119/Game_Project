@@ -7,7 +7,8 @@ namespace GameServer.Skills
         public const float TargetRadius = 0.5f;
 
         // 대상이 범위 안이면 true. 대상 정렬(가까운 순)에 쓰도록 시전자와의 거리 제곱을 함께 돌려준다.
-        public static bool TryHit(SkillDefinition skill, float originX, float originZ, float rotationYDegrees, float targetX, float targetZ, out float distanceSquared)
+        // lengthScale은 직선(Line) 길이에 곱하는 패시브 보정(드래곤랜스 마스터리)이다. 원/부채꼴에는 쓰지 않는다.
+        public static bool TryHit(SkillDefinition skill, float originX, float originZ, float rotationYDegrees, float targetX, float targetZ, out float distanceSquared, float lengthScale = 1f)
         {
             float radians = rotationYDegrees * MathF.PI / 180f;
             float forwardX = MathF.Sin(radians);
@@ -23,7 +24,7 @@ namespace GameServer.Skills
             switch (skill.ShapeKind)
             {
                 case SkillShape.Line:
-                    return along >= -TargetRadius && along <= skill.Length + TargetRadius && side <= skill.Width * 0.5f + TargetRadius;
+                    return along >= -TargetRadius && along <= skill.Length * lengthScale + TargetRadius && side <= skill.Width * 0.5f + TargetRadius;
 
                 case SkillShape.Circle:
                 {

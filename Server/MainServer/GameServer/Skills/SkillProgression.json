@@ -1,0 +1,65 @@
+{
+  "activeTiers": [
+    {
+      "tier": 1,
+      "beginner": [7, 8, 10, 12, 14, 16, 19, 23, 27, 31],
+      "intermediate": [21, 25, 30, 35, 41, 49, 58, 68, 80, 94],
+      "advanced": [70, 83, 97, 115, 136, 160, 189, 223, 263],
+      "promotionToIntermediate": 30,
+      "promotionToAdvanced": 50
+    },
+    {
+      "tier": 2,
+      "beginner": [5, 6, 7, 9, 10, 12, 14, 17, 20, 23],
+      "intermediate": [16, 19, 22, 26, 31, 36, 43, 51, 60, 71],
+      "advanced": [52, 61, 73, 86, 101, 119, 141, 166, 196],
+      "promotionToIntermediate": 24,
+      "promotionToAdvanced": 36
+    },
+    {
+      "tier": 3,
+      "beginner": [4, 5, 6, 7, 8, 9, 11, 13, 15, 18],
+      "intermediate": [12, 14, 17, 20, 24, 28, 33, 39, 46, 54],
+      "advanced": [40, 47, 56, 66, 77, 91, 108, 127, 150],
+      "promotionToIntermediate": 18,
+      "promotionToAdvanced": 28
+    },
+    {
+      "tier": 4,
+      "beginner": [3, 3, 4, 5, 5, 6, 8, 9, 11, 12],
+      "intermediate": [8, 10, 12, 14, 16, 19, 23, 27, 31, 37],
+      "advanced": [27, 32, 38, 45, 53, 63, 74, 87, 103],
+      "promotionToIntermediate": 12,
+      "promotionToAdvanced": 20
+    }
+  ],
+
+  "activeGrades": [
+    { "grade": "Beginner",     "damageLv1": 1.00, "damageLv10": 1.18, "cooldownScale": 1.00, "manaCostScale": 1.00 },
+    { "grade": "Intermediate", "damageLv1": 1.22, "damageLv10": 1.40, "cooldownScale": 0.95, "manaCostScale": 1.05 },
+    { "grade": "Advanced",     "damageLv1": 1.44, "damageLv10": 1.62, "cooldownScale": 0.90, "manaCostScale": 1.10 }
+  ],
+
+  "passiveGrades": [
+    { "grade": "Beginner",     "mainLv1": 0.05, "mainLv10": 0.30, "sub1Lv1": 0,    "sub1Lv10": 0,    "sub2Lv1": 0,    "sub2Lv10": 0 },
+    { "grade": "Intermediate", "mainLv1": 0.35, "mainLv10": 0.65, "sub1Lv1": 0.07, "sub1Lv10": 0.50, "sub2Lv1": 0,    "sub2Lv10": 0 },
+    { "grade": "Advanced",     "mainLv1": 0.70, "mainLv10": 1.00, "sub1Lv1": 0.57, "sub1Lv10": 1.00, "sub2Lv1": 0.14, "sub2Lv10": 1.00 }
+  ],
+
+  "passiveLevelShares": {
+    "beginner": [4.3, 5.0, 5.9, 7.0, 8.2, 9.7, 11.5, 13.5, 16.0, 18.9],
+    "intermediate": [4.3, 5.0, 5.9, 7.0, 8.2, 9.7, 11.5, 13.5, 16.0, 18.9],
+    "advanced": [5.2, 6.2, 7.3, 8.6, 10.2, 12.0, 14.1, 16.7, 19.7]
+  },
+
+  "passiveEventTotals": [
+    { "event": "BuildHit",  "beginner": 300,  "intermediate": 900,   "advanced": 2400 },
+    { "event": "BranchHit", "beginner": 240,  "intermediate": 720,   "advanced": 1920 },
+    { "event": "Damaged",   "beginner": 180,  "intermediate": 540,   "advanced": 1440 },
+    { "event": "ManaSpent", "beginner": 3600, "intermediate": 10800, "advanced": 28800 }
+  ],
+
+  "recognitionIntervalRatio": 0.8,
+  "minCooldownScale": 0.6,
+  "minManaCostScale": 0.5
+}

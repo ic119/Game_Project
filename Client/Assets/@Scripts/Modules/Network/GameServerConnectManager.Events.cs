@@ -127,6 +127,21 @@ namespace Incheol.Modules
         public event Action<GameSkillCastBroadcastPacket> OnSkillCastReceived;
 
         /// <summary>
+        /// 서버가 가진 핫바(숫자 1~4) 상태(Game_HotbarNotify, 본인에게만). 입장 직후와 핫바 배정 요청의 결과로 온다.
+        /// </summary>
+        public event Action<GameHotbarNotifyPacket> OnHotbarReceived;
+
+        /// <summary>
+        /// 스킬 습득 요청의 결과(Game_SkillLearnResult, 본인에게만).
+        /// </summary>
+        public event Action<GameSkillLearnResultPacket> OnSkillLearnResultReceived;
+
+        /// <summary>
+        /// 본인의 스킬 진행도 전체(Game_SkillBookNotify). 입장 직후와 습득 직후에 온다.
+        /// </summary>
+        public event Action<GameSkillBookNotifyPacket> OnSkillBookReceived;
+
+        /// <summary>
         /// 다른 플레이어의 캐릭터 연출(레벨업, 물약 이펙트)이 일어났을 때 발생한다(Game_PlayerEffectBroadcast). 본인의 연출은 로컬에서 즉시 재생하므로
         /// 이 이벤트로 오지 않는다 - 원격 캐릭터 전용이다.
         /// </summary>

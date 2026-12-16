@@ -33,6 +33,13 @@
     "EquipSlot": "Weapon",
     "WeaponType": "OneHanded"
   },
+  "test_weapon_wand": {
+    "Name": "회귀테스트용 완드",
+    "MaxStack": 1,
+    "BonusAttackPower": 3,
+    "EquipSlot": "Weapon",
+    "WeaponType": "Wand"
+  },
   "test_potion_cooldown": {
     "Name": "회귀테스트용 물약",
     "MaxStack": 99,

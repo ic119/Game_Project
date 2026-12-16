@@ -317,6 +317,21 @@ namespace Incheol.Modules
                     pendingActions.Enqueue(() => OnSkillCastReceived?.Invoke(skillCast));
                     break;
 
+                case GameOpCode.Game_HotbarNotify:
+                    var hotbar = GameHotbarNotifyPacket.Decode(body);
+                    pendingActions.Enqueue(() => OnHotbarReceived?.Invoke(hotbar));
+                    break;
+
+                case GameOpCode.Game_SkillLearnResult:
+                    var learnResult = GameSkillLearnResultPacket.Decode(body);
+                    pendingActions.Enqueue(() => OnSkillLearnResultReceived?.Invoke(learnResult));
+                    break;
+
+                case GameOpCode.Game_SkillBookNotify:
+                    var skillBook = GameSkillBookNotifyPacket.Decode(body);
+                    pendingActions.Enqueue(() => OnSkillBookReceived?.Invoke(skillBook));
+                    break;
+
                 case GameOpCode.Game_PlayerEffectBroadcast:
                     var playerEffect = GamePlayerEffectBroadcastPacket.Decode(body);
                     pendingActions.Enqueue(() => OnPlayerEffectReceived?.Invoke(playerEffect));

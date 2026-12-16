@@ -1,0 +1,380 @@
+using Shared;
+using Shared.Networking.Packets;
+
+namespace GameServer.Skills
+{
+    // 습득한 노드 하나의 진행도. 숙련도(Proficiency, 현재 레벨에서 쌓은 양)와 승급 조건 카운터(PromotionProgress)는
+    // 저장/복원만 하고, 적립과 레벨업/승급 판정은 단계 4(숙련도와 승급)에서 붙는다.
+    public sealed class SkillProgress
+    {
+        public SkillProgress(SkillGrade grade, int level, int proficiency = 0, int promotionProgress = 0)
+        {
+            Grade = grade;
+            Level = level;
+            Proficiency = proficiency;
+            PromotionProgress = promotionProgress;
+        }
+
+        public SkillGrade Grade { get; }
+        public int Level { get; }
+        public int Proficiency { get; }
+        public int PromotionProgress { get; }
+
+        public int Step => SkillProgressionConfig.ToStep(Grade, Level);
+    }
+
+    // DB(MainServer character_skills)와 주고받는 스킬 상태 전체. Revision은 저장 버전으로, MainServer는 이 값 이하의 저장을 무시한다.
+    // Revision이 0이면 한 번도 저장하지 않은 캐릭터다(기존 캐릭터 이전 대상).
+    public sealed record SkillSaveData(long Revision, IReadOnlyList<SkillSaveEntry> Skills);
+
+    // Grade는 1 초급, 2 중급, 3 고급. HotbarSlot은 숫자 키 1~4 또는 null.
+    public sealed record SkillSaveEntry(string SkillId, int Grade, int Level, int Proficiency, int PromotionProgress, int? HotbarSlot);
+
+    // 시전 하나에 적용하는 최종 배율(등급/레벨 x 패시브). 기준값은 SkillDefinitions.json의 초급 Lv1 값이다.
+    public readonly record struct SkillModifiers(float DamageScale, float CooldownScale, float ManaCostScale, float LengthScale)
+    {
+        public static readonly SkillModifiers None = new(1f, 1f, 1f, 1f);
+
+        public int ApplyManaCost(int baseManaCost) => Math.Max(1, (int)MathF.Round(baseManaCost * ManaCostScale));
+
+        public float ApplyCooldown(float baseCooldownSeconds) => baseCooldownSeconds * CooldownScale;
+    }
+
+    // 한 캐릭터의 스킬 상태: 습득한 노드와 등급/레벨/숙련도, 핫바(숫자 1~4), 스킬별 쿨다운.
+    // 세션(ClientSession)이 갖고 다니며 맵을 옮겨도 같은 객체가 새 방에 넘어가고, 재접속하면 PlayerStateSnapshot으로 넘겨받는다 -
+    // 쿨다운이 방에 있으면 맵 이동/재접속으로 쿨다운을 지울 수 있다. 세션 스레드와 방(레벨업) 양쪽에서 부르므로 모든 접근을 lock한다.
+    // 저장할 값(습득/등급/레벨/숙련도/핫바)이 바뀔 때마다 Revision을 올린다 - 세션이 마지막으로 저장한 Revision과 비교해 저장 여부를 정하고,
+    // MainServer는 저장된 Revision 이하의 요청을 무시한다. 쿨다운은 저장하지 않는다(서버 재시작 시 초기화).
+    public sealed class PlayerSkillBook
+    {
+        public const int HotbarSize = SkillCatalog.SlotCount;
+
+        private readonly object _lock = new();
+        private readonly Dictionary<string, SkillProgress> _learned = new();
+        private readonly string?[] _hotbar = new string?[HotbarSize];
+        private readonly Dictionary<string, long> _cooldownUntilUtcTicks = new();
+        private long _revision;
+
+        // 빌드 루트(나이트 슬래시, 아케인 볼트)는 무기를 들고 하는 기본 공격이라 처음부터 습득한 상태다.
+        public PlayerSkillBook()
+        {
+            foreach (SkillDefinition root in SkillCatalog.All().Where(s => s.KindValue == SkillKind.Basic))
+            {
+                _learned[root.Id] = new SkillProgress(SkillGrade.Beginner, 1);
+            }
+        }
+
+        public long Revision
+        {
+            get
+            {
+                lock (_lock)
+                {
+                    return _revision;
+                }
+            }
+        }
+
+        // 예전 레벨 해금(3/6/9/12)으로 쓰던 스킬을 습득한 것으로 만들고, 장착 무기의 스킬을 원래 슬롯 순서대로 핫바에 놓는다.
+        // 한 번도 저장하지 않은 캐릭터(기존 캐릭터 이전, 새 캐릭터)의 시작 상태다 - 기존 캐릭터가 진행을 잃지 않게 한다.
+        public static PlayerSkillBook CreateFromLegacyLevel(int level, WeaponKind equippedWeapon)
+        {
+            var book = new PlayerSkillBook();
+            book.GrantLegacyUnlocks(level);
+
+            lock (book._lock)
+            {
+                for (int slot = 1; slot <= HotbarSize; slot++)
+                {
+                    if (SkillCatalog.TryGet(equippedWeapon, slot, out SkillDefinition skill) && book._learned.ContainsKey(skill.Id))
+                    {
+                        book._hotbar[slot - 1] = skill.Id;
+                        book._revision++;
+                    }
+                }
+            }
+
+            return book;
+        }
+
+        // DB에서 읽은 상태로 만든다. 카탈로그에 없는 노드(데이터에서 지워진 스킬)는 버리고 droppedSkillIds로 알린다 - 다음 저장 때 DB에서도 빠진다.
+        // 핫바는 액티브 스킬이고 칸이 비어 있을 때만 놓는다. 값 범위를 벗어난 등급/레벨은 가장 가까운 유효 값으로 맞춘다.
+        public static PlayerSkillBook FromSaveData(SkillSaveData data, out List<string> droppedSkillIds)
+        {
+            var book = new PlayerSkillBook();
+            droppedSkillIds = new List<string>();
+
+            lock (book._lock)
+            {
+                foreach (SkillSaveEntry entry in data.Skills)
+                {
+                    if (!SkillCatalog.TryGet(entry.SkillId, out SkillDefinition skill))
+                    {
+                        droppedSkillIds.Add(entry.SkillId);
+                        continue;
+                    }
+
+                    var grade = (SkillGrade)Math.Clamp(entry.Grade, (int)SkillGrade.Beginner, (int)SkillGrade.Advanced);
+                    int level = Math.Clamp(entry.Level, 1, SkillProgressionConfig.LevelsPerGrade);
+                    book._learned[skill.Id] = new SkillProgress(grade, level, Math.Max(0, entry.Proficiency), Math.Max(0, entry.PromotionProgress));
+
+                    if (entry.HotbarSlot is { } slot && slot is >= 1 and <= HotbarSize && book._hotbar[slot - 1] is null
+                        && skill.KindValue == SkillKind.Active)
+                    {
+                        book._hotbar[slot - 1] = skill.Id;
+                    }
+                }
+
+                book._revision = data.Revision;
+            }
+
+            return book;
+        }
+
+        // 저장할 상태 전체(Revision 포함). 루트도 함께 저장한다 - 루트도 등급/레벨이 오르는 노드다.
+        public SkillSaveData CreateSaveData()
+        {
+            lock (_lock)
+            {
+                var entries = _learned.Select(pair =>
+                {
+                    int index = Array.IndexOf(_hotbar, pair.Key);
+                    return new SkillSaveEntry(pair.Key, (int)pair.Value.Grade, pair.Value.Level, pair.Value.Proficiency, pair.Value.PromotionProgress,
+                        index >= 0 ? index + 1 : null);
+                }).ToList();
+
+                return new SkillSaveData(_revision, entries);
+            }
+        }
+
+        // 레벨로 열리던 예전 슬롯 스킬 중 아직 습득하지 않은 것을 초급 Lv1로 습득한다(이미 습득한 것은 그대로).
+        // 스킬 트리 화면(단계 5)이 들어오기 전까지 입장과 접속 중 레벨업에 호출해, 예전처럼 레벨업 즉시 새 스킬을 쓸 수 있게 한다.
+        public void GrantLegacyUnlocks(int level)
+        {
+            lock (_lock)
+            {
+                foreach (SkillDefinition skill in SkillCatalog.SlotSkills().Where(s => s.UnlockLevel <= level))
+                {
+                    if (_learned.TryAdd(skill.Id, new SkillProgress(SkillGrade.Beginner, 1)))
+                    {
+                        _revision++;
+                    }
+                }
+            }
+        }
+
+        // 선행 조건을 검사하지 않고 습득시킨다(이전 규칙/테스트용). 이미 습득했으면 false. 플레이어 요청은 TryLearn을 쓴다.
+        public bool Learn(string skillId, SkillGrade grade = SkillGrade.Beginner, int level = 1)
+        {
+            lock (_lock)
+            {
+                if (!_learned.TryAdd(skillId, new SkillProgress(grade, level)))
+                {
+                    return false;
+                }
+
+                _revision++;
+                return true;
+            }
+        }
+
+        // 플레이어의 습득 요청(비용 없음). 노드가 있고(루트 제외), 아직 습득하지 않았고, 선행 노드를 습득해 요구 단계(ParentMinStep)에
+        // 도달했을 때만 초급 Lv1로 습득한다. 물리/마법 빌드와 여러 갈래에 동시에 투자할 수 있으므로 빌드/갈래 제한은 없다.
+        public SkillLearnStatus TryLearn(string skillId)
+        {
+            if (string.IsNullOrEmpty(skillId))
+            {
+                return SkillLearnStatus.InvalidRequest;
+            }
+
+            if (!SkillCatalog.TryGet(skillId, out SkillDefinition skill) || skill.KindValue == SkillKind.Basic)
+            {
+                return SkillLearnStatus.NoSkill;
+            }
+
+            lock (_lock)
+            {
+                if (_learned.ContainsKey(skill.Id))
+                {
+                    return SkillLearnStatus.AlreadyLearned;
+                }
+
+                if (!_learned.TryGetValue(skill.Parent, out SkillProgress? parent) || parent.Step < skill.ParentMinStep)
+                {
+                    return SkillLearnStatus.ParentNotReady;
+                }
+
+                _learned[skill.Id] = new SkillProgress(SkillGrade.Beginner, 1);
+                _revision++;
+                return SkillLearnStatus.Learned;
+            }
+        }
+
+        public bool TryGetProgress(string skillId, out SkillProgress progress)
+        {
+            lock (_lock)
+            {
+                return _learned.TryGetValue(skillId, out progress!);
+            }
+        }
+
+        // 습득한 노드 전체(진행도 알림용 복사본).
+        public List<(string SkillId, SkillProgress Progress)> GetLearned()
+        {
+            lock (_lock)
+            {
+                return _learned.Select(pair => (pair.Key, pair.Value)).ToList();
+            }
+        }
+
+        public bool IsLearned(string skillId)
+        {
+            lock (_lock)
+            {
+                return _learned.ContainsKey(skillId);
+            }
+        }
+
+        public bool IsOnHotbar(string skillId)
+        {
+            lock (_lock)
+            {
+                return Array.IndexOf(_hotbar, skillId) >= 0;
+            }
+        }
+
+        // 핫바 복사본(빈 칸은 빈 문자열).
+        public List<string> GetHotbar()
+        {
+            lock (_lock)
+            {
+                return _hotbar.Select(id => id ?? string.Empty).ToList();
+            }
+        }
+
+        // 핫바 4칸을 한 번에 바꾼다. 칸마다 빈 칸이거나, 습득한 액티브 스킬이어야 하고, 같은 스킬을 두 칸에 둘 수 없다.
+        // 하나라도 맞지 않으면 아무것도 바꾸지 않고 false(서버 권위: 핫바에 올린 스킬만 시전할 수 있다). 그대로인 배정은 Revision을 올리지 않는다.
+        public bool TrySetHotbar(IReadOnlyList<string> skillIds)
+        {
+            if (skillIds.Count != HotbarSize)
+            {
+                return false;
+            }
+
+            var seen = new HashSet<string>();
+            lock (_lock)
+            {
+                foreach (string id in skillIds)
+                {
+                    if (string.IsNullOrEmpty(id))
+                    {
+                        continue;
+                    }
+
+                    if (!seen.Add(id) || !_learned.ContainsKey(id)
+                        || !SkillCatalog.TryGet(id, out SkillDefinition skill) || skill.KindValue != SkillKind.Active)
+                    {
+                        return false;
+                    }
+                }
+
+                bool changed = false;
+                for (int i = 0; i < HotbarSize; i++)
+                {
+                    string? next = string.IsNullOrEmpty(skillIds[i]) ? null : skillIds[i];
+                    if (_hotbar[i] != next)
+                    {
+                        _hotbar[i] = next;
+                        changed = true;
+                    }
+                }
+
+                if (changed)
+                {
+                    _revision++;
+                }
+            }
+
+            return true;
+        }
+
+        // 쿨다운은 스킬 id 기준이다. 같은 스킬은 무기를 바꾸거나 핫바 칸을 옮기거나 맵을 옮겨도 같은 쿨다운을 쓴다.
+        public bool TryGetCooldownRemaining(string skillId, long nowUtcTicks, out TimeSpan remaining)
+        {
+            lock (_lock)
+            {
+                if (_cooldownUntilUtcTicks.TryGetValue(skillId, out long until) && nowUtcTicks < until)
+                {
+                    remaining = TimeSpan.FromTicks(until - nowUtcTicks);
+                    return true;
+                }
+            }
+
+            remaining = TimeSpan.Zero;
+            return false;
+        }
+
+        public void StartCooldown(string skillId, long nowUtcTicks, float seconds)
+        {
+            lock (_lock)
+            {
+                _cooldownUntilUtcTicks[skillId] = nowUtcTicks + TimeSpan.FromSeconds(seconds).Ticks;
+            }
+        }
+
+        // 이 스킬을 쓸 때의 최종 배율: 등급/레벨 배율(SkillProgression.json) x 습득한 패시브 효과.
+        // 같은 값에 걸리는 패시브끼리는 더하고 등급 배율과는 곱한다. 공격력 %는 최종 피해 배율에 곱한다.
+        // 최종 쿨다운/마나 배율은 하한(MinCooldownScale/MinManaCostScale) 아래로 내려가지 않는다.
+        // 최대 체력/방어력/최대 마나/마나 회복 같은 캐릭터 능력치 효과는 여기서 다루지 않는다(단계 4에서 능력치 계산에 붙인다).
+        public SkillModifiers GetModifiers(SkillDefinition skill, SkillProgressionConfig config)
+        {
+            lock (_lock)
+            {
+                (SkillGrade grade, int level) = _learned.TryGetValue(skill.Id, out SkillProgress? progress)
+                    ? (progress.Grade, progress.Level)
+                    : (SkillGrade.Beginner, 1);
+
+                float damagePercent = 0f, attackPercent = 0f, cooldownPercent = 0f, manaPercent = 0f, lengthPercent = 0f;
+
+                foreach (var (passiveId, passiveProgress) in _learned)
+                {
+                    if (!SkillCatalog.TryGet(passiveId, out SkillDefinition passive) || passive.KindValue != SkillKind.Passive)
+                    {
+                        continue;
+                    }
+
+                    foreach (PassiveEffectDefinition effect in passive.Effects)
+                    {
+                        bool applies = effect.ScopeKind switch
+                        {
+                            PassiveScope.Character => true,
+                            PassiveScope.Build => passive.BuildValue == skill.BuildValue,
+                            PassiveScope.Branch => passive.BranchValue == skill.BranchValue,
+                            _ => false
+                        };
+                        if (!applies)
+                        {
+                            continue;
+                        }
+
+                        float percent = effect.Percent * config.PassiveEffectRatio(effect.UnlockGradeKind, passiveProgress.Grade, passiveProgress.Level);
+                        switch (effect.StatKind)
+                        {
+                            case PassiveStat.SkillDamage: damagePercent += percent; break;
+                            case PassiveStat.AttackPower: attackPercent += percent; break;
+                            case PassiveStat.SkillCooldown: cooldownPercent += percent; break;
+                            case PassiveStat.SkillManaCost: manaPercent += percent; break;
+                            case PassiveStat.SkillLength: lengthPercent += percent; break;
+                        }
+                    }
+                }
+
+                float damage = config.DamageScale(grade, level) * (1f + damagePercent / 100f) * (1f + attackPercent / 100f);
+                float cooldown = MathF.Max(config.MinCooldownScale, config.CooldownScale(grade) * (1f + cooldownPercent / 100f));
+                float mana = MathF.Max(config.MinManaCostScale, config.ManaCostScale(grade) * (1f + manaPercent / 100f));
+                float length = 1f + lengthPercent / 100f;
+                return new SkillModifiers(damage, cooldown, mana, length);
+            }
+        }
+    }
+}

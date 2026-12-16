@@ -10,6 +10,7 @@ using System.Threading.Channels;
 using GameServer.Combat;
 using GameServer.Items;
 using GameServer.Maps;
+using GameServer.Skills;
 using Shared.Networking;
 using Shared.Networking.Packets;
 
@@ -55,6 +56,15 @@ namespace GameServer.Networking
             if (!MapDataCatalog.TryGet(info.MapId, out MapData mapData) || mapData.RespawnPoint is not { } respawnPoint)
             {
                 RejectEnter($"Game_EnterRequest 알 수 없는 맵 (PlayerId={info.PlayerId}, MapId={info.MapId})", "알 수 없는 맵입니다.");
+                return;
+            }
+
+            // 스킬 상태(DB)를 읽지 못하면 입장시키지 않는다 - 빈 상태로 시작해 저장하면 DB의 스킬 진행도를 덮어쓴다. 이미 접속 중인 세션을
+            // 끊기 전에 확인해, 실패해도 기존 접속은 그대로 둔다.
+            SkillSaveData? savedSkills = await _mainServerApi.FetchSkillStateAsync(info.PlayerId, ct);
+            if (savedSkills is null)
+            {
+                RejectEnter($"Game_EnterRequest 스킬 상태 조회 실패 (PlayerId={info.PlayerId})", "캐릭터 정보를 불러오지 못했습니다. 잠시 후 다시 접속해 주세요.");
                 return;
             }
 
@@ -108,14 +118,46 @@ namespace GameServer.Networking
             PlayerStateSnapshot? storedState = _disconnectedStates.Take(info.PlayerId);
             RestorePreviousState(info, previousState ?? storedState);
 
+            // 스킬 상태: 이전 세션(밀어낸 세션 또는 보관된 상태)의 것이 있으면 그대로 이어받아 쿨다운과 아직 저장하지 않은 변경을 유지한다.
+            // 없으면 DB 상태로 시작하고, 한 번도 저장하지 않은 캐릭터(Revision 0)는 예전 레벨 해금 규칙으로 습득/핫바를 만든다(기존 캐릭터 이전).
+            PlayerSkillBook skillBook;
+            if ((previousState ?? storedState)?.SkillBook is { } carried)
+            {
+                skillBook = carried;
+                _savedSkillRevision = -1;
+            }
+            else if (savedSkills.Revision == 0)
+            {
+                skillBook = PlayerSkillBook.CreateFromLegacyLevel(info.Level, ItemCatalog.GetWeaponKind(info.WeaponItemId));
+                _savedSkillRevision = 0;
+            }
+            else
+            {
+                skillBook = PlayerSkillBook.FromSaveData(savedSkills, out List<string> dropped);
+                _savedSkillRevision = savedSkills.Revision;
+                if (dropped.Count > 0)
+                {
+                    Log.LogWarning("스킬 정의에 없는 저장 노드를 버립니다 (PlayerId={PlayerId}) : [{SkillIds}]", info.PlayerId, string.Join(", ", dropped));
+                }
+            }
+
+            // 스킬 트리 화면(단계 5) 전까지는 레벨로 열리던 예전 스킬을 계속 지급한다(새 캐릭터도 예전처럼 레벨업으로 스킬을 얻는다).
+            skillBook.GrantLegacyUnlocks(info.Level);
+            _skillBook = skillBook;
+
             GameRoom room = _mapRooms.GetOrCreate(info.MapId);
             _room = room;
             _mapId = info.MapId;
 
-            var (visiblePlayers, visibleMonsters) = room.Join(info, this);
+            var (visiblePlayers, visibleMonsters) = room.Join(info, this, skillBook);
 
             var ack = new S2CEnterAck { Self = info, ExistingPlayers = visiblePlayers, ExistingMonsters = visibleMonsters };
             Send(OpCode.Game_EnterAck, ack.Encode());
+
+            // 클라이언트가 서버가 가진 진행도/핫바로 화면을 그리고 시전 요청을 보내도록 입장 직후 알린다. 이전 규칙으로 만든 상태는 바로 저장한다.
+            SendSkillBook();
+            SendHotbar();
+            SaveSkillBookIfChanged();
 
             SendChestState(room);
         }

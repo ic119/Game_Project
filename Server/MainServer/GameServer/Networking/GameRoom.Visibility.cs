@@ -1,3 +1,4 @@
+using GameServer.Skills;
 using Shared.Networking;
 using Shared.Networking.Packets;
 
@@ -37,7 +38,8 @@ namespace GameServer.Networking
 
         // 방에 입장시키고, 지금 시야 안에 있는 플레이어/몬스터를 돌려준다(Game_EnterAck/Game_MapChangeAck에 담을 목록).
         // 다른 플레이어들은 다음 틱의 시야 갱신에서 이 플레이어를 "시야 진입"으로 받는다.
-        public (List<PlayerInfo> VisiblePlayers, List<MonsterInfo> VisibleMonsters) Join(PlayerInfo info, ISessionSender session)
+        // skillBook은 세션이 갖고 다니는 스킬 상태(습득/핫바/쿨다운)다. 없으면 루트만 습득한 빈 상태로 시작한다.
+        public (List<PlayerInfo> VisiblePlayers, List<MonsterInfo> VisibleMonsters) Join(PlayerInfo info, ISessionSender session, PlayerSkillBook? skillBook = null)
         {
             var visiblePlayers = new List<PlayerInfo>();
             var visibleMonsters = new List<MonsterInfo>();
@@ -45,6 +47,7 @@ namespace GameServer.Networking
             lock (_viewLock)
             {
                 _players[info.PlayerId] = (info, session);
+                _skillBooks[info.PlayerId] = skillBook ?? new PlayerSkillBook();
 
                 var view = new PlayerView();
                 foreach (var (other, _) in _players.Values)
@@ -88,6 +91,7 @@ namespace GameServer.Networking
                 _movedPlayerIds.TryRemove(playerId, out _);
                 _dashStates.TryRemove(playerId, out _);
                 _skillStates.TryRemove(playerId, out _);
+                _skillBooks.TryRemove(playerId, out _);
 
                 byte[] left = new S2CPlayerLeft { PlayerId = playerId }.Encode();
                 foreach (var (viewerId, view) in _views)

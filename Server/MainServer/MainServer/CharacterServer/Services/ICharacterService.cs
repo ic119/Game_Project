@@ -16,5 +16,7 @@ namespace MainServer.CharacterServer.Services
         Task<CharacterResponse?> RemoveItemAsync(long userId, long characterId, string itemId);
         Task<CharacterResponse?> TouchLastLoginAsync(long userId, long characterId);
         Task<bool> DeleteCharacterAsync(long userId, long characterId);
+        Task<SkillStateResponse?> GetSkillStateAsync(long characterId);
+        Task<bool> SaveSkillStateAsync(long characterId, SaveSkillStateRequest request);
     }
 }

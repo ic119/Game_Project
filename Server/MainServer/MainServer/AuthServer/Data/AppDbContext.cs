@@ -14,6 +14,7 @@ namespace MainServer.AuthServer.Data
         public DbSet<CharacterSlot> CharacterSlots => Set<CharacterSlot>();
         public DbSet<CharacterItem> CharacterItems => Set<CharacterItem>();
         public DbSet<KillRewardReceipt> KillRewardReceipts => Set<KillRewardReceipt>();
+        public DbSet<CharacterSkill> CharacterSkills => Set<CharacterSkill>();
 
         protected override void OnModelCreating(ModelBuilder _modelBuilder)
         {
@@ -76,6 +77,20 @@ namespace MainServer.AuthServer.Data
                 entity.HasOne(r => r.Character)
                       .WithMany()
                       .HasForeignKey(r => r.CharacterId)
+                      .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            _modelBuilder.Entity<CharacterSkill>(entity =>
+            {
+                entity.ToTable("character_skills");
+                entity.Property(cs => cs.SkillId).HasMaxLength(64);
+                // 캐릭터당 노드 하나는 한 행이다.
+                entity.HasIndex(cs => new { cs.CharacterId, cs.SkillId }).IsUnique();
+                // 핫바 칸 하나에는 스킬 하나만(HotbarSlot이 null인 행은 MySQL이 서로 다른 값으로 취급해 여러 개 있어도 된다).
+                entity.HasIndex(cs => new { cs.CharacterId, cs.HotbarSlot }).IsUnique();
+                entity.HasOne(cs => cs.Character)
+                      .WithMany()
+                      .HasForeignKey(cs => cs.CharacterId)
                       .OnDelete(DeleteBehavior.Cascade);
             });
         }

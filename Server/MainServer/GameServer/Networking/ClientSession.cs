@@ -187,6 +187,9 @@ namespace GameServer.Networking
                         _disconnectedStates.Save(playerId, lastState);
                     }
 
+                    // 퇴장 시 스킬 상태(접속 중 레벨업으로 얻은 스킬 등)를 저장한다. 새 세션이 이 상태를 넘겨받았어도 같은 버전은 MainServer가 걸러낸다.
+                    SaveSkillBookIfChanged();
+
                     _sessions.Unregister(playerId, this);
                 }
 
@@ -305,6 +308,12 @@ namespace GameServer.Networking
                 case OpCode.Game_SkillRequest:
                     HandleSkillRequest(body);
                     return Task.CompletedTask;
+                case OpCode.Game_HotbarSetRequest:
+                    HandleHotbarSetRequest(body);
+                    return Task.CompletedTask;
+                case OpCode.Game_SkillLearnRequest:
+                    HandleSkillLearnRequest(body);
+                    return Task.CompletedTask;
                 case OpCode.Game_StatUpdateRequest:
                     HandleStatUpdateRequest(body, ct);
                     return Task.CompletedTask;
@@ -328,7 +337,7 @@ namespace GameServer.Networking
 
             lock (info)
             {
-                return new PlayerStateSnapshot(mapId, info.X, info.Y, info.Z, info.RotationY, info.CurrentHp, info.CurrentMp);
+                return new PlayerStateSnapshot(mapId, info.X, info.Y, info.Z, info.RotationY, info.CurrentHp, info.CurrentMp, _skillBook);
             }
         }
 

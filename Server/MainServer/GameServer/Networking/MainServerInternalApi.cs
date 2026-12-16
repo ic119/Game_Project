@@ -2,6 +2,7 @@ using GameServer.Logging;
 using Microsoft.Extensions.Logging;
 using System.Net.Http.Json;
 using GameServer.Combat;
+using GameServer.Skills;
 using Microsoft.Extensions.Configuration;
 
 namespace GameServer.Networking
@@ -62,14 +63,7 @@ namespace GameServer.Networking
             };
 
             int? statusCode = await PostAsync($"/api/internal/characters/{characterId}/kill-rewards", JsonContent.Create(body), "처치 보상 저장", characterId, ct);
-            return statusCode switch
-            {
-                >= 200 and < 300 => InternalApiResult.Success,
-                // 응답 없음(연결 실패/타임아웃), 서버 오류, 과부하는 잠시 뒤 다시 보내면 될 수 있다.
-                null or >= 500 or 408 or 429 => InternalApiResult.RetryableFailure,
-                // 그 밖의 4xx(캐릭터 삭제됨, 잘못된 요청, 내부 키 불일치)는 다시 보내도 같은 결과다.
-                _ => InternalApiResult.PermanentFailure
-            };
+            return ToResult(statusCode);
         }
 
         // 소비 아이템 1개 차감. 보유하지 않은 아이템이면(400) false - 호출측은 효과를 적용하지 않는다.
@@ -104,11 +98,73 @@ namespace GameServer.Networking
             }
         }
 
+        // 스킬 상태(습득 노드/등급/레벨/숙련도/핫바)와 저장 버전 조회. 입장 시 호출한다. 실패하면 null - 호출측은 입장을 거부해야 한다
+        // (빈 상태로 시작해 저장하면 DB의 진행도를 덮어쓰게 된다).
+        public async Task<SkillSaveData?> FetchSkillStateAsync(long characterId, CancellationToken ct)
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, $"/api/internal/characters/{characterId}/skills");
+            request.Headers.Add(InternalApiKeyHeader, _internalApiKey);
+
+            try
+            {
+                using HttpResponseMessage response = await _httpClient.SendAsync(request, ct);
+                if (!response.IsSuccessStatusCode)
+                {
+                    Log.LogWarning("스킬 상태 조회 실패 (CharacterId={CharacterId}) : HTTP {StatusCode}", characterId, (int)response.StatusCode);
+                    return null;
+                }
+
+                SkillStateBody? body = await response.Content.ReadFromJsonAsync<SkillStateBody>(cancellationToken: ct);
+                if (body?._skills is null)
+                {
+                    return null;
+                }
+
+                return new SkillSaveData(body._revision, body._skills
+                    .Select(s => new SkillSaveEntry(s._skillId, s._grade, s._level, s._proficiency, s._promotionProgress, s._hotbarSlot))
+                    .ToList());
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
+            {
+                Log.LogWarning("스킬 상태 조회 실패 (CharacterId={CharacterId}) : {Reason}", characterId, ex.Message);
+                return null;
+            }
+        }
+
+        // 스킬 상태 전체 저장(KillRewardSaver의 캐릭터별 저장 큐가 호출한다). 같은 상태를 다시 보내도 결과가 같고, MainServer는
+        // 저장된 버전 이하의 요청을 무시하므로 실패 시 그대로 다시 보내도 된다.
+        public async Task<InternalApiResult> SaveSkillStateAsync(long characterId, SkillSaveData data, CancellationToken ct)
+        {
+            var body = new SkillStateBody(data.Revision, data.Skills
+                .Select(s => new SkillEntryBody(s.SkillId, s.Grade, s.Level, s.Proficiency, s.PromotionProgress, s.HotbarSlot))
+                .ToList());
+
+            int? statusCode = await SendAsync(HttpMethod.Put, $"/api/internal/characters/{characterId}/skills", JsonContent.Create(body), "스킬 상태 저장", characterId, ct);
+            return ToResult(statusCode);
+        }
+
+        // MainServer CharacterServer/DTOs/SkillStateDtos.cs와 같은 JSON 형식.
+        private sealed record SkillEntryBody(string _skillId, int _grade, int _level, int _proficiency, int _promotionProgress, int? _hotbarSlot);
+
+        private sealed record SkillStateBody(long _revision, List<SkillEntryBody> _skills);
+
+        private static InternalApiResult ToResult(int? statusCode) => statusCode switch
+        {
+            >= 200 and < 300 => InternalApiResult.Success,
+            // 응답 없음(연결 실패/타임아웃), 서버 오류, 과부하는 잠시 뒤 다시 보내면 될 수 있다.
+            null or >= 500 or 408 or 429 => InternalApiResult.RetryableFailure,
+            // 그 밖의 4xx(캐릭터 삭제됨, 잘못된 요청, 내부 키 불일치)는 다시 보내도 같은 결과다.
+            _ => InternalApiResult.PermanentFailure
+        };
+
         // 응답 상태 코드를 반환하고, 응답을 받지 못했으면(연결 실패/타임아웃) null을 반환한다. 실패해도 예외를 던지지 않는다 -
         // MainServer 호출 실패로 게임 세션 자체가 끊기면 안 되기 때문이다.
-        private async Task<int?> PostAsync(string path, HttpContent? content, string actionName, long characterId, CancellationToken ct)
+        private Task<int?> PostAsync(string path, HttpContent? content, string actionName, long characterId, CancellationToken ct)
+            => SendAsync(HttpMethod.Post, path, content, actionName, characterId, ct);
+
+        private async Task<int?> SendAsync(HttpMethod method, string path, HttpContent? content, string actionName, long characterId, CancellationToken ct)
         {
-            using var request = new HttpRequestMessage(HttpMethod.Post, path) { Content = content };
+            using var request = new HttpRequestMessage(method, path) { Content = content };
             request.Headers.Add(InternalApiKeyHeader, _internalApiKey);
 
             try
