@@ -1,12 +1,14 @@
 namespace Shared.Networking.Packets
 {
-    // 습득한 노드 하나의 진행도(S2CSkillBookNotify 안에 들어간다). Grade는 1 초급, 2 중급, 3 고급. Level은 등급 안의 1~10.
+    // 습득한 노드 하나의 진행도(S2CSkillBookNotify/S2CSkillProgressNotify 안에 들어간다). Grade는 1 초급, 2 중급, 3 고급. Level은 등급 안의 1~10.
+    // Proficiency는 현재 레벨에서 쌓은 숙련도, PromotionProgress는 지금 등급에서 승급 조건을 채운 횟수(액티브만, 패시브는 0)다.
     public class SkillProgressInfo
     {
         public string SkillId { get; set; } = string.Empty;
         public byte Grade { get; set; }
         public byte Level { get; set; }
         public int Proficiency { get; set; }
+        public int PromotionProgress { get; set; }
 
         public void WriteTo(BinaryWriter writer)
         {
@@ -14,6 +16,7 @@ namespace Shared.Networking.Packets
             writer.Write(Grade);
             writer.Write(Level);
             writer.Write(Proficiency);
+            writer.Write(PromotionProgress);
         }
 
         public static SkillProgressInfo ReadFrom(BinaryReader reader) => new()
@@ -21,7 +24,8 @@ namespace Shared.Networking.Packets
             SkillId = reader.ReadString(),
             Grade = reader.ReadByte(),
             Level = reader.ReadByte(),
-            Proficiency = reader.ReadInt32()
+            Proficiency = reader.ReadInt32(),
+            PromotionProgress = reader.ReadInt32()
         };
     }
 

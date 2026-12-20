@@ -61,10 +61,13 @@ namespace GameServer.Networking
         // 시전자가 죽거나 방을 떠나거나 대쉬로 시전을 취소하면 남은 타격은 하지 않는다(새 시전은 남은 타격을 취소하지 않는다).
         // 타격 시각은 시전 시작부터 잰 절대 시각(HitDelay + n x HitInterval)이다 - 타격마다 Task.Delay를 이어 붙이면 타이머 해상도(Windows 약 15ms)만큼
         // 오차가 타수마다 쌓여 마지막 타격이 데이터보다 늦어진다.
+        // 끝나면(마지막 타격까지 갔거나 중간에 멈췄거나) 이 시전의 결과로 숙련/승급을 적립한다(RecordSkillCast). 멈춘 시전도 이미 맞힌 몬스터가 있으면 인정한다.
         private async Task RunSkillHitsAsync(GameRoom room, long playerId, GameRoom.SkillCastResult cast)
         {
             SkillDefinition skill = cast.Skill!;
             Stopwatch clock = Stopwatch.StartNew();
+            SkillCastOutcome? outcome = null;
+            float pokeHpRatio = SkillProgression.Current.PokeKillHpRatio;
 
             try
             {
@@ -80,22 +83,59 @@ namespace GameServer.Networking
                     if (!ReferenceEquals(_room, room) || _playerId != playerId || !room.IsCastActive(playerId, cast.CancelSerial)
                         || !room.TryGetInfo(playerId, out var attacker) || attacker.CurrentHp <= 0)
                     {
-                        return;
+                        break;
                     }
+
+                    // 비교 기준 레벨은 첫 타격 시점 값이다(시전 중 처치 경험치로 레벨이 올라도 같은 시전 안에서는 바뀌지 않는다).
+                    outcome ??= new SkillCastOutcome(attacker.Level);
 
                     int attackPower = GameRoom.CalculateSkillAttackPower(attacker.AttackPower, skill, cast.Modifiers.DamageScale);
                     long timestamp = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                    bool isLastHit = hit == skill.Hits - 1;
 
                     foreach (long monsterId in room.FindSkillTargets(skill, cast.X, cast.Z, cast.RotationY, cast.Modifiers.LengthScale))
                     {
                         MonsterAttackResult result = room.ApplyMonsterAttack(monsterId, playerId, attackPower, timestamp);
                         ProcessMonsterAttackResult(monsterId, playerId, attacker, result);
+                        if (result.Hit)
+                        {
+                            outcome.RecordHit(monsterId, result.CountsForSkillProgress, result.MonsterLevel, result.HpRatioBeforeHit,
+                                result.MonsterDied, isLastHit, pokeHpRatio);
+                        }
                     }
+
+                    if (isLastHit)
+                    {
+                        outcome.Completed = true;
+                    }
+                }
+
+                if (outcome != null)
+                {
+                    RecordSkillCast(room, playerId, skill, outcome, cast.ManaCost, cast.CastUtcTicks);
                 }
             }
             catch (Exception ex)
             {
                 Log.LogError(ex, "스킬 타격 처리 오류: PlayerId={PlayerId}, Skill={SkillId}", playerId, skill.Id);
+            }
+        }
+
+        // 끝난 시전(스킬 또는 기본 공격) 하나의 숙련을 적립하고 바뀐 진행도/승급을 알린다. 저장은 타격마다 하지 않는다 -
+        // 이 시전으로 처치한 몬스터가 있으면(처치 보상 저장과 같은 시점) 저장을 예약하고, 나머지는 다음 처치나 퇴장 때 한꺼번에 저장된다.
+        private void RecordSkillCast(GameRoom room, long playerId, SkillDefinition skill, SkillCastOutcome outcome, int manaSpent, long castUtcTicks)
+        {
+            if (_skillBook is not { } book)
+            {
+                return;
+            }
+
+            SkillProgressReport report = book.RecordCast(skill, outcome, manaSpent, castUtcTicks, SkillProgression.Current);
+            room.NotifySkillProgress(playerId, book, report);
+
+            if (outcome.Kills > 0)
+            {
+                SaveSkillBookIfChanged();
             }
         }
 
@@ -165,19 +205,16 @@ namespace GameServer.Networking
 
             var notify = new S2CSkillBookNotify
             {
-                Skills = book.GetLearned().Select(pair => new SkillProgressInfo
-                {
-                    SkillId = pair.SkillId,
-                    Grade = (byte)pair.Progress.Grade,
-                    Level = (byte)pair.Progress.Level,
-                    Proficiency = pair.Progress.Proficiency
-                }).ToList()
+                Skills = book.GetLearned().Select(pair => GameRoom.ToProgressInfo(pair.SkillId, pair.Progress)).ToList()
             };
             Send(OpCode.Game_SkillBookNotify, notify.Encode());
         }
 
+        private readonly object _skillSaveLock = new();
+
         // 마지막으로 저장을 예약한 뒤 스킬 상태가 바뀌었으면(Revision이 다르면) 전체 상태 저장을 예약한다. 타격마다 부르지 않는다 -
-        // 습득/핫바 변경, 입장(이전 규칙으로 만든 상태), 퇴장 때만 부른다(숙련도 저장 시점은 단계 4에서 처치 보상 저장에 맞춘다).
+        // 습득/핫바 변경, 입장(이전 규칙으로 만든 상태), 처치가 있었던 시전/기본 공격(처치 보상 저장과 같은 시점), 퇴장 때만 부른다.
+        // 세션 스레드와 스킬 타격(비동기)에서 함께 불려 lock한다. 순서가 엇갈려 옛 버전이 늦게 도착해도 MainServer가 Revision으로 걸러 낸다.
         private void SaveSkillBookIfChanged()
         {
             if (_playerId is not { } playerId || _skillBook is not { } book)
@@ -185,14 +222,17 @@ namespace GameServer.Networking
                 return;
             }
 
-            SkillSaveData data = book.CreateSaveData();
-            if (data.Revision == _savedSkillRevision)
+            lock (_skillSaveLock)
             {
-                return;
-            }
+                SkillSaveData data = book.CreateSaveData();
+                if (data.Revision == _savedSkillRevision)
+                {
+                    return;
+                }
 
-            _savedSkillRevision = data.Revision;
-            _killRewardSaver.EnqueueSkillSave(playerId, data);
+                _savedSkillRevision = data.Revision;
+                _killRewardSaver.EnqueueSkillSave(playerId, data);
+            }
         }
     }
 }

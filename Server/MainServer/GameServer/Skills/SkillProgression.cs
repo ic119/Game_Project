@@ -74,6 +74,15 @@ namespace GameServer.Skills
         // 같은 스킬의 숙련을 다시 인정하는 최소 간격 = 기본 쿨다운 x 이 비율. 쿨다운 감소 효과로 숙련 속도가 빨라지지 않게 한다.
         public float RecognitionIntervalRatio { get; init; }
 
+        // 한 시전에 맞힌 몬스터가 모두 캐릭터보다 이 레벨 이상 낮으면 숙련을 절반(2회당 +1)만 인정한다.
+        public int LowLevelGap { get; init; }
+
+        // 견제(Poke) 스킬의 중급 -> 고급 조건: 공격 직전 체력 비율이 이 값 이하인 몬스터를 그 스킬로 처치.
+        public float PokeKillHpRatio { get; init; }
+
+        // 피격(Damaged) 패시브 적립: 같은 몬스터에게 이 시간(초) 안에 다시 맞으면 한 번으로 친다.
+        public float DamagedDedupSeconds { get; init; }
+
         // 패시브/등급 보정을 모두 곱한 최종 쿨다운/마나 소모 배율의 하한.
         public float MinCooldownScale { get; init; }
         public float MinManaCostScale { get; init; }
@@ -271,6 +280,9 @@ namespace GameServer.Skills
             Require(config.PassiveEventTotals.Count == Enum.GetValues<PassiveProgressEvent>().Length, "PassiveEventTotals에 알 수 없는 사건이 있습니다.");
 
             Require(config.RecognitionIntervalRatio is > 0f and <= 1f, "RecognitionIntervalRatio는 0 초과 1 이하여야 합니다.");
+            Require(config.LowLevelGap >= 1, "LowLevelGap은 1 이상이어야 합니다.");
+            Require(config.PokeKillHpRatio is > 0f and < 1f, "PokeKillHpRatio는 0 초과 1 미만이어야 합니다.");
+            Require(config.DamagedDedupSeconds >= 0f, "DamagedDedupSeconds는 0 이상이어야 합니다.");
             Require(config.MinCooldownScale is > 0f and <= 1f && config.MinManaCostScale is > 0f and <= 1f, "MinCooldownScale/MinManaCostScale은 0 초과 1 이하여야 합니다.");
         }
 

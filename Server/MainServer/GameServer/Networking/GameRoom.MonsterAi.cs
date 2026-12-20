@@ -313,6 +313,8 @@ namespace GameServer.Networking
 
             SendToViewersOfMonster(runtime.Info.MonsterId, OpCode.Game_MonsterAttackBroadcast, broadcast.Encode(), alsoToPlayerId: target.PlayerId);
 
+            RecordDamagedProgress(runtime, target);
+
             if (died)
             {
                 ApplyDeathExpPenalty(target);

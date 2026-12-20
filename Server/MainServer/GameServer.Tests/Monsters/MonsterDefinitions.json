@@ -4,6 +4,7 @@
         "attackPower": 10,
         "defense": 2,
         "expReward": 50,
+        "level": 10,
         "detectionRange": 5.0,
         "chaseSpeed": 3.0,
         "leashRange": 9.0

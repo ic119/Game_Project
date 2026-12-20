@@ -74,6 +74,11 @@ namespace GameServer.Monsters
                     throw new InvalidOperationException($"몬스터 정의 '{monsterType}'의 AttackPower/Defense/ExpReward는 0 이상이어야 합니다.");
                 }
 
+                if (definition.Level < 1)
+                {
+                    throw new InvalidOperationException($"몬스터 정의 '{monsterType}'의 Level은 1 이상이어야 합니다 ({definition.Level}).");
+                }
+
                 if (definition.AgentRadius <= 0f)
                 {
                     throw new InvalidOperationException($"몬스터 정의 '{monsterType}'의 AgentRadius는 0보다 커야 합니다 ({definition.AgentRadius}).");

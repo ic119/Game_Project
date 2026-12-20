@@ -31,6 +31,7 @@ namespace GameServer.Networking
             int damage;
             int remainingHp;
             bool killedByThisAttack;
+            float hpRatioBeforeHit;
             lock (runtime)
             {
                 if (runtime.Info.CurrentHp <= 0)
@@ -39,6 +40,7 @@ namespace GameServer.Networking
                     return default;
                 }
 
+                hpRatioBeforeHit = runtime.Info.MaxHp > 0 ? (float)runtime.Info.CurrentHp / runtime.Info.MaxHp : 0f;
                 damage = Math.Max(1, attackerAttackPower - runtime.Info.Defense);
                 runtime.Info.CurrentHp = Math.Max(0, runtime.Info.CurrentHp - damage);
                 remainingHp = runtime.Info.CurrentHp;
@@ -62,9 +64,18 @@ namespace GameServer.Networking
             };
             SendToViewersOfMonster(monsterId, OpCode.Game_MonsterDamageBroadcast, damageBroadcast.Encode(), alsoToPlayerId: attackerId);
 
+            // 적중 정보(스킬 숙련 판정용). 아래 모든 반환값에 붙인다.
+            var hit = new MonsterAttackResult
+            {
+                Hit = true,
+                CountsForSkillProgress = !runtime.IsSummon && runtime.ExpReward > 0,
+                MonsterLevel = runtime.Definition.Level,
+                HpRatioBeforeHit = hpRatioBeforeHit
+            };
+
             if (!killedByThisAttack)
             {
-                return default;
+                return hit;
             }
 
             // 골드/아이템 드롭은 경험치 지급 성공 여부(공격자 존재, 만렙 여부)와 무관하게 처치 자체에
@@ -97,14 +108,14 @@ namespace GameServer.Networking
 
             if (runtime.IsSummon)
             {
-                return new MonsterAttackResult { MonsterDied = true };
+                return hit with { MonsterDied = true };
             }
 
             // 처치자의 살아있는 PlayerInfo를 직접 찾아 경험치/레벨을 그 자리에서 갱신한다(플레이어 세션이
             // 유일하게 이 값을 들고 있는 주체 - GameServer는 DB가 없어 여기서만 값이 존재한다).
             if (!_players.TryGetValue(attackerId, out var attackerEntry))
             {
-                return new MonsterAttackResult { MonsterDied = true, GainedGold = gainedGold, DroppedItems = droppedItems };
+                return hit with { MonsterDied = true, GainedGold = gainedGold, DroppedItems = droppedItems };
             }
 
             int level = attackerEntry.Info.Level;
@@ -113,7 +124,7 @@ namespace GameServer.Networking
             if (!applied)
             {
                 // 이미 만렙 - 경험치는 지급하지 않지만 골드/아이템 드롭은 그대로 지급한다.
-                return new MonsterAttackResult { MonsterDied = true, GainedGold = gainedGold, DroppedItems = droppedItems };
+                return hit with { MonsterDied = true, GainedGold = gainedGold, DroppedItems = droppedItems };
             }
 
             int previousLevel = attackerEntry.Info.Level;
@@ -126,7 +137,7 @@ namespace GameServer.Networking
                 ApplyLevelUp(attackerEntry.Info, previousLevel);
             }
 
-            return new MonsterAttackResult
+            return hit with
             {
                 MonsterDied = true,
                 GainedExp = runtime.ExpReward,

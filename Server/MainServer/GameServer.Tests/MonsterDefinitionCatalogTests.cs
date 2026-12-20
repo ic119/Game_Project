@@ -51,9 +51,23 @@ public class MonsterDefinitionCatalogTests
     [InlineData("""{ "X": { "chaseSpeed": 0 } }""")]
     [InlineData("""{ "X": { "leashRange": 0 } }""")]
     [InlineData("""{ "X": { "agentRadius": 0 } }""")]
+    [InlineData("""{ "X": { "level": 0 } }""")]
     public void ParseAndValidate_InvalidValue_Throws(string json)
     {
         Assert.Throws<InvalidOperationException>(() => MonsterDefinitionCatalog.ParseAndValidate(json, "test"));
+    }
+
+    // 실제 몬스터 데이터는 모두 레벨을 적는다(스킬 숙련의 동급 이상 처치/저레벨 절반 인정이 이 값을 쓴다). 빠지면 기본값 1이 되어 조건이 틀어진다.
+    [Fact]
+    public void RealData_EveryMonsterDeclaresLevel()
+    {
+        string path = Path.Combine(AppContext.BaseDirectory, "RealData", "MonsterDefinitions.json");
+        using var document = System.Text.Json.JsonDocument.Parse(File.ReadAllText(path));
+
+        foreach (var monster in document.RootElement.EnumerateObject())
+        {
+            Assert.True(monster.Value.TryGetProperty("level", out var level) && level.GetInt32() >= 1, $"{monster.Name}에 level이 없습니다.");
+        }
     }
 
     [Fact]

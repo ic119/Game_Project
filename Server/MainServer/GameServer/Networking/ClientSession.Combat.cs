@@ -8,6 +8,7 @@ using System.Threading.Channels;
 using GameServer.Combat;
 using GameServer.Items;
 using GameServer.Maps;
+using GameServer.Skills;
 using Shared.Networking;
 using Shared.Networking.Packets;
 
@@ -156,8 +157,18 @@ namespace GameServer.Networking
 
             // 무기를 들고 있으면 빌드 루트(나이트 슬래시/아케인 볼트)가 기본 공격을 대체한다 - 루트 배율과 등급/패시브를 적용한 공격력이다.
             int attackPower = room.CalculateBasicAttackPower(playerId, attacker);
+            int casterLevel = attacker.Level;
             MonsterAttackResult result = room.ApplyMonsterAttack(request.MonsterId, playerId, attackPower, request.Timestamp);
             ProcessMonsterAttackResult(request.MonsterId, playerId, attacker, result);
+
+            // 무기를 든 기본 공격은 루트 노드의 시전 한 번이다 - 맞히면 루트의 숙련을 적립한다(단타라 이 타격이 마지막 타격이다).
+            if (result.Hit && GameRoom.TryGetBasicAttackRoot(attacker, out SkillDefinition root))
+            {
+                var outcome = new SkillCastOutcome(casterLevel) { Completed = true };
+                outcome.RecordHit(request.MonsterId, result.CountsForSkillProgress, result.MonsterLevel, result.HpRatioBeforeHit,
+                    result.MonsterDied, isLastHit: true, SkillProgression.Current.PokeKillHpRatio);
+                RecordSkillCast(room, playerId, root, outcome, manaSpent: 0, now.Ticks);
+            }
         }
 
         // 몬스터 공격 한 번의 결과 후처리: 처치했다면 경험치/전리품을 처치자 본인에게 알리고 보상을 저장한다.

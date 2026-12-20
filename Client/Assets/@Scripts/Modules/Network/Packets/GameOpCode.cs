@@ -61,6 +61,8 @@ namespace Incheol.Modules.Networking
         Game_HotbarNotify = 0x0234,
         Game_SkillLearnRequest = 0x0235,
         Game_SkillLearnResult = 0x0236,
-        Game_SkillBookNotify = 0x0237
+        Game_SkillBookNotify = 0x0237,
+        Game_SkillProgressNotify = 0x0238,
+        Game_SkillGradeUpBroadcast = 0x0239
     }
 }

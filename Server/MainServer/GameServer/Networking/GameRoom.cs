@@ -25,6 +25,16 @@ namespace GameServer.Networking
         // 경로) 드롭은 이미 굴려진 상태이므로 별도로 채워진다 - 몬스터 처치 자체는 성립했기 때문이다.
         public int GainedGold { get; init; }
         public IReadOnlyList<(string ItemId, int Qty)>? DroppedItems { get; init; }
+
+        // 이 공격이 살아 있는 몬스터에게 들어갔는지(이미 죽었거나 없는 몬스터면 false). 아래 값은 Hit일 때만 의미가 있다.
+        public bool Hit { get; init; }
+
+        // 스킬 숙련이 인정되는 대상인지: 보스가 소환한 하수인이 아니고 보상 경험치가 0보다 크다.
+        public bool CountsForSkillProgress { get; init; }
+
+        // 맞은 몬스터의 레벨과, 이 공격 직전 체력 비율(0~1). 승급 조건(동급 이상 처치, 체력 30% 이하 처치) 판정에 쓴다.
+        public int MonsterLevel { get; init; }
+        public float HpRatioBeforeHit { get; init; }
     }
 
     // 하나의 맵(mapId)에 속한 접속자들의 그룹. MapRoomRegistry가 맵마다 이 인스턴스를 하나씩 관리한다.

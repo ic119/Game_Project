@@ -4,6 +4,7 @@
         "attackPower": 13,
         "defense": 3,
         "expReward": 40,
+        "level": 2,
         "detectionRange": 6.0,
         "chaseSpeed": 2.5,
         "leashRange": 10.0
@@ -13,6 +14,7 @@
         "attackPower": 26,
         "defense": 5,
         "expReward": 160,
+        "level": 5,
         "detectionRange": 6.0,
         "chaseSpeed": 2.8,
         "leashRange": 10.0
@@ -22,6 +24,7 @@
         "attackPower": 42,
         "defense": 7,
         "expReward": 320,
+        "level": 8,
         "detectionRange": 7.0,
         "chaseSpeed": 2.5,
         "leashRange": 12.0
@@ -31,6 +34,7 @@
         "attackPower": 62,
         "defense": 10,
         "expReward": 515,
+        "level": 11,
         "detectionRange": 8.0,
         "chaseSpeed": 3.2,
         "leashRange": 12.0
@@ -40,6 +44,7 @@
         "attackPower": 83,
         "defense": 13,
         "expReward": 700,
+        "level": 14,
         "detectionRange": 7.0,
         "chaseSpeed": 2.2,
         "leashRange": 12.0,
@@ -50,6 +55,7 @@
         "attackPower": 38,
         "defense": 5,
         "expReward": 284,
+        "level": 7,
         "detectionRange": 8.0,
         "chaseSpeed": 3.4,
         "leashRange": 12.0
@@ -59,6 +65,7 @@
         "attackPower": 52,
         "defense": 11,
         "expReward": 424,
+        "level": 10,
         "detectionRange": 5.0,
         "chaseSpeed": 2.3,
         "leashRange": 10.0
@@ -68,6 +75,7 @@
         "attackPower": 70,
         "defense": 8,
         "expReward": 532,
+        "level": 12,
         "detectionRange": 8.0,
         "chaseSpeed": 2.8,
         "leashRange": 12.0,
@@ -78,6 +86,7 @@
         "attackPower": 110,
         "defense": 18,
         "expReward": 1900,
+        "level": 18,
         "detectionRange": 10.0,
         "chaseSpeed": 3.0,
         "leashRange": 14.0,

@@ -142,6 +142,16 @@ namespace Incheol.Modules
         public event Action<GameSkillBookNotifyPacket> OnSkillBookReceived;
 
         /// <summary>
+        /// 본인의 스킬 진행도 중 바뀐 노드만(Game_SkillProgressNotify). 숙련을 인정한 시전/피격 때마다 온다.
+        /// </summary>
+        public event Action<GameSkillProgressNotifyPacket> OnSkillProgressReceived;
+
+        /// <summary>
+        /// 스킬 등급 승급(Game_SkillGradeUpBroadcast). 본인과 주변 플레이어의 승급이 모두 온다 - 팝업은 PlayerId가 자신일 때만 띄운다.
+        /// </summary>
+        public event Action<GameSkillGradeUpBroadcastPacket> OnSkillGradeUpReceived;
+
+        /// <summary>
         /// 다른 플레이어의 캐릭터 연출(레벨업, 물약 이펙트)이 일어났을 때 발생한다(Game_PlayerEffectBroadcast). 본인의 연출은 로컬에서 즉시 재생하므로
         /// 이 이벤트로 오지 않는다 - 원격 캐릭터 전용이다.
         /// </summary>

@@ -60,6 +60,9 @@
   ],
 
   "recognitionIntervalRatio": 0.8,
+  "lowLevelGap": 5,
+  "pokeKillHpRatio": 0.3,
+  "damagedDedupSeconds": 1.0,
   "minCooldownScale": 0.6,
   "minManaCostScale": 0.5
 }

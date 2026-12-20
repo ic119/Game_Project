@@ -120,6 +120,11 @@ namespace Shared.Networking
         Game_SkillLearnResult = 0x0236,
         Game_SkillBookNotify = 0x0237,
 
+        // 스킬 숙련/승급. 숙련을 인정한 시전/피격으로 진행도가 바뀌면 바뀐 노드만 본인에게 알리고(Game_SkillProgressNotify),
+        // 등급이 오르면 본인과 주변에 알린다(Game_SkillGradeUpBroadcast - 이펙트는 모두, 팝업은 본인만).
+        Game_SkillProgressNotify = 0x0238,
+        Game_SkillGradeUpBroadcast = 0x0239,
+
         // 0x03XX = Dungeon
     }
 }

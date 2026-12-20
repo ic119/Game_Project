@@ -26,7 +26,9 @@ namespace GameServer.Networking
             float RotationY,
             long CastSerial = 0,
             long CancelSerial = 0,
-            SkillModifiers Modifiers = default)
+            SkillModifiers Modifiers = default,
+            long CastUtcTicks = 0,
+            int ManaCost = 0)
         {
             public bool Accepted => Status == SkillCastStatus.Accepted;
         }
@@ -127,7 +129,8 @@ namespace GameServer.Networking
                 cancelSerial = state.CancelSerial;
             }
 
-            return new SkillCastResult(SkillCastStatus.Accepted, skill, cooldownSeconds, weapon, info.X, info.Y, info.Z, rotationY, castSerial, cancelSerial, modifiers);
+            return new SkillCastResult(SkillCastStatus.Accepted, skill, cooldownSeconds, weapon, info.X, info.Y, info.Z, rotationY, castSerial, cancelSerial, modifiers,
+                now, manaCost);
         }
 
         // 진행 중인 시전을 취소한다: 시전 잠금을 풀고, 아직 일어나지 않은 타격을 무효로 만든다(이미 일어난 타격은 그대로다).
@@ -215,9 +218,7 @@ namespace GameServer.Networking
         // 루트의 배율과 등급/레벨, 공격력 패시브를 적용한다. 맨손(종류 없는 무기 포함)은 예전처럼 공격력 그대로다.
         public int CalculateBasicAttackPower(long playerId, PlayerInfo attacker)
         {
-            WeaponKind weapon = ItemCatalog.GetWeaponKind(attacker.WeaponItemId);
-            SkillBuild build = weapon == WeaponKind.Wand ? SkillBuild.Magic : SkillBuild.Physical;
-            if (weapon == WeaponKind.None || !SkillCatalog.TryGetRoot(build, out SkillDefinition root))
+            if (!TryGetBasicAttackRoot(attacker, out SkillDefinition root))
             {
                 return attacker.AttackPower;
             }
@@ -226,6 +227,63 @@ namespace GameServer.Networking
                 ? book.GetModifiers(root, SkillProgression.Current)
                 : SkillModifiers.None;
             return CalculateSkillAttackPower(attacker.AttackPower, root, modifiers.DamageScale);
+        }
+
+        // 들고 있는 무기의 기본 공격을 대체하는 빌드 루트(물리: 나이트 슬래시, 완드: 아케인 볼트). 맨손(종류 없는 무기 포함)이면 false.
+        public static bool TryGetBasicAttackRoot(PlayerInfo attacker, out SkillDefinition root)
+        {
+            WeaponKind weapon = ItemCatalog.GetWeaponKind(attacker.WeaponItemId);
+            SkillBuild build = weapon == WeaponKind.Wand ? SkillBuild.Magic : SkillBuild.Physical;
+            root = null!;
+            return weapon != WeaponKind.None && SkillCatalog.TryGetRoot(build, out root);
+        }
+
+        // 숙련 적립 결과를 알린다: 바뀐 노드의 진행도는 본인에게만(Game_SkillProgressNotify), 승급은 본인과 보고 있는 사람에게
+        // (Game_SkillGradeUpBroadcast). 시전/기본 공격(ClientSession)과 피격(몬스터 AI 틱)이 같이 쓴다.
+        public void NotifySkillProgress(long playerId, PlayerSkillBook book, SkillProgressReport report)
+        {
+            if (!report.HasChanges || !_players.TryGetValue(playerId, out var entry))
+            {
+                return;
+            }
+
+            var notify = new S2CSkillProgressNotify();
+            foreach (string skillId in report.ChangedSkillIds.Distinct())
+            {
+                if (book.TryGetProgress(skillId, out SkillProgress progress))
+                {
+                    notify.Skills.Add(ToProgressInfo(skillId, progress));
+                }
+            }
+
+            entry.Session.Send(OpCode.Game_SkillProgressNotify, notify.Encode());
+
+            foreach ((string skillId, SkillGrade grade) in report.GradeUps)
+            {
+                var gradeUp = new S2CSkillGradeUpBroadcast { PlayerId = playerId, SkillId = skillId, Grade = (byte)grade };
+                SendToViewersOfPlayer(playerId, OpCode.Game_SkillGradeUpBroadcast, gradeUp.Encode());
+            }
+        }
+
+        public static SkillProgressInfo ToProgressInfo(string skillId, SkillProgress progress) => new()
+        {
+            SkillId = skillId,
+            Grade = (byte)progress.Grade,
+            Level = (byte)progress.Level,
+            Proficiency = progress.Proficiency,
+            PromotionProgress = progress.PromotionProgress
+        };
+
+        // 몬스터에게 맞은 피해를 피격 패시브에 적립한다(AttackPlayer에서 호출). 하수인과 보상 경험치 0인 몬스터는 세지 않는다.
+        private void RecordDamagedProgress(MonsterRuntime attacker, PlayerInfo target)
+        {
+            if (attacker.IsSummon || attacker.ExpReward <= 0 || !_skillBooks.TryGetValue(target.PlayerId, out PlayerSkillBook? book))
+            {
+                return;
+            }
+
+            SkillProgressReport report = book.RecordDamaged(attacker.Info.MonsterId, DateTime.UtcNow.Ticks, SkillProgression.Current);
+            NotifySkillProgress(target.PlayerId, book, report);
         }
         #endregion
     }

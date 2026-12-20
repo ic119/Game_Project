@@ -3,8 +3,8 @@ using Shared.Networking.Packets;
 
 namespace GameServer.Skills
 {
-    // 습득한 노드 하나의 진행도. 숙련도(Proficiency, 현재 레벨에서 쌓은 양)와 승급 조건 카운터(PromotionProgress)는
-    // 저장/복원만 하고, 적립과 레벨업/승급 판정은 단계 4(숙련도와 승급)에서 붙는다.
+    // 습득한 노드 하나의 진행도. 숙련도(Proficiency)는 현재 레벨에서 쌓은 양이고, 승급 조건 카운터(PromotionProgress)는
+    // 지금 등급에서 승급 조건(마무리 처치 등)을 채운 횟수다(액티브만 쓴다). 적립과 레벨업/승급은 PlayerSkillBook.RecordCast/RecordDamaged가 한다.
     public sealed class SkillProgress
     {
         public SkillProgress(SkillGrade grade, int level, int proficiency = 0, int promotionProgress = 0)
@@ -40,6 +40,18 @@ namespace GameServer.Skills
         public float ApplyCooldown(float baseCooldownSeconds) => baseCooldownSeconds * CooldownScale;
     }
 
+    // 숙련 적립 결과: 진행도(등급/레벨/숙련도/승급 카운터)가 바뀐 노드와, 등급이 오른 노드(오른 뒤의 등급).
+    // 세션/방은 바뀐 노드만 본인에게 알리고(Game_SkillProgressNotify), 승급은 주변에도 알린다(Game_SkillGradeUpBroadcast).
+    public sealed class SkillProgressReport
+    {
+        public static readonly SkillProgressReport Empty = new();
+
+        public List<string> ChangedSkillIds { get; } = new();
+        public List<(string SkillId, SkillGrade Grade)> GradeUps { get; } = new();
+
+        public bool HasChanges => ChangedSkillIds.Count > 0;
+    }
+
     // 한 캐릭터의 스킬 상태: 습득한 노드와 등급/레벨/숙련도, 핫바(숫자 1~4), 스킬별 쿨다운.
     // 세션(ClientSession)이 갖고 다니며 맵을 옮겨도 같은 객체가 새 방에 넘어가고, 재접속하면 PlayerStateSnapshot으로 넘겨받는다 -
     // 쿨다운이 방에 있으면 맵 이동/재접속으로 쿨다운을 지울 수 있다. 세션 스레드와 방(레벨업) 양쪽에서 부르므로 모든 접근을 lock한다.
@@ -54,6 +66,13 @@ namespace GameServer.Skills
         private readonly string?[] _hotbar = new string?[HotbarSize];
         private readonly Dictionary<string, long> _cooldownUntilUtcTicks = new();
         private long _revision;
+
+        // 숙련 인정 상태(저장하지 않는다 - 재접속/재시작하면 처음부터 다시 센다):
+        // 스킬별 마지막으로 숙련을 인정한 시전 시각, 저레벨 몬스터만 맞혀 절반(2회당 1)으로 쌓는 중인 스킬, 피격 적립의 몬스터별 마지막 인정 시각.
+        private readonly Dictionary<string, long> _lastRecognizedUtcTicks = new();
+        private readonly HashSet<string> _lowLevelHalfPending = new();
+        private readonly Dictionary<long, long> _lastDamagedUtcTicks = new();
+        private const int DamagedHistoryPruneThreshold = 64;
 
         // 빌드 루트(나이트 슬래시, 아케인 볼트)는 무기를 들고 하는 기본 공격이라 처음부터 습득한 상태다.
         public PlayerSkillBook()
@@ -320,6 +339,239 @@ namespace GameServer.Skills
             {
                 _cooldownUntilUtcTicks[skillId] = nowUtcTicks + TimeSpan.FromSeconds(seconds).Ticks;
             }
+        }
+
+        // 끝난 시전 하나(액티브 시전 또는 기본 공격 한 번)의 숙련을 적립한다. 숙련 인정 대상 몬스터를 하나라도 맞혀야 하고(타수/대상 수와 관계없이 +1),
+        // 같은 스킬은 기본 쿨다운 x RecognitionIntervalRatio 간격으로만 인정한다(쿨다운 감소로 숙련이 빨라지지 않게). 맞힌 몬스터가 모두
+        // 저레벨(LowLevelGap)이면 2회당 +1이다. 같은 시전으로 승급 조건 카운터(등급별 조건, 시전당 최대 1)와 연동 패시브(BuildHit/BranchHit/ManaSpent)도 쌓는다.
+        // castUtcTicks는 시전이 승인된 시각, manaSpent는 그 시전에 실제로 쓴 마나다(기본 공격은 0).
+        public SkillProgressReport RecordCast(SkillDefinition skill, SkillCastOutcome outcome, int manaSpent, long castUtcTicks, SkillProgressionConfig config)
+        {
+            if (outcome.HitMonsterCount == 0)
+            {
+                return SkillProgressReport.Empty;
+            }
+
+            lock (_lock)
+            {
+                if (!_learned.TryGetValue(skill.Id, out SkillProgress? progress))
+                {
+                    return SkillProgressReport.Empty;
+                }
+
+                long interval = TimeSpan.FromSeconds(skill.CooldownSeconds * config.RecognitionIntervalRatio).Ticks;
+                if (_lastRecognizedUtcTicks.TryGetValue(skill.Id, out long last) && castUtcTicks - last < interval)
+                {
+                    return SkillProgressReport.Empty;
+                }
+
+                _lastRecognizedUtcTicks[skill.Id] = castUtcTicks;
+
+                int credit = 1;
+                if (outcome.AllTargetsLowLevel(config.LowLevelGap))
+                {
+                    // 첫 번째는 보류하고 두 번째에 +1.
+                    credit = _lowLevelHalfPending.Remove(skill.Id) ? 1 : 0;
+                    if (credit == 0)
+                    {
+                        _lowLevelHalfPending.Add(skill.Id);
+                    }
+                }
+
+                var report = new SkillProgressReport();
+                int tier = skill.ProgressTier;
+                int promotion = progress.PromotionProgress;
+                if (progress.Grade < SkillGrade.Advanced && MeetsPromotionCondition(skill, progress.Grade, outcome))
+                {
+                    promotion = Math.Min(promotion + 1, config.PromotionCount(tier, progress.Grade));
+                }
+
+                Advance(skill.Id, progress, credit, promotion,
+                    (grade, level) => config.RequiredActiveUses(tier, grade, level),
+                    (grade, count) => count >= config.PromotionCount(tier, grade),
+                    report);
+
+                // 연동 패시브. 기본 공격(루트)은 빌드 적중으로 치지 않는다 - 기획서 가정(분당 10회)이 스킬 시전 기준이다.
+                // 적립이 없는 패시브도 지나가며 승급 대기를 다시 확인한다(방금 연동 액티브가 승급했을 수 있다).
+                foreach (SkillDefinition passive in LearnedPassives())
+                {
+                    int gain = credit == 0 ? 0 : passive.ProgressEventValue switch
+                    {
+                        PassiveProgressEvent.BuildHit when skill.KindValue == SkillKind.Active && passive.BuildValue == skill.BuildValue => 1,
+                        PassiveProgressEvent.BranchHit when skill.BranchValue != SkillBranch.None && passive.BranchValue == skill.BranchValue => 1,
+                        PassiveProgressEvent.ManaSpent when passive.BuildValue == skill.BuildValue => Math.Max(0, manaSpent),
+                        _ => 0
+                    };
+                    AdvancePassive(passive, gain, config, report);
+                }
+
+                return report;
+            }
+        }
+
+        // 몬스터에게 맞은 피해 한 번을 피격(Damaged) 패시브에 적립한다. 같은 몬스터에게 DamagedDedupSeconds 안에 다시 맞으면 한 번으로 친다.
+        // 하수인/보상 0 몬스터와 PvP 피해는 호출측(GameRoom)이 거른다.
+        public SkillProgressReport RecordDamaged(long monsterId, long nowUtcTicks, SkillProgressionConfig config)
+        {
+            lock (_lock)
+            {
+                long dedup = TimeSpan.FromSeconds(config.DamagedDedupSeconds).Ticks;
+                if (_lastDamagedUtcTicks.TryGetValue(monsterId, out long last) && nowUtcTicks - last < dedup)
+                {
+                    return SkillProgressReport.Empty;
+                }
+
+                _lastDamagedUtcTicks[monsterId] = nowUtcTicks;
+                if (_lastDamagedUtcTicks.Count > DamagedHistoryPruneThreshold)
+                {
+                    foreach (long stale in _lastDamagedUtcTicks.Where(pair => nowUtcTicks - pair.Value >= dedup).Select(pair => pair.Key).ToList())
+                    {
+                        _lastDamagedUtcTicks.Remove(stale);
+                    }
+                }
+
+                var report = new SkillProgressReport();
+                foreach (SkillDefinition passive in LearnedPassives())
+                {
+                    if (passive.ProgressEventValue == PassiveProgressEvent.Damaged)
+                    {
+                        AdvancePassive(passive, 1, config, report);
+                    }
+                }
+
+                return report;
+            }
+        }
+
+        // 이 시전이 지금 등급의 승급 조건을 채웠는지. 초급 -> 중급은 모든 스킬이 마무리 처치(시전의 마지막 타격으로 처치)다.
+        // 중급 -> 고급은 역할별 조건이다(기획서 "조건 수행의 종류: 역할별 추천"). 여러 대상이 필요한 역할(관통/광역/폭발/채널)인데 최대 대상이 3 이하이거나,
+        // 역할이 없는 노드(루트)는 동급 이상 처치로 대신한다.
+        public static bool MeetsPromotionCondition(SkillDefinition skill, SkillGrade grade, SkillCastOutcome outcome)
+        {
+            if (grade == SkillGrade.Beginner)
+            {
+                return outcome.FinishingKill;
+            }
+
+            if (grade != SkillGrade.Intermediate)
+            {
+                return false;
+            }
+
+            SkillRole role = skill.RoleValue;
+            bool needsMultipleTargets = role is SkillRole.Pierce or SkillRole.Area or SkillRole.Burst or SkillRole.Channel;
+            if (role == SkillRole.None || (needsMultipleTargets && skill.MaxTargets <= 3))
+            {
+                return outcome.KilledEqualOrHigher;
+            }
+
+            return role switch
+            {
+                SkillRole.Poke => outcome.KilledLowHp,
+                SkillRole.Focus => outcome.KilledEqualOrHigher,
+                SkillRole.Combo => outcome.SameTargetTookAllHits(skill.Hits),
+                SkillRole.Pierce => outcome.HitMonsterCount >= 2,
+                SkillRole.Area => outcome.HitMonsterCount >= 3,
+                SkillRole.Burst => outcome.Kills >= 2,
+                SkillRole.Channel => outcome.Completed && outcome.HitMonsterCount >= 2,
+                _ => false
+            };
+        }
+
+        // 호출측이 lock(_lock)을 잡고 있어야 한다.
+        private List<SkillDefinition> LearnedPassives()
+        {
+            var passives = new List<SkillDefinition>();
+            foreach (string id in _learned.Keys)
+            {
+                if (SkillCatalog.TryGet(id, out SkillDefinition node) && node.KindValue == SkillKind.Passive)
+                {
+                    passives.Add(node);
+                }
+            }
+
+            return passives;
+        }
+
+        // 패시브 승급 조건: 연동 액티브 중 하나가 다음 등급 이상이어야 한다(패시브가 액티브보다 앞서지 않게). 공통 패시브는 같은 빌드의 액티브,
+        // 갈래 패시브는 그 갈래의 액티브다. 루트는 연동 액티브로 치지 않는다. 호출측이 lock(_lock)을 잡고 있어야 한다.
+        private void AdvancePassive(SkillDefinition passive, int gain, SkillProgressionConfig config, SkillProgressReport report)
+        {
+            SkillProgress progress = _learned[passive.Id];
+            PassiveProgressEvent progressEvent = passive.ProgressEventValue;
+            Advance(passive.Id, progress, gain, progress.PromotionProgress,
+                (grade, level) => config.RequiredPassiveProgress(progressEvent, grade, level),
+                (grade, _) => HasLinkedActiveAtLeast(passive, grade + 1),
+                report);
+        }
+
+        private bool HasLinkedActiveAtLeast(SkillDefinition passive, SkillGrade grade)
+        {
+            foreach (var (id, progress) in _learned)
+            {
+                if (progress.Grade >= grade && SkillCatalog.TryGet(id, out SkillDefinition node) && node.KindValue == SkillKind.Active
+                    && node.BuildValue == passive.BuildValue
+                    && (passive.BranchValue == SkillBranch.None || node.BranchValue == passive.BranchValue))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        // 숙련도 gain을 더하고 레벨업/승급을 처리한다. 칸(required)을 채우면 다음 레벨로 가고 넘친 양은 이어진다. Lv10 칸을 채우면 canPromote를 확인해
+        // 다음 등급 Lv1(숙련도/승급 카운터 0)로 오르고, 조건이 모자라면 칸이 찬 채로 승급 대기다(다음 호출에서 조건이 차면 바로 오른다).
+        // 고급 Lv10이 최대라 더 쌓지 않는다. 값이 바뀌면 저장 버전(Revision)을 올리고 report에 적는다. 호출측이 lock(_lock)을 잡고 있어야 한다.
+        private void Advance(string skillId, SkillProgress progress, int gain, int promotion,
+            Func<SkillGrade, int, int> required, Func<SkillGrade, int, bool> canPromote, SkillProgressReport report)
+        {
+            SkillGrade grade = progress.Grade;
+            int level = progress.Level;
+            int proficiency = progress.Proficiency + gain;
+
+            while (true)
+            {
+                if (grade == SkillGrade.Advanced && level >= SkillProgressionConfig.LevelsPerGrade)
+                {
+                    proficiency = 0;
+                    break;
+                }
+
+                int need = required(grade, level);
+                if (proficiency < need)
+                {
+                    break;
+                }
+
+                if (level < SkillProgressionConfig.LevelsPerGrade)
+                {
+                    proficiency -= need;
+                    level++;
+                    continue;
+                }
+
+                if (!canPromote(grade, promotion))
+                {
+                    proficiency = need;
+                    break;
+                }
+
+                grade++;
+                level = 1;
+                proficiency = 0;
+                promotion = 0;
+                report.GradeUps.Add((skillId, grade));
+            }
+
+            if (grade == progress.Grade && level == progress.Level && proficiency == progress.Proficiency && promotion == progress.PromotionProgress)
+            {
+                return;
+            }
+
+            _learned[skillId] = new SkillProgress(grade, level, proficiency, promotion);
+            _revision++;
+            report.ChangedSkillIds.Add(skillId);
         }
 
         // 이 스킬을 쓸 때의 최종 배율: 등급/레벨 배율(SkillProgression.json) x 습득한 패시브 효과.

@@ -332,6 +332,16 @@ namespace Incheol.Modules
                     pendingActions.Enqueue(() => OnSkillBookReceived?.Invoke(skillBook));
                     break;
 
+                case GameOpCode.Game_SkillProgressNotify:
+                    var skillProgress = GameSkillProgressNotifyPacket.Decode(body);
+                    pendingActions.Enqueue(() => OnSkillProgressReceived?.Invoke(skillProgress));
+                    break;
+
+                case GameOpCode.Game_SkillGradeUpBroadcast:
+                    var gradeUp = GameSkillGradeUpBroadcastPacket.Decode(body);
+                    pendingActions.Enqueue(() => OnSkillGradeUpReceived?.Invoke(gradeUp));
+                    break;
+
                 case GameOpCode.Game_PlayerEffectBroadcast:
                     var playerEffect = GamePlayerEffectBroadcastPacket.Decode(body);
                     pendingActions.Enqueue(() => OnPlayerEffectReceived?.Invoke(playerEffect));
