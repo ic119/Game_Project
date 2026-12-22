@@ -135,6 +135,8 @@ namespace Incheol.Presenter.Scene
                 GameServerConnectManager.Instance.OnEntered += HandleGameServerEntered;
                 GameServerConnectManager.Instance.OnReconnecting += HandleGameServerReconnecting;
                 GameServerConnectManager.Instance.OnReconnected += HandleGameServerReconnected;
+                GameServerConnectManager.Instance.OnSkillLearnResultReceived += HandleSkillLearnResult;
+                GameServerConnectManager.Instance.OnSkillGradeUpReceived += HandleSkillGradeUp;
             }
 
             // ItemDatabaseSO는 Addressables로 비동기 로드되므로, 씬 진입 직후 인벤토리를 처음 열면 로드가
@@ -172,6 +174,8 @@ namespace Incheol.Presenter.Scene
                 GameServerConnectManager.Instance.OnEntered -= HandleGameServerEntered;
                 GameServerConnectManager.Instance.OnReconnecting -= HandleGameServerReconnecting;
                 GameServerConnectManager.Instance.OnReconnected -= HandleGameServerReconnected;
+                GameServerConnectManager.Instance.OnSkillLearnResultReceived -= HandleSkillLearnResult;
+                GameServerConnectManager.Instance.OnSkillGradeUpReceived -= HandleSkillGradeUp;
             }
 
             if (ItemDatabaseManager.Instance != null)
@@ -189,6 +193,11 @@ namespace Incheol.Presenter.Scene
             if (!InputBlocker.IsBlocked && Input.GetKeyDown(KeyCode.I))
             {
                 ToggleInventory();
+            }
+
+            if (!InputBlocker.IsBlocked && Input.GetKeyDown(KeyCode.K))
+            {
+                ToggleSkillTree();
             }
 
             if (!InputBlocker.IsBlocked && Input.GetKeyDown(KeyCode.M))

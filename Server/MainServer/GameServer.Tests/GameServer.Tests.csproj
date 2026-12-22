@@ -31,6 +31,8 @@
     <Compile Include="..\..\..\Client\Assets\@Scripts\Utils\CombatTimings.cs" LinkBase="ClientUtils" />
     <Compile Include="..\..\..\Client\Assets\@Scripts\Utils\SkillTable.cs" LinkBase="ClientUtils" />
     <Compile Include="..\..\..\Client\Assets\@Scripts\Utils\PlayerSkillState.cs" LinkBase="ClientUtils" />
+    <Compile Include="..\..\..\Client\Assets\@Scripts\Utils\SkillTreeTable.cs" LinkBase="ClientUtils" />
+    <Compile Include="..\..\..\Client\Assets\@Scripts\Utils\SkillTreeTable.Generated.cs" LinkBase="ClientUtils" />
   </ItemGroup>
 
   <ItemGroup>

@@ -26,6 +26,15 @@ namespace Incheol.Modules
 
 
         /// <summary>
+        /// 스킬 등급이 오른 순간 재생하는 이펙트(기본안: 레벨업 이펙트를 그대로 쓴다). 전용 이펙트가 생기면 키만 바꾼다.
+        /// </summary>
+        public void PlaySkillGradeUpEffect(Transform _anchor)
+        {
+            PlayEffect(AddressableAssetKey.LevelUp01, _anchor);
+        }
+
+
+        /// <summary>
         /// 회복포션 사용 순간 재생하는 이펙트. _anchor(보통 캐릭터의 EffectBone)의 월드 위치/회전에 그대로 스폰한다.
         /// </summary>
         public void PlayHpPotionEffect(Transform _anchor)
