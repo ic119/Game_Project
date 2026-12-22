@@ -28,16 +28,41 @@ namespace Incheol.Tests
                 }
             }
 
-            Assert.AreEqual(WeaponsWithSkills.Length * SkillTable.SlotCount, SkillTable.All.Count);
+            // 슬롯이 있는 스킬은 예전 (무기, 슬롯) 경로의 16개뿐이다. 스킬 트리 노드는 슬롯 0이다.
+            Assert.AreEqual(WeaponsWithSkills.Length * SkillTable.SlotCount, SkillTable.All.Count(e => e.Slot > 0));
         }
 
         [Test]
-        public void EntryUnlockLevel_MatchesSlotUnlockLevels()
+        public void EntryUnlockLevel_MatchesSlotUnlockLevels_AndTreeNodesHaveNone()
         {
             foreach (SkillTable.Entry entry in SkillTable.All)
             {
-                Assert.AreEqual(SkillTable.SlotUnlockLevels[entry.Slot], entry.UnlockLevel, entry.Id);
+                int expected = entry.Slot > 0 ? SkillTable.SlotUnlockLevels[entry.Slot] : 0;
+                Assert.AreEqual(expected, entry.UnlockLevel, entry.Id);
             }
+        }
+
+        [Test]
+        public void OneHandedBranch_HasFourteenSkills_AndNewOnesBorrowExistingEffects()
+        {
+            var oneHanded = SkillTable.All.Where(e => e.WeaponIndex == 1).ToList();
+
+            Assert.AreEqual(14, oneHanded.Count);
+            foreach (SkillTable.Entry entry in oneHanded.Where(e => e.Slot == 0))
+            {
+                Assert.IsTrue(SkillTable.TryGetById(entry.VfxFallbackId, out SkillTable.Entry fallback), entry.Id);
+                Assert.IsEmpty(fallback.VfxFallbackId, entry.Id);
+            }
+        }
+
+        [Test]
+        public void MultiHitNodes_KeepHitCountAndInterval()
+        {
+            Assert.IsTrue(SkillTable.TryGetById("ohs_rose_tempest", out SkillTable.Entry rose));
+
+            Assert.AreEqual(5, rose.Area.Hits);
+            Assert.AreEqual(0.3f, rose.Area.HitIntervalSeconds, 0.0001f);
+            Assert.AreEqual(SkillTable.AreaShape.Circle, rose.Area.Shape);
         }
 
         [Test]
@@ -60,6 +85,12 @@ namespace Incheol.Tests
                 Assert.Greater(entry.AnimatorSkillIndex, 0, entry.Id);
                 Assert.Greater(entry.Area.EffectSize, 0f, entry.Id);
             }
+        }
+
+        [Test]
+        public void SlotLookup_IgnoresTreeNodesWithoutSlot()
+        {
+            Assert.IsFalse(SkillTable.TryGet(1, 0, out _));
         }
 
         [Test]

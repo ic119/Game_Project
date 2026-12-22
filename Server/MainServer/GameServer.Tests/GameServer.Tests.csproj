@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
@@ -30,6 +30,7 @@
     <Compile Include="..\..\..\Client\Assets\@Scripts\Utils\ManaFormula.cs" LinkBase="ClientUtils" />
     <Compile Include="..\..\..\Client\Assets\@Scripts\Utils\CombatTimings.cs" LinkBase="ClientUtils" />
     <Compile Include="..\..\..\Client\Assets\@Scripts\Utils\SkillTable.cs" LinkBase="ClientUtils" />
+    <Compile Include="..\..\..\Client\Assets\@Scripts\Utils\PlayerSkillState.cs" LinkBase="ClientUtils" />
   </ItemGroup>
 
   <ItemGroup>

@@ -124,6 +124,17 @@ namespace Incheol.Modules
             }
         }
 
+        private static System.Collections.Generic.List<PlayerSkillState.Progress> ToProgress(System.Collections.Generic.List<GameSkillProgressInfo> infos)
+        {
+            var list = new System.Collections.Generic.List<PlayerSkillState.Progress>(infos.Count);
+            foreach (GameSkillProgressInfo info in infos)
+            {
+                list.Add(new PlayerSkillState.Progress(info.SkillId, info.Grade, info.Level, info.Proficiency, info.PromotionProgress));
+            }
+
+            return list;
+        }
+
         /// <summary>
         /// 프레임 분배 담당 처리 메서드
         /// </summary>
@@ -319,7 +330,11 @@ namespace Incheol.Modules
 
                 case GameOpCode.Game_HotbarNotify:
                     var hotbar = GameHotbarNotifyPacket.Decode(body);
-                    pendingActions.Enqueue(() => OnHotbarReceived?.Invoke(hotbar));
+                    pendingActions.Enqueue(() =>
+                    {
+                        Skills.SetHotbar(hotbar.SkillIds);
+                        OnHotbarReceived?.Invoke(hotbar);
+                    });
                     break;
 
                 case GameOpCode.Game_SkillLearnResult:
@@ -329,12 +344,20 @@ namespace Incheol.Modules
 
                 case GameOpCode.Game_SkillBookNotify:
                     var skillBook = GameSkillBookNotifyPacket.Decode(body);
-                    pendingActions.Enqueue(() => OnSkillBookReceived?.Invoke(skillBook));
+                    pendingActions.Enqueue(() =>
+                    {
+                        Skills.ReplaceAll(ToProgress(skillBook.Skills));
+                        OnSkillBookReceived?.Invoke(skillBook);
+                    });
                     break;
 
                 case GameOpCode.Game_SkillProgressNotify:
                     var skillProgress = GameSkillProgressNotifyPacket.Decode(body);
-                    pendingActions.Enqueue(() => OnSkillProgressReceived?.Invoke(skillProgress));
+                    pendingActions.Enqueue(() =>
+                    {
+                        Skills.Update(ToProgress(skillProgress.Skills));
+                        OnSkillProgressReceived?.Invoke(skillProgress);
+                    });
                     break;
 
                 case GameOpCode.Game_SkillGradeUpBroadcast:

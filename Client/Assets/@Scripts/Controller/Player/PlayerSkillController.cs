@@ -9,11 +9,10 @@ using UnityEngine;
 namespace Incheol.Controller
 {
     /// <summary>
-    /// 로컬 플레이어 전용. 숫자 키 1~4로 액티브 스킬을 쓴다(해금 레벨 3/6/9/12, 무기 종류별 스킬은 SkillTable).
+    /// 로컬 플레이어 전용. 숫자 키 1~4로 핫바에 등록된 스킬을 쓴다(핫바와 습득 상태는 서버가 알려 준 GameServerConnectManager.Skills, 스킬 값은 SkillTable).
     /// 판정(습득/핫바/무기/마나/쿨다운/범위/피해)은 모두 서버가 하고, 여기서는 입력 -> 요청(스킬 id) 전송, 시전 모션/이동·공격 잠금, 쿨다운 표시용 상태만 맡는다.
-    /// 쿨다운은 서버와 같이 스킬 id 기준이다(무기를 바꿔도 같은 스킬의 쿨다운은 이어진다).
-    /// 스킬 트리 UI(단계 5) 전까지는 무기/레벨이 바뀔 때 그 무기의 해금된 스킬을 원래 슬롯 순서대로 서버 핫바에 배정한다(SyncLegacyHotbar).
-    /// 응답을 기다리면 모션이 늦으므로 로컬 사전 검사(무기/레벨/마나/쿨다운)를 통과하면 곧바로 시전을 시작하고(낙관적 시작),
+    /// 쿨다운은 서버와 같이 스킬 id 기준이다(무기를 바꿔도 같은 스킬의 쿨다운은 이어진다). 마나/쿨다운은 스킬의 현재 등급 배율을 곱한 값으로 미리 계산한다.
+    /// 응답을 기다리면 모션이 늦으므로 로컬 사전 검사(습득/핫바/무기/마나/쿨다운)를 통과하면 곧바로 시전을 시작하고(낙관적 시작),
     /// 서버가 거부(Game_SkillResult)하면 시전을 취소하고 쿨다운을 서버 값으로 맞춘다.
     /// 시전 중에는 이동/기본 공격/다른 스킬이 잠기고, 대쉬(Space)로만 끊을 수 있다(서버도 대쉬 성공 시 남은 타격을 취소한다).
     /// 애니메이션은 BasicCharacterStance의 Attack Layer를 쓴다: SkillIndex 파라미터가 스킬 모션 상태로 전환시키고, 끝나면 0으로 되돌린다.
@@ -43,11 +42,7 @@ namespace Incheol.Controller
         private string castingSkillId;
         private float castEndTime;
 
-        // 서버가 마지막으로 알려 준 핫바와 마지막으로 배정을 요청한 핫바(같은 요청을 반복해서 보내지 않기 위함).
-        private readonly List<string> serverHotbar = new List<string>();
-        private string lastRequestedHotbarKey;
-
-        /// <summary>시전이 시작될 때(슬롯, 스킬 정보). 스킬 이펙트/UI가 구독한다.</summary>
+        /// <summary>시전이 시작될 때(핫바 슬롯 1~4, 스킬 정보). 스킬 이펙트/UI가 구독한다.</summary>
         public event Action<int, SkillTable.Entry> SkillCast;
 
         /// <summary>서버가 시전을 거부했을 때(슬롯, 사유). 쿨다운/시전 취소 처리를 마친 뒤 발생하며, UI가 마나 부족 같은 안내를 띄우는 데 쓴다.</summary>
@@ -75,7 +70,6 @@ namespace Incheol.Controller
             if (GameServerConnectManager.Instance != null)
             {
                 GameServerConnectManager.Instance.OnSkillResultReceived += HandleSkillResult;
-                GameServerConnectManager.Instance.OnHotbarReceived += HandleHotbarReceived;
             }
 
             if (moveController != null)
@@ -89,7 +83,6 @@ namespace Incheol.Controller
             if (GameServerConnectManager.Instance != null)
             {
                 GameServerConnectManager.Instance.OnSkillResultReceived -= HandleSkillResult;
-                GameServerConnectManager.Instance.OnHotbarReceived -= HandleHotbarReceived;
             }
 
             if (moveController != null)
@@ -105,8 +98,6 @@ namespace Incheol.Controller
 
         private void Update()
         {
-            SyncLegacyHotbar();
-
             if (IsCasting)
             {
                 // 모션이 끝났거나, 사망/피격 모션이 시전 모션을 덮었으면 끝낸다(피격 모션이 끝난 뒤 SkillIndex가 남아 스킬이 다시 재생되면 안 된다).
@@ -135,72 +126,56 @@ namespace Incheol.Controller
         }
 
         #region Method
-        /// <summary>슬롯(지금 무기의 그 슬롯 스킬)의 남은 쿨다운(초). 쿨다운 중이 아니면 0.</summary>
+        /// <summary>핫바 슬롯(1~4)에 등록된 스킬의 남은 쿨다운(초). 쿨다운 중이 아니면 0.</summary>
         public float GetCooldownRemaining(int slot)
         {
             return TryGetSlotSkill(slot, out SkillTable.Entry skill) ? GetCooldownRemaining(skill.Id) : 0f;
         }
 
-        /// <summary>슬롯의 마지막 쿨다운 전체 길이(초). 쿨다운 표시(채워지는 비율)의 분모로 쓴다.</summary>
+        /// <summary>핫바 슬롯의 마지막 쿨다운 전체 길이(초). 쿨다운 표시(채워지는 비율)의 분모로 쓴다.</summary>
         public float GetCooldownDuration(int slot)
         {
             return TryGetSlotSkill(slot, out SkillTable.Entry skill) && cooldownDuration.TryGetValue(skill.Id, out float duration) ? duration : 0f;
         }
+
+        /// <summary>핫바 슬롯(1~4)에 등록된 스킬. 빈 칸이거나 클라이언트 표에 없는 스킬이면 false.</summary>
+        public bool TryGetSlotSkill(int slot, out SkillTable.Entry skill)
+        {
+            skill = default;
+            PlayerSkillState state = Skills;
+            return state != null && SkillTable.TryGetById(state.GetHotbarSkill(slot), out skill);
+        }
+
+        /// <summary>지금 장착한 무기로 이 스킬을 쓸 수 있는지(습득했고 무기 종류가 맞는지).</summary>
+        public bool CanUseWithCurrentWeapon(SkillTable.Entry skill)
+        {
+            PlayerSkillState state = Skills;
+            return state != null && playerCharacterModel != null
+                && state.IsLearned(skill.Id)
+                && skill.WeaponIndex == (int)playerCharacterModel.CurrentWeaponType;
+        }
+
+        /// <summary>스킬의 현재 등급 기준 마나 소모(패시브 보정은 서버만 안다).</summary>
+        public int GetManaCost(SkillTable.Entry skill)
+        {
+            PlayerSkillState state = Skills;
+            return state != null ? state.GetManaCost(skill.Id, skill.ManaCost) : skill.ManaCost;
+        }
+
+        private static PlayerSkillState Skills => GameServerConnectManager.Instance != null ? GameServerConnectManager.Instance.Skills : null;
 
         private float GetCooldownRemaining(string skillId)
         {
             return cooldownEndTime.TryGetValue(skillId, out float end) ? Mathf.Max(0f, end - Time.time) : 0f;
         }
 
-        private bool TryGetSlotSkill(int slot, out SkillTable.Entry skill)
-        {
-            skill = default;
-            return playerCharacterModel != null && slot is >= 1 and <= SkillTable.SlotCount
-                && SkillTable.TryGet((int)playerCharacterModel.CurrentWeaponType, slot, out skill);
-        }
-
-        // 임시 호환(스킬 트리/핫바 UI가 들어오는 단계 5까지): 지금 무기의 해금된 스킬을 원래 슬롯 순서대로 서버 핫바에 배정한다.
-        // 서버는 핫바에 있는 스킬만 시전을 승인하므로, 무기를 바꾸거나 레벨이 올라 새 스킬이 열리면 핫바도 따라 바꿔야 예전과 같이 쓸 수 있다.
-        // 서버 핫바가 이미 같거나, 같은 배정을 이미 요청했으면 보내지 않는다(거부되면 서버 핫바가 그대로 오고, 원하는 배정이 바뀔 때까지 다시 보내지 않는다).
-        private void SyncLegacyHotbar()
-        {
-            if (playerCharacterModel == null || GameServerConnectManager.Instance == null)
-            {
-                return;
-            }
-
-            var desired = new List<string>(SkillTable.SlotCount);
-            for (int slot = 1; slot <= SkillTable.SlotCount; slot++)
-            {
-                desired.Add(TryGetSlotSkill(slot, out SkillTable.Entry skill) && playerCharacterModel.Level >= skill.UnlockLevel ? skill.Id : string.Empty);
-            }
-
-            string key = string.Join("|", desired);
-            if (key == lastRequestedHotbarKey)
-            {
-                return;
-            }
-
-            if (key == string.Join("|", serverHotbar) || GameServerConnectManager.Instance.SendHotbarSet(desired))
-            {
-                lastRequestedHotbarKey = key;
-            }
-        }
-
-        private void HandleHotbarReceived(GameHotbarNotifyPacket packet)
-        {
-            serverHotbar.Clear();
-            serverHotbar.AddRange(packet.SkillIds);
-        }
-
         // 로컬에서 쓸 수 있어 보이면 시전을 시작한다. 서버가 같은 조건을 다시 검사해 거부할 수 있다(그러면 HandleSkillResult가 되돌린다).
         private void TryCast(int slot)
         {
-            WeaponType weapon = playerCharacterModel.CurrentWeaponType;
-            if (!SkillTable.TryGet((int)weapon, slot, out SkillTable.Entry skill)
-                || playerCharacterModel.Level < skill.UnlockLevel
+            if (!TryGetSlotSkill(slot, out SkillTable.Entry skill)
+                || !CanUseWithCurrentWeapon(skill)
                 || GetCooldownRemaining(skill.Id) > 0f
-                || (manaComponent != null && manaComponent.CurrentMp < skill.ManaCost)
+                || (manaComponent != null && manaComponent.CurrentMp < GetManaCost(skill))
                 || (moveController != null && moveController.IsDashing)
                 || playerCharacterModel.IsHitReactionPlaying)
             {
@@ -225,8 +200,9 @@ namespace Incheol.Controller
             castingSlot = slot;
             castingSkillId = skill.Id;
             castEndTime = Time.time + skill.CastLockSeconds;
-            cooldownEndTime[skill.Id] = Time.time + skill.CooldownSeconds;
-            cooldownDuration[skill.Id] = skill.CooldownSeconds;
+            float cooldown = Skills != null ? Skills.GetCooldownSeconds(skill.Id, skill.CooldownSeconds) : skill.CooldownSeconds;
+            cooldownEndTime[skill.Id] = Time.time + cooldown;
+            cooldownDuration[skill.Id] = cooldown;
 
             moveController?.LockMovement(skill.CastLockSeconds);
             if (attackController != null)
@@ -330,9 +306,8 @@ namespace Incheol.Controller
                 SkillVfxManager.Instance?.CancelSkill(SkillVfxManager.LocalCasterId);
             }
 
-            // UI는 아직 슬롯 단위로 안내한다(스킬 트리 UI 전까지 슬롯 = 예전 무기별 슬롯).
-            int slot = SkillTable.TryGetById(skillId, out SkillTable.Entry skill) ? skill.Slot : 0;
-            SkillRejected?.Invoke(slot, packet.Status);
+            // UI는 핫바 슬롯 단위로 안내한다(핫바에서 빠진 스킬이면 0).
+            SkillRejected?.Invoke(Skills != null ? Skills.GetHotbarSlot(skillId) : 0, packet.Status);
         }
         #endregion
     }

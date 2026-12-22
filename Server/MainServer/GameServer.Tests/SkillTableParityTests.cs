@@ -4,10 +4,14 @@ using Shared;
 
 namespace GameServer.Tests;
 
-// 클라이언트 SkillTable(Utils/SkillTable.cs)이 서버 Skills/SkillDefinitions.json과 같은 값을 갖는지 검사한다.
-// 클라이언트에 슬롯이 있는데 서버에 없거나(서버가 거부할 요청), 값이 다르면(마나 부족 표시/모션 길이 어긋남) 여기서 실패한다.
+// 클라이언트 SkillTable(Utils/SkillTable.cs)과 PlayerSkillState가 서버 Skills/SkillDefinitions.json, SkillProgression.json과 같은 값을 갖는지 검사한다.
+// 클라이언트에 스킬이 있는데 서버에 없거나(서버가 거부할 요청), 값이 다르면(마나 부족 표시/모션 길이 어긋남) 여기서 실패한다.
+// 스킬은 id로 비교한다(스킬 트리 노드는 슬롯이 없다). 슬롯/해금 레벨은 예전 (무기, 슬롯) 경로의 16개만 갖고 단계 7에서 지운다.
 public class SkillTableParityTests
 {
+    // 클라이언트 SkillTable에 모든 액티브가 들어 있어야 하는 갈래. 나머지 갈래는 단계 6에서 데이터와 함께 채운다(기존 16개는 슬롯 경로로 이미 있다).
+    private static readonly SkillBranch[] ClientCompleteBranches = { SkillBranch.OneHanded };
+
     [Fact]
     public void EveryClientSkill_MatchesServerDefinition()
     {
@@ -15,11 +19,12 @@ public class SkillTableParityTests
 
         foreach (SkillTable.Entry client in SkillTable.All)
         {
-            var weapon = (WeaponKind)client.WeaponIndex;
-            Assert.True(SkillCatalog.TryGet(weapon, client.Slot, out SkillDefinition server), $"서버에 {weapon} 슬롯 {client.Slot}이 없음");
+            Assert.True(SkillCatalog.TryGet(client.Id, out SkillDefinition server), $"서버에 스킬 {client.Id}이 없음");
+            Assert.Equal(SkillKind.Active, server.KindValue);
 
-            Assert.Equal(server.Id, client.Id);
             Assert.Equal(server.Name, client.Name);
+            Assert.Equal((int)Enum.Parse<WeaponKind>(server.WeaponType, ignoreCase: true), client.WeaponIndex);
+            Assert.Equal(server.Slot, client.Slot);
             Assert.Equal(server.UnlockLevel, client.UnlockLevel);
             Assert.Equal(server.ManaCost, client.ManaCost);
             Assert.Equal(server.CooldownSeconds, client.CooldownSeconds, 3);
@@ -40,14 +45,17 @@ public class SkillTableParityTests
     }
 
     [Fact]
-    public void EveryServerSkill_HasClientEntry()
+    public void EveryServerSkill_InClientCompleteBranchesOrSlotPath_HasClientEntry()
     {
-        // 클라이언트 SkillTable은 아직 예전 (무기, 슬롯) 경로의 16개만 갖는다. 새 노드(루트, 패시브, 슬롯 없는 액티브)는 단계 5에서
-        // 서버 JSON으로 생성하는 SkillTable로 옮기면서 id 기준 비교로 바꾼다.
-        foreach (SkillDefinition server in SkillCatalog.SlotSkills())
+        foreach (SkillDefinition server in SkillCatalog.All().Where(s => s.KindValue == SkillKind.Active))
         {
-            var weapon = Enum.Parse<WeaponKind>(server.WeaponType, ignoreCase: true);
-            Assert.True(SkillTable.TryGet((int)weapon, server.Slot, out _), $"클라이언트 SkillTable에 {weapon} 슬롯 {server.Slot}이 없음");
+            bool required = server.Slot > 0 || ClientCompleteBranches.Contains(server.BranchValue);
+            if (!required)
+            {
+                continue;
+            }
+
+            Assert.True(SkillTable.TryGetById(server.Id, out _), $"클라이언트 SkillTable에 {server.Id}이 없음");
         }
     }
 
@@ -61,14 +69,65 @@ public class SkillTableParityTests
     }
 
     [Fact]
-    public void AnimatorSkillIndices_AreUniqueWithinWeaponAndNonZero()
+    public void AnimatorSkillIndices_AreNonZeroAndKnownMotionStates()
     {
-        foreach (var group in SkillTable.All.GroupBy(e => e.WeaponIndex))
+        // 한 모션 상태를 여러 스킬이 재사용할 수 있다(애니메이터의 SkillIndex 1~7). 0은 "스킬 없음"이라 쓸 수 없다.
+        foreach (SkillTable.Entry entry in SkillTable.All)
+        {
+            Assert.InRange(entry.AnimatorSkillIndex, 1, 7);
+        }
+
+        // 예전 슬롯 경로의 16개는 무기 안에서 모션이 겹치지 않는다.
+        foreach (var group in SkillTable.All.Where(e => e.Slot > 0).GroupBy(e => e.WeaponIndex))
         {
             var indices = group.Select(e => e.AnimatorSkillIndex).ToList();
-
-            Assert.DoesNotContain(0, indices);
             Assert.Equal(indices.Count, indices.Distinct().Count());
+        }
+    }
+
+    [Fact]
+    public void VfxFallbackIds_PointToExistingSkillsThatHaveTheirOwnEffect()
+    {
+        foreach (SkillTable.Entry entry in SkillTable.All.Where(e => !string.IsNullOrEmpty(e.VfxFallbackId)))
+        {
+            Assert.True(SkillTable.TryGetById(entry.VfxFallbackId, out SkillTable.Entry fallback), $"{entry.Id}의 대체 이펙트 {entry.VfxFallbackId}이 SkillTable에 없음");
+            Assert.True(string.IsNullOrEmpty(fallback.VfxFallbackId), $"{entry.Id}의 대체 이펙트 {fallback.Id}은 전용 이펙트가 있는 스킬이어야 함");
+            Assert.Equal(entry.Area.Shape, fallback.Area.Shape);
+        }
+    }
+
+    [Fact]
+    public void GradeScales_MatchProgressionConfig()
+    {
+        SkillProgressionConfig config = SkillProgression.Current;
+
+        foreach (SkillGrade grade in Enum.GetValues<SkillGrade>())
+        {
+            Assert.Equal(config.CooldownScale(grade), PlayerSkillState.CooldownScale((int)grade), 4);
+            Assert.Equal(config.ManaCostScale(grade), PlayerSkillState.ManaCostScale((int)grade), 4);
+        }
+    }
+
+    [Fact]
+    public void ManaCostRounding_MatchesServerModifiers()
+    {
+        var state = new PlayerSkillState();
+        state.ReplaceAll(new[]
+        {
+            new PlayerSkillState.Progress("ohs_pierce", 1, 1, 0, 0),
+            new PlayerSkillState.Progress("ohs_whirlwind", 2, 5, 0, 0),
+            new PlayerSkillState.Progress("ohs_leap_slam", 3, 10, 0, 0)
+        });
+
+        SkillProgressionConfig config = SkillProgression.Current;
+        foreach (SkillDefinition skill in new[] { "ohs_pierce", "ohs_whirlwind", "ohs_leap_slam" }.Select(id => { SkillCatalog.TryGet(id, out var s); return s; }))
+        {
+            state.TryGetProgress(skill.Id, out PlayerSkillState.Progress progress);
+            var grade = (SkillGrade)progress.Grade;
+            var server = new SkillModifiers(1f, config.CooldownScale(grade), config.ManaCostScale(grade), 1f);
+
+            Assert.Equal(server.ApplyManaCost(skill.ManaCost), state.GetManaCost(skill.Id, skill.ManaCost));
+            Assert.Equal(server.ApplyCooldown(skill.CooldownSeconds), state.GetCooldownSeconds(skill.Id, skill.CooldownSeconds), 4);
         }
     }
 }

@@ -1,5 +1,6 @@
 using Incheol.Controller;
 using Incheol.Models.Define;
+using Incheol.Modules;
 using Incheol.Modules.Networking;
 using Incheol.Utils;
 using TMPro;
@@ -55,8 +56,9 @@ namespace Incheol.View.UI
                 return;
             }
 
-            int weaponIndex = (int)playerModel.CurrentWeaponType;
-            bool hasSkills = SkillTable.HasSkills(weaponIndex);
+            // 핫바에 등록된 스킬이 하나라도 있을 때만 슬롯을 보인다(핫바는 서버가 알려 준 값, 무기와 무관하게 유지된다).
+            PlayerSkillState skills = GameServerConnectManager.Instance != null ? GameServerConnectManager.Instance.Skills : null;
+            bool hasSkills = skills != null && skills.HasAnyHotbarSkill();
             SetSlotsVisible(hasSkills);
 
             if (!hasSkills)
@@ -64,7 +66,6 @@ namespace Incheol.View.UI
                 return;
             }
 
-            int level = playerModel.Level;
             int currentMp = playerModel.CurrentMp;
 
             for (int i = 0; i < slots.Length && i < SkillTable.SlotCount; i++)
@@ -75,11 +76,14 @@ namespace Incheol.View.UI
                 }
 
                 int slot = i + 1;
-                SkillTable.Entry? skill = SkillTable.TryGet(weaponIndex, slot, out SkillTable.Entry entry) ? entry : null;
-                bool isLocked = skill != null && level < skill.Value.UnlockLevel;
-                bool hasEnoughMana = skill == null || currentMp >= skill.Value.ManaCost;
+                SkillTable.Entry? skill = skillController.TryGetSlotSkill(slot, out SkillTable.Entry entry) ? entry : null;
+                bool hasEnoughMana = skill == null || currentMp >= skillController.GetManaCost(skill.Value);
 
-                slots[i].Refresh(skill, isLocked, hasEnoughMana, skillController.GetCooldownRemaining(slot), skillController.GetCooldownDuration(slot));
+                // 무기가 맞지 않는 스킬은 잠금 대신 어둡게만 보인다(핫바 등록은 유지되고 맞는 무기를 들면 다시 쓸 수 있다).
+                bool isUsable = skill == null || skillController.CanUseWithCurrentWeapon(skill.Value);
+
+                slots[i].Refresh(skill, false, hasEnoughMana, skillController.GetCooldownRemaining(slot), skillController.GetCooldownDuration(slot), isUsable,
+                    skill != null ? skillController.GetManaCost(skill.Value) : 0);
             }
         }
         #endregion

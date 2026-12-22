@@ -102,7 +102,9 @@ namespace Incheol.View.UI
         /// </summary>
         /// <param name="isLocked">플레이어 레벨이 해금 레벨보다 낮은지.</param>
         /// <param name="hasEnoughMana">현재 마나가 마나 비용 이상인지.</param>
-        public void Refresh(SkillTable.Entry? skill, bool isLocked, bool hasEnoughMana, float cooldownRemaining, float cooldownDuration)
+        /// <param name="isUsable">지금 무기로 쓸 수 있는지. false면 어둡게만 표시한다.</param>
+        /// <param name="manaCost">표시할 마나 소모(현재 등급 반영). 음수면 표 기준값을 쓴다.</param>
+        public void Refresh(SkillTable.Entry? skill, bool isLocked, bool hasEnoughMana, float cooldownRemaining, float cooldownDuration, bool isUsable = true, int manaCost = -1)
         {
             if (skill == null)
             {
@@ -116,8 +118,8 @@ namespace Incheol.View.UI
             SkillTable.Entry entry = skill.Value;
 
             RefreshLock(entry.UnlockLevel, isLocked);
-            RefreshManaCost(entry.ManaCost, hasEnoughMana, isLocked);
-            SetDim(isLocked || !hasEnoughMana);
+            RefreshManaCost(manaCost >= 0 ? manaCost : entry.ManaCost, hasEnoughMana, isLocked);
+            SetDim(isLocked || !hasEnoughMana || !isUsable);
 
             // 잠긴 슬롯은 쿨다운이 흐르지 않는다(해금 전에는 쓸 수 없으므로 남아 있어도 표시하지 않는다).
             SetCooldown(isLocked ? 0f : cooldownRemaining, cooldownDuration);

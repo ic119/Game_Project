@@ -62,8 +62,9 @@ namespace Incheol.Utils
 
         public readonly struct Entry
         {
-            public Entry(int weaponIndex, int slot, string id, string name, int unlockLevel, int manaCost, float cooldownSeconds, float castLockSeconds, int animatorSkillIndex, Area area)
+            public Entry(int weaponIndex, int slot, string id, string name, int unlockLevel, int manaCost, float cooldownSeconds, float castLockSeconds, int animatorSkillIndex, Area area, string vfxFallbackId = "")
             {
+                VfxFallbackId = vfxFallbackId;
                 WeaponIndex = weaponIndex;
                 Slot = slot;
                 Id = id;
@@ -93,19 +94,22 @@ namespace Incheol.Utils
 
             // 범위 형태와 타격 시각(이펙트 배치용).
             public Area Area { get; }
+
+            // 이 스킬 전용 이펙트가 SkillVfxDatabaseSO에 아직 없을 때 대신 쓰는 스킬 id(같은 범위 형태의 기존 스킬). 전용 이펙트가 생기면 비운다.
+            public string VfxFallbackId { get; }
         }
 
-        // 슬롯 -> 해금 레벨.
+        // 슬롯 -> 해금 레벨. 예전 (무기, 슬롯) 경로용이라 단계 7에서 지운다.
         public static readonly int[] SlotUnlockLevels = { 0, 3, 6, 9, 12 };
 
         private static Area Line(float length, float width, float hitDelay, int hits = 1, float hitInterval = 0f)
             => new Area(AreaShape.Line, length, width, 0f, 0f, 0f, hitDelay, hits, hitInterval);
 
-        private static Area Circle(float radius, float forwardOffset, float hitDelay)
-            => new Area(AreaShape.Circle, 0f, 0f, radius, 0f, forwardOffset, hitDelay, 1, 0f);
+        private static Area Circle(float radius, float forwardOffset, float hitDelay, int hits = 1, float hitInterval = 0f)
+            => new Area(AreaShape.Circle, 0f, 0f, radius, 0f, forwardOffset, hitDelay, hits, hitInterval);
 
-        private static Area Cone(float length, float angle, float hitDelay)
-            => new Area(AreaShape.Cone, length, 0f, 0f, angle, 0f, hitDelay, 1, 0f);
+        private static Area Cone(float length, float angle, float hitDelay, int hits = 1, float hitInterval = 0f)
+            => new Area(AreaShape.Cone, length, 0f, 0f, angle, 0f, hitDelay, hits, hitInterval);
 
         private static readonly Entry[] Entries =
         {
@@ -114,6 +118,19 @@ namespace Incheol.Utils
             new Entry(1, 2, "ohs_whirlwind", "블레이드 사이클론", 6, 13, 8f, 0.7f, 4, Circle(2.5f, 0f, 0.3f)),
             new Entry(1, 3, "ohs_leap_slam", "스카이폴 스트라이크", 9, 18, 12f, 0.95f, 5, Circle(2.5f, 3f, 0.5f)),
             new Entry(1, 4, "ohs_sword_wave", "스텔라 엣지", 12, 25, 20f, 0.8f, 6, Line(6f, 1.5f, 0.45f)),
+
+            // 한손검 신규 10개(스킬 트리 노드, 슬롯/해금 레벨 없음 = 0). 모션은 같은 모양의 기존 SkillIndex 상태를 재사용하고, 이펙트는 전용 이펙트가 생길 때까지
+            // 같은 범위 형태의 기존 스킬 것을 쓴다(vfxFallbackId).
+            new Entry(1, 0, "ohs_twin_slash", "트윈 슬래시", 0, 6, 4f, 0.5f, 1, Cone(2.8f, 90f, 0.2f, hits: 2, hitInterval: 0.15f), "ths_smash"),
+            new Entry(1, 0, "ohs_crescent_cut", "크레센트 컷", 0, 7, 4.5f, 0.4f, 4, Circle(2f, 0f, 0.25f), "ohs_whirlwind"),
+            new Entry(1, 0, "ohs_trinity_flurry", "트리니티 플러리", 0, 11, 7f, 0.75f, 1, Cone(3.2f, 100f, 0.2f, hits: 3, hitInterval: 0.18f), "ths_smash"),
+            new Entry(1, 0, "ohs_shadow_ambush", "섀도 앰부시", 0, 11, 7f, 0.75f, 1, Line(3f, 0.9f, 0.6f), "ohs_pierce"),
+            new Entry(1, 0, "ohs_shock_breaker", "쇼크 브레이커", 0, 14, 9f, 0.95f, 5, Circle(1.6f, 2.5f, 0.8f), "ohs_leap_slam"),
+            new Entry(1, 0, "ohs_triple_sting", "트리플 스팅", 0, 16, 11f, 0.7f, 1, Line(3.5f, 1f, 0.2f, hits: 3, hitInterval: 0.15f), "ohs_pierce"),
+            new Entry(1, 0, "ohs_moonlight_wave", "문라이트 웨이브", 0, 18, 12f, 0.7f, 6, Line(8f, 1.4f, 0.3f), "ohs_sword_wave"),
+            new Entry(1, 0, "ohs_petal_storm", "페탈 스톰", 0, 20, 13f, 0.7f, 4, Circle(3.4f, 0f, 0.25f), "ohs_whirlwind"),
+            new Entry(1, 0, "ohs_rose_tempest", "로즈 템페스트", 0, 23, 18f, 1.5f, 4, Circle(2.6f, 0f, 0.2f, hits: 5, hitInterval: 0.3f), "ths_great_spin"),
+            new Entry(1, 0, "ohs_excalibur", "엑스칼리버", 0, 20, 16f, 1.15f, 6, Line(3.6f, 1f, 1.0f), "ohs_sword_wave"),
 
             // 양손검. 모션 상태는 한손검과 같은 SkillIndex를 쓰고, 애니메이터의 무기별 블렌드 트리(WeaponIndex)가 양손검 클립을 고른다.
             new Entry(2, 1, "ths_smash", "타이탄 스매시", 3, 10, 6f, 0.55f, 1, Cone(2.5f, 120f, 0.25f)),
@@ -136,11 +153,12 @@ namespace Incheol.Utils
 
         public static System.Collections.Generic.IReadOnlyList<Entry> All => Entries;
 
+        // 예전 (무기, 슬롯) 경로. 슬롯 0은 슬롯 없는 스킬 트리 노드라 여기서 찾지 않는다.
         public static bool TryGet(int weaponIndex, int slot, out Entry entry)
         {
             foreach (Entry candidate in Entries)
             {
-                if (candidate.WeaponIndex == weaponIndex && candidate.Slot == slot)
+                if (slot >= 1 && candidate.WeaponIndex == weaponIndex && candidate.Slot == slot)
                 {
                     entry = candidate;
                     return true;

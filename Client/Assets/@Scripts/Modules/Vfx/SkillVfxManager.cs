@@ -64,12 +64,30 @@ namespace Incheol.Modules
         /// </summary>
         public float GetAttackLockSeconds(SkillTable.Entry skill)
         {
-            if (database != null && database.TryGetEntry(skill.Id, out SkillVfxEntry entry))
+            if (TryResolveEntry(skill, out SkillVfxEntry entry))
             {
                 return Mathf.Max(skill.CastLockSeconds, entry.attackLockSeconds);
             }
 
             return skill.CastLockSeconds;
+        }
+
+        // 스킬 전용 이펙트가 없으면 SkillTable의 대체 스킬(같은 범위 형태의 기존 스킬) 이펙트를 쓴다.
+        // 이펙트 위치/크기는 항상 이 스킬 자신의 범위(Area)로 정하므로 대체 이펙트도 실제 판정 범위에 맞게 나온다.
+        private bool TryResolveEntry(SkillTable.Entry skill, out SkillVfxEntry entry)
+        {
+            entry = null;
+            if (database == null)
+            {
+                return false;
+            }
+
+            if (database.TryGetEntry(skill.Id, out entry))
+            {
+                return true;
+            }
+
+            return !string.IsNullOrEmpty(skill.VfxFallbackId) && database.TryGetEntry(skill.VfxFallbackId, out entry);
         }
 
         /// <summary>
@@ -82,7 +100,7 @@ namespace Incheol.Modules
         public void PlaySkill(SkillTable.Entry skill, Vector3 origin, Quaternion rotation, bool showTelegraph = false, long casterId = LocalCasterId)
         {
             // database가 아직 로드되지 않았거나 이 스킬에 등록된 이펙트가 없으면 조용히 건너뛴다 - 이펙트는 연출일 뿐이다.
-            if (database == null || ObjectPoolManager.Instance == null || !database.TryGetEntry(skill.Id, out SkillVfxEntry entry))
+            if (ObjectPoolManager.Instance == null || !TryResolveEntry(skill, out SkillVfxEntry entry))
             {
                 return;
             }

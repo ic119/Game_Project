@@ -42,6 +42,15 @@ namespace Incheol.Modules
 
         private long localPlayerId;
 
+        /// <summary>
+        /// 본인의 스킬 진행도와 핫바(서버가 알려 준 값). 입장 직후 패킷이 플레이어 오브젝트보다 먼저 올 수 있어서 여기서 들고 있고,
+        /// 스킬 컨트롤러/UI는 이 값을 읽는다. 패킷을 받으면 이벤트(OnSkillBookReceived 등)보다 먼저 갱신된다.
+        /// </summary>
+        public PlayerSkillState Skills { get; } = new PlayerSkillState();
+
+        /// <summary>이번 입장의 내 플레이어 id. 다른 플레이어의 브로드캐스트와 내 것을 구분하는 데 쓴다(입장 전에는 0).</summary>
+        public long LocalPlayerId => localPlayerId;
+
         // ReadLoopAsync(백그라운드 스레드)와 Update/Disconnect(메인 스레드) 양쪽에서 읽고 쓰므로
         // volatile로 가시성을 보장한다.
         private volatile bool isConnected;
