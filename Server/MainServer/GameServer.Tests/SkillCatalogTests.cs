@@ -206,6 +206,63 @@ public class SkillCatalogTests
         }
     }
 
+    // 한손검 갈래 14개(기획서 "물리 갈래별 스킬"): id, 이름, 단계, 선행, 총 배율, 쿨다운, 마나, 최대 대상.
+    [Theory]
+    [InlineData("ohs_pierce", "스위프트 피어스", 1, "knight_slash", 2.5f, 5f, 8, 8)]
+    [InlineData("ohs_twin_slash", "트윈 슬래시", 1, "knight_slash", 1.7f, 4f, 6, 4)]
+    [InlineData("ohs_crescent_cut", "크레센트 컷", 1, "knight_slash", 1.2f, 4.5f, 7, 6)]
+    [InlineData("ohs_whirlwind", "블레이드 사이클론", 2, "ohs_pierce", 2.1f, 8f, 13, 8)]
+    [InlineData("ohs_trinity_flurry", "트리니티 플러리", 2, "ohs_twin_slash", 3.15f, 7f, 11, 5)]
+    [InlineData("ohs_shadow_ambush", "섀도 앰부시", 2, "ohs_pierce", 3.15f, 7f, 11, 1)]
+    [InlineData("ohs_shock_breaker", "쇼크 브레이커", 2, "ohs_crescent_cut", 2.7f, 9f, 14, 4)]
+    [InlineData("ohs_leap_slam", "스카이폴 스트라이크", 3, "ohs_whirlwind", 3.5f, 12f, 18, 8)]
+    [InlineData("ohs_triple_sting", "트리플 스팅", 3, "ohs_shadow_ambush", 5.1f, 11f, 16, 2)]
+    [InlineData("ohs_moonlight_wave", "문라이트 웨이브", 3, "ohs_trinity_flurry", 4.2f, 12f, 18, 8)]
+    [InlineData("ohs_petal_storm", "페탈 스톰", 3, "ohs_shock_breaker", 3.85f, 13f, 20, 10)]
+    [InlineData("ohs_sword_wave", "스텔라 엣지", 4, "ohs_leap_slam", 5.0f, 20f, 25, 8)]
+    [InlineData("ohs_rose_tempest", "로즈 템페스트", 4, "ohs_triple_sting", 5.75f, 18f, 23, 8)]
+    [InlineData("ohs_excalibur", "엑스칼리버", 4, "ohs_moonlight_wave", 9.0f, 16f, 20, 1)]
+    public void RealCatalog_OneHandedBranchMatchesDesignTable(string id, string name, int tier, string parent, float totalMultiplier, float cooldown, int mana, int maxTargets)
+    {
+        Assert.True(SkillCatalog.TryGet(id, out SkillDefinition skill), id);
+        Assert.Equal(name, skill.Name);
+        Assert.Equal(SkillBranch.OneHanded, skill.BranchValue);
+        Assert.Equal(tier, skill.Tier);
+        Assert.Equal(parent, skill.Parent);
+        Assert.Equal(totalMultiplier, skill.TotalMultiplier, 2);
+        Assert.Equal(cooldown, skill.CooldownSeconds, 2);
+        Assert.Equal(mana, skill.ManaCost);
+        Assert.Equal(maxTargets, skill.MaxTargets);
+    }
+
+    [Fact]
+    public void RealCatalog_OneHandedBranchHasFourteenActivesInTiers3_4_4_3_AndItsPassive()
+    {
+        List<SkillDefinition> actives = SkillCatalog.All()
+            .Where(s => s.KindValue == SkillKind.Active && s.BranchValue == SkillBranch.OneHanded)
+            .ToList();
+
+        Assert.Equal(14, actives.Count);
+        Assert.Equal(new[] { 3, 4, 4, 3 }, Enumerable.Range(1, 4).Select(t => actives.Count(s => s.Tier == t)).ToArray());
+
+        Assert.True(SkillCatalog.TryGet("passive_blade_mastery", out SkillDefinition passive));
+        Assert.Equal("ohs_pierce", passive.Parent);
+    }
+
+    // 마나 ÷ 쿨다운: T1/T2 1.6, T3 1.5, T4 1.25. 마나가 정수라서 목표값(비율 x 쿨다운)에서 0.5 이내면 맞는 것으로 본다.
+    [Fact]
+    public void RealCatalog_ManaPerCooldownFollowsTierRatio()
+    {
+        float[] ratioByTier = { 0f, 1.6f, 1.6f, 1.5f, 1.25f };
+
+        foreach (SkillDefinition skill in SkillCatalog.All().Where(s => s.KindValue == SkillKind.Active))
+        {
+            float expected = ratioByTier[skill.Tier] * skill.CooldownSeconds;
+            Assert.True(Math.Abs(skill.ManaCost - expected) <= 0.5f + 0.0001f,
+                $"{skill.Id}: 마나 {skill.ManaCost}이(가) 목표 {expected:0.##}(T{skill.Tier} 비율 {ratioByTier[skill.Tier]}) 에서 0.5 넘게 벗어남");
+        }
+    }
+
     [Fact]
     public void RealCatalog_PassivesHaveMainEffect_AndApplyOnlyServerStats()
     {
