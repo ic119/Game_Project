@@ -62,7 +62,7 @@ namespace Incheol.Utils
             }
         }
 
-        // 자식 ParticleSystem 중 가장 늦게 끝나는 것(재생시간 + 파티클 수명) 기준으로 전체 재생시간을 추정한다.
+        // 자식 ParticleSystem 중 가장 늦게 끝나는 것((시작 지연 + 재생시간 + 파티클 수명) / 재생 속도) 기준으로 전체 재생시간을 추정한다.
         private float ComputeLifetimeSeconds()
         {
             const float minimumLifetime = 0.1f;
@@ -71,7 +71,7 @@ namespace Incheol.Utils
             foreach (ParticleSystem particleSystem in particleSystems)
             {
                 ParticleSystem.MainModule main = particleSystem.main;
-                float total = main.duration + main.startLifetime.constantMax;
+                float total = (main.startDelay.constantMax + main.duration + main.startLifetime.constantMax) / Mathf.Max(0.01f, main.simulationSpeed);
                 maxLifetime = Mathf.Max(maxLifetime, total);
             }
 

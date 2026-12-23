@@ -728,7 +728,7 @@ MonoBehaviour:
       key: 52
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.1
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: a56023b0278784d4c9c03a385de5539d, type: 3}
       soundVolume: 0.9
@@ -768,7 +768,7 @@ MonoBehaviour:
       key: 52
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.1
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: a56023b0278784d4c9c03a385de5539d, type: 3}
       soundVolume: 0.9
@@ -808,7 +808,7 @@ MonoBehaviour:
       key: 52
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.1
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: a56023b0278784d4c9c03a385de5539d, type: 3}
       soundVolume: 0.9
@@ -848,7 +848,7 @@ MonoBehaviour:
       key: 52
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.1
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: a56023b0278784d4c9c03a385de5539d, type: 3}
       soundVolume: 0.9
@@ -888,7 +888,7 @@ MonoBehaviour:
       key: 52
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.1
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: a56023b0278784d4c9c03a385de5539d, type: 3}
       soundVolume: 0.9
@@ -928,7 +928,7 @@ MonoBehaviour:
       key: 53
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 7
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: a56023b0278784d4c9c03a385de5539d, type: 3}
       soundVolume: 0.9
@@ -968,7 +968,7 @@ MonoBehaviour:
       key: 53
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 7
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: a56023b0278784d4c9c03a385de5539d, type: 3}
       soundVolume: 0.9
@@ -1008,7 +1008,7 @@ MonoBehaviour:
       key: 54
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 58308c0249d48624ca104c956c7ac4c9, type: 3}
       soundVolume: 0.9
@@ -1128,7 +1128,7 @@ MonoBehaviour:
       key: 56
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 8
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 12fea49f9a3ad404cb947d7aa3aa56af, type: 3}
       soundVolume: 0.9
@@ -1168,7 +1168,7 @@ MonoBehaviour:
       key: 57
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 3.6
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 12fea49f9a3ad404cb947d7aa3aa56af, type: 3}
       soundVolume: 0.9
@@ -1208,7 +1208,7 @@ MonoBehaviour:
       key: 58
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.2
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 180dd46e940ad8b4c8c0147b22314f35, type: 3}
       soundVolume: 0.9
@@ -1248,7 +1248,7 @@ MonoBehaviour:
       key: 58
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.2
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 180dd46e940ad8b4c8c0147b22314f35, type: 3}
       soundVolume: 0.9
@@ -1288,7 +1288,7 @@ MonoBehaviour:
       key: 59
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 3.5
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 180dd46e940ad8b4c8c0147b22314f35, type: 3}
       soundVolume: 0.9
@@ -1328,7 +1328,7 @@ MonoBehaviour:
       key: 59
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 3.5
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 180dd46e940ad8b4c8c0147b22314f35, type: 3}
       soundVolume: 0.9
@@ -1368,7 +1368,7 @@ MonoBehaviour:
       key: 54
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 58308c0249d48624ca104c956c7ac4c9, type: 3}
       soundVolume: 0.9
@@ -1448,7 +1448,7 @@ MonoBehaviour:
       key: 52
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.1
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: a56023b0278784d4c9c03a385de5539d, type: 3}
       soundVolume: 0.9
@@ -1488,7 +1488,7 @@ MonoBehaviour:
       key: 60
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 1bdca1a641653434bbbeba42f0096bc4, type: 3}
       soundVolume: 0.9
@@ -1528,7 +1528,7 @@ MonoBehaviour:
       key: 60
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 1bdca1a641653434bbbeba42f0096bc4, type: 3}
       soundVolume: 0.9
@@ -1568,7 +1568,7 @@ MonoBehaviour:
       key: 60
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 1bdca1a641653434bbbeba42f0096bc4, type: 3}
       soundVolume: 0.9
@@ -1608,7 +1608,7 @@ MonoBehaviour:
       key: 61
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 7.8
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 1bdca1a641653434bbbeba42f0096bc4, type: 3}
       soundVolume: 0.9
@@ -1648,7 +1648,7 @@ MonoBehaviour:
       key: 61
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 7.8
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 1bdca1a641653434bbbeba42f0096bc4, type: 3}
       soundVolume: 0.9
@@ -1688,7 +1688,7 @@ MonoBehaviour:
       key: 62
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 8.4
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 1bdca1a641653434bbbeba42f0096bc4, type: 3}
       soundVolume: 0.9
@@ -1728,7 +1728,7 @@ MonoBehaviour:
       key: 62
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 8.4
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 1bdca1a641653434bbbeba42f0096bc4, type: 3}
       soundVolume: 0.9
@@ -1766,9 +1766,9 @@ MonoBehaviour:
       soundEveryHit: 0
     areaHit:
       key: 63
-      offset: {x: 0, y: 1.1, z: 0}
+      offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.1
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: bd3d093d45a777c458921cd04ec9045f, type: 3}
       soundVolume: 0.9
@@ -1806,9 +1806,9 @@ MonoBehaviour:
       soundEveryHit: 0
     areaHit:
       key: 63
-      offset: {x: 0, y: 1.4, z: 0}
+      offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.1
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: bd3d093d45a777c458921cd04ec9045f, type: 3}
       soundVolume: 0.9
@@ -1848,7 +1848,7 @@ MonoBehaviour:
       key: 64
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 7
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: bd3d093d45a777c458921cd04ec9045f, type: 3}
       soundVolume: 0.9
@@ -1888,7 +1888,7 @@ MonoBehaviour:
       key: 65
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 0e6e2f2d7fc6d5d46adba41db991a4bf, type: 3}
       soundVolume: 0.9
@@ -1928,7 +1928,7 @@ MonoBehaviour:
       key: 65
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 0e6e2f2d7fc6d5d46adba41db991a4bf, type: 3}
       soundVolume: 0.9
@@ -1968,7 +1968,7 @@ MonoBehaviour:
       key: 65
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 0e6e2f2d7fc6d5d46adba41db991a4bf, type: 3}
       soundVolume: 0.9
@@ -2008,7 +2008,7 @@ MonoBehaviour:
       key: 66
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 6.8
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 0e6e2f2d7fc6d5d46adba41db991a4bf, type: 3}
       soundVolume: 0.9
@@ -2048,7 +2048,7 @@ MonoBehaviour:
       key: 66
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 6.8
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 0e6e2f2d7fc6d5d46adba41db991a4bf, type: 3}
       soundVolume: 0.9
@@ -2088,7 +2088,7 @@ MonoBehaviour:
       key: 66
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 6.8
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 0e6e2f2d7fc6d5d46adba41db991a4bf, type: 3}
       soundVolume: 0.9
@@ -2128,7 +2128,7 @@ MonoBehaviour:
       key: 67
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.3
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 0e6e2f2d7fc6d5d46adba41db991a4bf, type: 3}
       soundVolume: 0.9
@@ -2168,7 +2168,7 @@ MonoBehaviour:
       key: 67
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.3
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 0e6e2f2d7fc6d5d46adba41db991a4bf, type: 3}
       soundVolume: 0.9
@@ -2208,7 +2208,7 @@ MonoBehaviour:
       key: 68
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 7231388843c10834a8faed5df20492c8, type: 3}
       soundVolume: 0.9
@@ -2248,7 +2248,7 @@ MonoBehaviour:
       key: 68
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 7231388843c10834a8faed5df20492c8, type: 3}
       soundVolume: 0.9
@@ -2288,7 +2288,7 @@ MonoBehaviour:
       key: 69
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.5
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 7231388843c10834a8faed5df20492c8, type: 3}
       soundVolume: 0.9
@@ -2328,7 +2328,7 @@ MonoBehaviour:
       key: 69
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.5
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 7231388843c10834a8faed5df20492c8, type: 3}
       soundVolume: 0.9
@@ -2368,7 +2368,7 @@ MonoBehaviour:
       key: 70
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.8
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: f829927305e4542409991bea46c97506, type: 3}
       soundVolume: 0.9
@@ -2408,7 +2408,7 @@ MonoBehaviour:
       key: 70
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.8
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: f829927305e4542409991bea46c97506, type: 3}
       soundVolume: 0.9
@@ -2448,7 +2448,7 @@ MonoBehaviour:
       key: 70
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.8
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: f829927305e4542409991bea46c97506, type: 3}
       soundVolume: 0.9
@@ -2488,7 +2488,7 @@ MonoBehaviour:
       key: 70
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.8
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: f829927305e4542409991bea46c97506, type: 3}
       soundVolume: 0.9
@@ -2528,7 +2528,7 @@ MonoBehaviour:
       key: 70
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.8
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: f829927305e4542409991bea46c97506, type: 3}
       soundVolume: 0.9
@@ -2568,7 +2568,7 @@ MonoBehaviour:
       key: 71
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: f829927305e4542409991bea46c97506, type: 3}
       soundVolume: 0.9
@@ -2608,7 +2608,7 @@ MonoBehaviour:
       key: 71
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: f829927305e4542409991bea46c97506, type: 3}
       soundVolume: 0.9
@@ -2648,7 +2648,7 @@ MonoBehaviour:
       key: 72
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 4.8
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: f829927305e4542409991bea46c97506, type: 3}
       soundVolume: 0.9
@@ -2688,7 +2688,7 @@ MonoBehaviour:
       key: 72
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 4.8
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: f829927305e4542409991bea46c97506, type: 3}
       soundVolume: 0.9
@@ -2728,7 +2728,7 @@ MonoBehaviour:
       key: 73
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 4.7
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: bdb1cd7d12caae649a5c1c62214b4273, type: 3}
       soundVolume: 0.9
@@ -2768,7 +2768,7 @@ MonoBehaviour:
       key: 73
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 4.7
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: bdb1cd7d12caae649a5c1c62214b4273, type: 3}
       soundVolume: 0.9
@@ -2808,7 +2808,7 @@ MonoBehaviour:
       key: 74
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.2
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: bdb1cd7d12caae649a5c1c62214b4273, type: 3}
       soundVolume: 0.9
@@ -2848,7 +2848,7 @@ MonoBehaviour:
       key: 74
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.2
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: bdb1cd7d12caae649a5c1c62214b4273, type: 3}
       soundVolume: 0.9
@@ -2888,7 +2888,7 @@ MonoBehaviour:
       key: 74
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.2
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: bdb1cd7d12caae649a5c1c62214b4273, type: 3}
       soundVolume: 0.9
@@ -2928,7 +2928,7 @@ MonoBehaviour:
       key: 75
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 8.9
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 68a5daee4f79d174e87050ca66421eb6, type: 3}
       soundVolume: 0.9
@@ -2968,7 +2968,7 @@ MonoBehaviour:
       key: 75
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 8.9
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 68a5daee4f79d174e87050ca66421eb6, type: 3}
       soundVolume: 0.9
@@ -3008,7 +3008,7 @@ MonoBehaviour:
       key: 75
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 8.9
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 68a5daee4f79d174e87050ca66421eb6, type: 3}
       soundVolume: 0.9
@@ -3048,7 +3048,7 @@ MonoBehaviour:
       key: 75
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 8.9
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 68a5daee4f79d174e87050ca66421eb6, type: 3}
       soundVolume: 0.9
@@ -3088,7 +3088,7 @@ MonoBehaviour:
       key: 75
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 8.9
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 68a5daee4f79d174e87050ca66421eb6, type: 3}
       soundVolume: 0.9
@@ -3128,7 +3128,7 @@ MonoBehaviour:
       key: 75
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 8.9
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 68a5daee4f79d174e87050ca66421eb6, type: 3}
       soundVolume: 0.9
@@ -3168,7 +3168,7 @@ MonoBehaviour:
       key: 75
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 8.9
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 68a5daee4f79d174e87050ca66421eb6, type: 3}
       soundVolume: 0.9
@@ -3208,7 +3208,7 @@ MonoBehaviour:
       key: 76
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.2
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 68a5daee4f79d174e87050ca66421eb6, type: 3}
       soundVolume: 0.9
@@ -3248,7 +3248,7 @@ MonoBehaviour:
       key: 77
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.3
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: b53bdcc3ed8dbc64abff144d709caca6, type: 3}
       soundVolume: 0.9
@@ -3288,7 +3288,7 @@ MonoBehaviour:
       key: 77
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.3
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: b53bdcc3ed8dbc64abff144d709caca6, type: 3}
       soundVolume: 0.9
@@ -3328,7 +3328,7 @@ MonoBehaviour:
       key: 78
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.3
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: b53bdcc3ed8dbc64abff144d709caca6, type: 3}
       soundVolume: 0.9
@@ -3368,7 +3368,7 @@ MonoBehaviour:
       key: 79
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.7
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 1906f8c71f3615f408344e7307ff83ce, type: 3}
       soundVolume: 0.9
@@ -3408,7 +3408,7 @@ MonoBehaviour:
       key: 79
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.7
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 1906f8c71f3615f408344e7307ff83ce, type: 3}
       soundVolume: 0.9
@@ -3448,7 +3448,7 @@ MonoBehaviour:
       key: 79
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.7
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 1906f8c71f3615f408344e7307ff83ce, type: 3}
       soundVolume: 0.9
@@ -3488,7 +3488,7 @@ MonoBehaviour:
       key: 79
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.7
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 1906f8c71f3615f408344e7307ff83ce, type: 3}
       soundVolume: 0.9
@@ -3528,7 +3528,7 @@ MonoBehaviour:
       key: 79
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.7
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 1906f8c71f3615f408344e7307ff83ce, type: 3}
       soundVolume: 0.9
@@ -3568,7 +3568,7 @@ MonoBehaviour:
       key: 80
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 4.05
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 1906f8c71f3615f408344e7307ff83ce, type: 3}
       soundVolume: 0.9
@@ -3608,7 +3608,7 @@ MonoBehaviour:
       key: 81
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 4.9
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 1906f8c71f3615f408344e7307ff83ce, type: 3}
       soundVolume: 0.9
@@ -3648,7 +3648,7 @@ MonoBehaviour:
       key: 81
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 4.9
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 1906f8c71f3615f408344e7307ff83ce, type: 3}
       soundVolume: 0.9
@@ -3688,7 +3688,7 @@ MonoBehaviour:
       key: 81
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 4.9
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 1906f8c71f3615f408344e7307ff83ce, type: 3}
       soundVolume: 0.9
@@ -3728,7 +3728,7 @@ MonoBehaviour:
       key: 82
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 4.4
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: f7ca98df1a739dc4f8d76b0e66f7b801, type: 3}
       soundVolume: 0.9
@@ -3768,7 +3768,7 @@ MonoBehaviour:
       key: 82
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 4.4
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: f7ca98df1a739dc4f8d76b0e66f7b801, type: 3}
       soundVolume: 0.9
@@ -3808,7 +3808,7 @@ MonoBehaviour:
       key: 82
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 4.4
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: f7ca98df1a739dc4f8d76b0e66f7b801, type: 3}
       soundVolume: 0.9
@@ -3848,7 +3848,7 @@ MonoBehaviour:
       key: 83
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.5
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: f7ca98df1a739dc4f8d76b0e66f7b801, type: 3}
       soundVolume: 0.9
@@ -3888,7 +3888,7 @@ MonoBehaviour:
       key: 83
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.5
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: f7ca98df1a739dc4f8d76b0e66f7b801, type: 3}
       soundVolume: 0.9
@@ -3928,7 +3928,7 @@ MonoBehaviour:
       key: 84
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 6.9
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: b7567204c2bd677478657caaec542807, type: 3}
       soundVolume: 0.9
@@ -3968,7 +3968,7 @@ MonoBehaviour:
       key: 84
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 6.9
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: b7567204c2bd677478657caaec542807, type: 3}
       soundVolume: 0.9
@@ -4008,7 +4008,7 @@ MonoBehaviour:
       key: 84
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 6.9
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: b7567204c2bd677478657caaec542807, type: 3}
       soundVolume: 0.9
@@ -4048,7 +4048,7 @@ MonoBehaviour:
       key: 85
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: b7567204c2bd677478657caaec542807, type: 3}
       soundVolume: 0.9
@@ -4088,7 +4088,7 @@ MonoBehaviour:
       key: 86
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 4.7
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 8ba139963829b6b408d8e1388fd471d8, type: 3}
       soundVolume: 0.9
@@ -4128,7 +4128,7 @@ MonoBehaviour:
       key: 86
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 4.7
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 8ba139963829b6b408d8e1388fd471d8, type: 3}
       soundVolume: 0.9
@@ -4168,7 +4168,7 @@ MonoBehaviour:
       key: 86
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 4.7
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 8ba139963829b6b408d8e1388fd471d8, type: 3}
       soundVolume: 0.9
@@ -4208,7 +4208,7 @@ MonoBehaviour:
       key: 87
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.3
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 8ba139963829b6b408d8e1388fd471d8, type: 3}
       soundVolume: 0.9
@@ -4248,7 +4248,7 @@ MonoBehaviour:
       key: 87
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.3
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 8ba139963829b6b408d8e1388fd471d8, type: 3}
       soundVolume: 0.9
@@ -4288,7 +4288,7 @@ MonoBehaviour:
       key: 88
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.3
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: b7567204c2bd677478657caaec542807, type: 3}
       soundVolume: 0.9
@@ -4328,7 +4328,7 @@ MonoBehaviour:
       key: 88
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.3
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: b7567204c2bd677478657caaec542807, type: 3}
       soundVolume: 0.9
@@ -4368,7 +4368,7 @@ MonoBehaviour:
       key: 86
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 4.7
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 8ba139963829b6b408d8e1388fd471d8, type: 3}
       soundVolume: 0.9
@@ -4408,7 +4408,7 @@ MonoBehaviour:
       key: 66
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 6.8
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: 0e6e2f2d7fc6d5d46adba41db991a4bf, type: 3}
       soundVolume: 0.9
@@ -4448,7 +4448,7 @@ MonoBehaviour:
       key: 77
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.3
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: b53bdcc3ed8dbc64abff144d709caca6, type: 3}
       soundVolume: 0.9
@@ -4488,7 +4488,7 @@ MonoBehaviour:
       key: 77
       offset: {x: 0, y: 0, z: 0}
       scale: 1
-      referenceSize: 5.3
+      referenceSize: 6
       yawOffset: 0
       sound: {fileID: 8300000, guid: b53bdcc3ed8dbc64abff144d709caca6, type: 3}
       soundVolume: 0.9
