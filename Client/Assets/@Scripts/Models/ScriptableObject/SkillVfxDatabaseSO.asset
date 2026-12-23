@@ -1301,6 +1301,342 @@ MonoBehaviour:
       scale: 1
       referenceSize: 7
       yawOffset: 0
+  - skillId: wand_frost_flake
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 65
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5
+      yawOffset: 0
+  - skillId: wand_winter_breath
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 65
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5
+      yawOffset: 0
+  - skillId: wand_frostorm
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 65
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5
+      yawOffset: 0
+  - skillId: wand_glacial_lance
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 66
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 6.8
+      yawOffset: 0
+  - skillId: wand_glacial_barrage
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 66
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 6.8
+      yawOffset: 0
+  - skillId: wand_frost_dragon_breath
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 66
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 6.8
+      yawOffset: 0
+  - skillId: wand_chilling_wave
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 67
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5.3
+      yawOffset: 0
+  - skillId: wand_absolute_zero
+    showTelegraph: 1
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 67
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5.3
+      yawOffset: 0
+  - skillId: wand_frost_burst
+    showTelegraph: 1
+    attackLockSeconds: 1.5
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 68
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5
+      yawOffset: 0
+  - skillId: wand_eternal_pillar
+    showTelegraph: 1
+    attackLockSeconds: 1.5
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 68
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5
+      yawOffset: 0
+  - skillId: wand_icicle_rain
+    showTelegraph: 1
+    attackLockSeconds: 1.5
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 69
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5.5
+      yawOffset: 0
+  - skillId: wand_blizzard
+    showTelegraph: 1
+    attackLockSeconds: 2
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 69
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5.5
+      yawOffset: 0
   telegraphAreaColor: {r: 0.2, g: 0.65, b: 1, a: 0.22}
   telegraphFillColor: {r: 0.25, g: 0.7, b: 1, a: 0.45}
   telegraphEdgeColor: {r: 0.55, g: 0.9, b: 1, a: 0.95}

@@ -85,7 +85,14 @@ namespace Incheol.Models.Define
         SpearHoly = 61,
         SpearSky = 62,
         SpearWall = 63,
-        SpearRain = 64
+        SpearRain = 64,
+
+        // 완드 얼음 갈래 전용 이펙트(생성 스프라이트). 모두 바닥에 눕는 이펙트.
+        FrostBreath = 65,
+        FrostLance = 66,
+        FrostRing = 67,
+        FrostCrystal = 68,
+        FrostStorm = 69
     }
 
     /// <summary>
