@@ -22,12 +22,18 @@ MonoBehaviour:
       scale: 0.8
       referenceSize: 0
       yawOffset: -180
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -35,12 +41,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ohs_whirlwind
     showTelegraph: 0
     attackLockSeconds: 0
@@ -50,12 +62,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 6.7
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -63,12 +81,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ohs_leap_slam
     showTelegraph: 1
     attackLockSeconds: 1.2
@@ -78,12 +102,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -91,12 +121,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 46
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 19.5
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ohs_sword_wave
     showTelegraph: 0
     attackLockSeconds: 0
@@ -106,12 +142,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -119,12 +161,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ths_smash
     showTelegraph: 0
     attackLockSeconds: 0
@@ -134,12 +182,18 @@ MonoBehaviour:
       scale: 0.9
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -147,12 +201,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ths_great_spin
     showTelegraph: 0
     attackLockSeconds: 0
@@ -162,12 +222,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 6.8
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -175,12 +241,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ths_earth_cleave
     showTelegraph: 0
     attackLockSeconds: 1.5
@@ -190,12 +262,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -203,12 +281,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 38
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 8.8
       yawOffset: 90
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ths_fury_strike
     showTelegraph: 1
     attackLockSeconds: 1.6
@@ -218,12 +302,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -231,12 +321,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 39
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 11.1
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_fireball
     showTelegraph: 0
     attackLockSeconds: 0
@@ -246,12 +342,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 48
       offset: {x: 0, y: 1.3, z: 0.6}
       scale: 0.25
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -259,12 +361,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 42
       offset: {x: 0, y: 1, z: 3}
       scale: 0.4
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_frost_nova
     showTelegraph: 0
     attackLockSeconds: 0.9
@@ -274,12 +382,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -287,12 +401,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 44
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_lightning
     showTelegraph: 1
     attackLockSeconds: 1.5
@@ -302,12 +422,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -315,12 +441,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 40
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 15.6
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_meteor
     showTelegraph: 1
     attackLockSeconds: 2
@@ -330,12 +462,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 47
@@ -343,12 +481,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 22.3
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 45
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.7
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: spear_flurry
     showTelegraph: 0
     attackLockSeconds: 0
@@ -358,12 +502,18 @@ MonoBehaviour:
       scale: 0.7
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -371,12 +521,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: spear_charge
     showTelegraph: 0
     attackLockSeconds: 0
@@ -386,12 +542,18 @@ MonoBehaviour:
       scale: 0.6
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -399,12 +561,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: spear_throw
     showTelegraph: 0
     attackLockSeconds: 0
@@ -414,12 +582,18 @@ MonoBehaviour:
       scale: 0.8
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -427,12 +601,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 43
       offset: {x: 0, y: 1, z: 4}
       scale: 0.5
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: spear_ascension
     showTelegraph: 0
     attackLockSeconds: 1
@@ -442,12 +622,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -455,12 +641,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 41
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 9.1
       yawOffset: 90
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ohs_twin_slash
     showTelegraph: 0
     attackLockSeconds: 0
@@ -470,12 +662,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 8300000, guid: eafb256880b0eaa4a8da780ee886b754, type: 3}
+      soundVolume: 0.8
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -483,12 +681,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ths_earth_shock
     showTelegraph: 1
     attackLockSeconds: 0
@@ -498,12 +702,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -511,12 +721,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 52
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.1
       yawOffset: 0
+      sound: {fileID: 8300000, guid: a56023b0278784d4c9c03a385de5539d, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ths_rock_crusher
     showTelegraph: 1
     attackLockSeconds: 0
@@ -526,12 +742,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -539,12 +761,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 52
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.1
       yawOffset: 0
+      sound: {fileID: 8300000, guid: a56023b0278784d4c9c03a385de5539d, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ths_gravity_seal
     showTelegraph: 1
     attackLockSeconds: 0
@@ -554,12 +782,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -567,12 +801,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 52
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.1
       yawOffset: 0
+      sound: {fileID: 8300000, guid: a56023b0278784d4c9c03a385de5539d, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ths_mountain_press
     showTelegraph: 1
     attackLockSeconds: 0
@@ -582,12 +822,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -595,12 +841,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 52
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.1
       yawOffset: 0
+      sound: {fileID: 8300000, guid: a56023b0278784d4c9c03a385de5539d, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ths_cataclysm
     showTelegraph: 1
     attackLockSeconds: 0
@@ -610,12 +862,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -623,12 +881,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 52
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.1
       yawOffset: 0
+      sound: {fileID: 8300000, guid: a56023b0278784d4c9c03a385de5539d, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ths_ground_roar
     showTelegraph: 0
     attackLockSeconds: 0
@@ -638,12 +902,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -651,12 +921,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 53
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 7
       yawOffset: 0
+      sound: {fileID: 8300000, guid: a56023b0278784d4c9c03a385de5539d, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ths_judgment_guillotine
     showTelegraph: 1
     attackLockSeconds: 0
@@ -666,12 +942,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -679,12 +961,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 53
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 7
       yawOffset: 0
+      sound: {fileID: 8300000, guid: a56023b0278784d4c9c03a385de5539d, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ths_iron_vortex
     showTelegraph: 0
     attackLockSeconds: 0
@@ -694,12 +982,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -707,12 +1001,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 54
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 58308c0249d48624ca104c956c7ac4c9, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ths_howling_sweep
     showTelegraph: 0
     attackLockSeconds: 0
@@ -722,12 +1022,18 @@ MonoBehaviour:
       scale: 0.9
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 58308c0249d48624ca104c956c7ac4c9, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -735,12 +1041,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ths_double_crush
     showTelegraph: 0
     attackLockSeconds: 0
@@ -750,12 +1062,18 @@ MonoBehaviour:
       scale: 0.9
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 58308c0249d48624ca104c956c7ac4c9, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -763,12 +1081,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ohs_moonlight_wave
     showTelegraph: 0
     attackLockSeconds: 0
@@ -778,12 +1102,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -791,12 +1121,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 56
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 8
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 12fea49f9a3ad404cb947d7aa3aa56af, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ohs_excalibur
     showTelegraph: 1
     attackLockSeconds: 0
@@ -806,12 +1142,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -819,12 +1161,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 57
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 3.6
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 12fea49f9a3ad404cb947d7aa3aa56af, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ohs_petal_storm
     showTelegraph: 0
     attackLockSeconds: 0
@@ -834,12 +1182,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -847,12 +1201,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 58
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.2
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 180dd46e940ad8b4c8c0147b22314f35, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ohs_rose_tempest
     showTelegraph: 0
     attackLockSeconds: 0
@@ -862,12 +1222,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -875,12 +1241,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 58
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.2
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 180dd46e940ad8b4c8c0147b22314f35, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ohs_shadow_ambush
     showTelegraph: 1
     attackLockSeconds: 0
@@ -890,12 +1262,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -903,12 +1281,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 59
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 3.5
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 180dd46e940ad8b4c8c0147b22314f35, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ohs_triple_sting
     showTelegraph: 0
     attackLockSeconds: 0
@@ -918,12 +1302,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -931,12 +1321,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 59
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 3.5
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 180dd46e940ad8b4c8c0147b22314f35, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ohs_crescent_cut
     showTelegraph: 0
     attackLockSeconds: 0
@@ -946,12 +1342,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -959,12 +1361,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 54
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 58308c0249d48624ca104c956c7ac4c9, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ohs_trinity_flurry
     showTelegraph: 0
     attackLockSeconds: 0
@@ -974,12 +1382,18 @@ MonoBehaviour:
       scale: 0.9
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 58308c0249d48624ca104c956c7ac4c9, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -987,12 +1401,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: ohs_shock_breaker
     showTelegraph: 1
     attackLockSeconds: 0
@@ -1002,12 +1422,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1015,12 +1441,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 52
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.1
       yawOffset: 0
+      sound: {fileID: 8300000, guid: a56023b0278784d4c9c03a385de5539d, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: spear_quick_jab
     showTelegraph: 0
     attackLockSeconds: 0
@@ -1030,12 +1462,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1043,12 +1481,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 60
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 1bdca1a641653434bbbeba42f0096bc4, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: spear_viper_sting
     showTelegraph: 0
     attackLockSeconds: 0
@@ -1058,12 +1502,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1071,12 +1521,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 60
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 1bdca1a641653434bbbeba42f0096bc4, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: spear_trident_fang
     showTelegraph: 0
     attackLockSeconds: 0
@@ -1086,12 +1542,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1099,12 +1561,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 60
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 1bdca1a641653434bbbeba42f0096bc4, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: spear_constellation_lance
     showTelegraph: 0
     attackLockSeconds: 0
@@ -1114,12 +1582,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1127,12 +1601,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 61
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 7.8
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 1bdca1a641653434bbbeba42f0096bc4, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: spear_holy_lance
     showTelegraph: 1
     attackLockSeconds: 0
@@ -1142,12 +1622,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1155,12 +1641,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 61
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 7.8
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 1bdca1a641653434bbbeba42f0096bc4, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: spear_sky_piercer
     showTelegraph: 0
     attackLockSeconds: 0
@@ -1170,12 +1662,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1183,12 +1681,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 62
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 8.4
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 1bdca1a641653434bbbeba42f0096bc4, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: spear_wyvern_dive
     showTelegraph: 1
     attackLockSeconds: 0
@@ -1198,12 +1702,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1211,12 +1721,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 62
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 8.4
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 1bdca1a641653434bbbeba42f0096bc4, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: spear_shaft_bash
     showTelegraph: 0
     attackLockSeconds: 0
@@ -1226,12 +1742,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1239,12 +1761,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 63
       offset: {x: 0, y: 1.1, z: 0}
       scale: 1
       referenceSize: 5.1
       yawOffset: 0
+      sound: {fileID: 8300000, guid: bd3d093d45a777c458921cd04ec9045f, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: spear_phalanx_wall
     showTelegraph: 0
     attackLockSeconds: 0
@@ -1254,12 +1782,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1267,12 +1801,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 63
       offset: {x: 0, y: 1.4, z: 0}
       scale: 1
       referenceSize: 5.1
       yawOffset: 0
+      sound: {fileID: 8300000, guid: bd3d093d45a777c458921cd04ec9045f, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: spear_rain
     showTelegraph: 0
     attackLockSeconds: 0
@@ -1282,12 +1822,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1295,12 +1841,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 64
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 7
       yawOffset: 0
+      sound: {fileID: 8300000, guid: bd3d093d45a777c458921cd04ec9045f, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_frost_flake
     showTelegraph: 0
     attackLockSeconds: 0
@@ -1310,12 +1862,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1323,12 +1881,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 65
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 0e6e2f2d7fc6d5d46adba41db991a4bf, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_winter_breath
     showTelegraph: 0
     attackLockSeconds: 0
@@ -1338,12 +1902,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1351,12 +1921,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 65
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 0e6e2f2d7fc6d5d46adba41db991a4bf, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_frostorm
     showTelegraph: 0
     attackLockSeconds: 0
@@ -1366,12 +1942,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1379,12 +1961,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 65
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 0e6e2f2d7fc6d5d46adba41db991a4bf, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_glacial_lance
     showTelegraph: 0
     attackLockSeconds: 0
@@ -1394,12 +1982,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1407,12 +2001,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 66
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 6.8
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 0e6e2f2d7fc6d5d46adba41db991a4bf, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_glacial_barrage
     showTelegraph: 0
     attackLockSeconds: 0
@@ -1422,12 +2022,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1435,12 +2041,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 66
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 6.8
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 0e6e2f2d7fc6d5d46adba41db991a4bf, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_frost_dragon_breath
     showTelegraph: 0
     attackLockSeconds: 0
@@ -1450,12 +2062,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1463,12 +2081,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 66
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 6.8
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 0e6e2f2d7fc6d5d46adba41db991a4bf, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_chilling_wave
     showTelegraph: 0
     attackLockSeconds: 0
@@ -1478,12 +2102,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1491,12 +2121,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 67
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.3
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 0e6e2f2d7fc6d5d46adba41db991a4bf, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_absolute_zero
     showTelegraph: 1
     attackLockSeconds: 0
@@ -1506,12 +2142,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1519,12 +2161,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 67
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.3
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 0e6e2f2d7fc6d5d46adba41db991a4bf, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_frost_burst
     showTelegraph: 1
     attackLockSeconds: 1.5
@@ -1534,12 +2182,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1547,12 +2201,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 68
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 7231388843c10834a8faed5df20492c8, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_eternal_pillar
     showTelegraph: 1
     attackLockSeconds: 1.5
@@ -1562,12 +2222,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1575,12 +2241,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 68
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 7231388843c10834a8faed5df20492c8, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_icicle_rain
     showTelegraph: 1
     attackLockSeconds: 1.5
@@ -1590,12 +2262,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1603,12 +2281,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 69
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.5
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 7231388843c10834a8faed5df20492c8, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_blizzard
     showTelegraph: 1
     attackLockSeconds: 2
@@ -1618,12 +2302,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1631,12 +2321,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 69
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.5
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 7231388843c10834a8faed5df20492c8, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_wind_blade
     showTelegraph: 0
     attackLockSeconds: 0
@@ -1646,12 +2342,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1659,12 +2361,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 70
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.8
       yawOffset: 0
+      sound: {fileID: 8300000, guid: f829927305e4542409991bea46c97506, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_dual_wind_cut
     showTelegraph: 0
     attackLockSeconds: 0
@@ -1674,12 +2382,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1687,12 +2401,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 70
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.8
       yawOffset: 0
+      sound: {fileID: 8300000, guid: f829927305e4542409991bea46c97506, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_air_piercer
     showTelegraph: 0
     attackLockSeconds: 0
@@ -1702,12 +2422,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1715,12 +2441,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 70
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.8
       yawOffset: 0
+      sound: {fileID: 8300000, guid: f829927305e4542409991bea46c97506, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_gale_lash
     showTelegraph: 0
     attackLockSeconds: 0
@@ -1730,12 +2462,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1743,12 +2481,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 70
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.8
       yawOffset: 0
+      sound: {fileID: 8300000, guid: f829927305e4542409991bea46c97506, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_stratos_cut
     showTelegraph: 0
     attackLockSeconds: 0
@@ -1758,12 +2502,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1771,12 +2521,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 70
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.8
       yawOffset: 0
+      sound: {fileID: 8300000, guid: f829927305e4542409991bea46c97506, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_sylph_waltz
     showTelegraph: 0
     attackLockSeconds: 0
@@ -1786,12 +2542,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1799,12 +2561,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 71
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5
       yawOffset: 0
+      sound: {fileID: 8300000, guid: f829927305e4542409991bea46c97506, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_gust
     showTelegraph: 0
     attackLockSeconds: 0
@@ -1814,12 +2582,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1827,12 +2601,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 71
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5
       yawOffset: 0
+      sound: {fileID: 8300000, guid: f829927305e4542409991bea46c97506, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_fairy_veil
     showTelegraph: 0
     attackLockSeconds: 0
@@ -1842,12 +2622,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1855,12 +2641,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 72
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 4.8
       yawOffset: 0
+      sound: {fileID: 8300000, guid: f829927305e4542409991bea46c97506, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_wind_shear
     showTelegraph: 0
     attackLockSeconds: 0
@@ -1870,12 +2662,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1883,12 +2681,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 72
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 4.8
       yawOffset: 0
+      sound: {fileID: 8300000, guid: f829927305e4542409991bea46c97506, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_air_burst
     showTelegraph: 1
     attackLockSeconds: 1.5
@@ -1898,12 +2702,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1911,12 +2721,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 73
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 4.7
       yawOffset: 0
+      sound: {fileID: 8300000, guid: bdb1cd7d12caae649a5c1c62214b4273, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_hurricane_impact
     showTelegraph: 1
     attackLockSeconds: 2
@@ -1926,12 +2742,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1939,12 +2761,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 73
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 4.7
       yawOffset: 0
+      sound: {fileID: 8300000, guid: bdb1cd7d12caae649a5c1c62214b4273, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_tornado
     showTelegraph: 1
     attackLockSeconds: 1.5
@@ -1954,12 +2782,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1967,12 +2801,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 74
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.2
       yawOffset: 0
+      sound: {fileID: 8300000, guid: bdb1cd7d12caae649a5c1c62214b4273, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_storm_eye
     showTelegraph: 1
     attackLockSeconds: 1.5
@@ -1982,12 +2822,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -1995,12 +2841,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 74
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.2
       yawOffset: 0
+      sound: {fileID: 8300000, guid: bdb1cd7d12caae649a5c1c62214b4273, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_great_tempest
     showTelegraph: 1
     attackLockSeconds: 2
@@ -2010,12 +2862,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2023,12 +2881,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 74
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.2
       yawOffset: 0
+      sound: {fileID: 8300000, guid: bdb1cd7d12caae649a5c1c62214b4273, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_spark_shot
     showTelegraph: 0
     attackLockSeconds: 0
@@ -2038,12 +2902,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2051,12 +2921,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 75
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 8.9
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 68a5daee4f79d174e87050ca66421eb6, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_twin_spark
     showTelegraph: 0
     attackLockSeconds: 0
@@ -2066,12 +2942,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2079,12 +2961,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 75
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 8.9
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 68a5daee4f79d174e87050ca66421eb6, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_lightning_bolt
     showTelegraph: 0
     attackLockSeconds: 0
@@ -2094,12 +2982,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2107,12 +3001,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 75
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 8.9
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 68a5daee4f79d174e87050ca66421eb6, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_arc_discharge
     showTelegraph: 0
     attackLockSeconds: 0
@@ -2122,12 +3022,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2135,12 +3041,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 75
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 8.9
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 68a5daee4f79d174e87050ca66421eb6, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_chain_lightning
     showTelegraph: 0
     attackLockSeconds: 0
@@ -2150,12 +3062,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2163,12 +3081,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 75
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 8.9
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 68a5daee4f79d174e87050ca66421eb6, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_overcharge_shot
     showTelegraph: 0
     attackLockSeconds: 0
@@ -2178,12 +3102,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2191,12 +3121,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 75
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 8.9
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 68a5daee4f79d174e87050ca66421eb6, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_lightning_stream
     showTelegraph: 0
     attackLockSeconds: 0
@@ -2206,12 +3142,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2219,12 +3161,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 75
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 8.9
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 68a5daee4f79d174e87050ca66421eb6, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_surge_wave
     showTelegraph: 0
     attackLockSeconds: 0
@@ -2234,12 +3182,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2247,12 +3201,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 76
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.2
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 68a5daee4f79d174e87050ca66421eb6, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_thunder_pillar
     showTelegraph: 1
     attackLockSeconds: 1.5
@@ -2262,12 +3222,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2275,12 +3241,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 77
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.3
       yawOffset: 0
+      sound: {fileID: 8300000, guid: b53bdcc3ed8dbc64abff144d709caca6, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_stormlord_hammer
     showTelegraph: 1
     attackLockSeconds: 1.5
@@ -2290,12 +3262,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2303,12 +3281,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 77
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.3
       yawOffset: 0
+      sound: {fileID: 8300000, guid: b53bdcc3ed8dbc64abff144d709caca6, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_thunderstorm
     showTelegraph: 1
     attackLockSeconds: 2
@@ -2318,12 +3302,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2331,12 +3321,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 78
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.3
       yawOffset: 0
+      sound: {fileID: 8300000, guid: b53bdcc3ed8dbc64abff144d709caca6, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_shadow_bolt
     showTelegraph: 0
     attackLockSeconds: 0
@@ -2346,12 +3342,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2359,12 +3361,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 79
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.7
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 1906f8c71f3615f408344e7307ff83ce, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_soul_reap
     showTelegraph: 0
     attackLockSeconds: 0
@@ -2374,12 +3382,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2387,12 +3401,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 79
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.7
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 1906f8c71f3615f408344e7307ff83ce, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_obsidian_spear
     showTelegraph: 0
     attackLockSeconds: 0
@@ -2402,12 +3422,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2415,12 +3441,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 79
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.7
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 1906f8c71f3615f408344e7307ff83ce, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_soul_rend
     showTelegraph: 0
     attackLockSeconds: 0
@@ -2430,12 +3462,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2443,12 +3481,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 79
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.7
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 1906f8c71f3615f408344e7307ff83ce, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_soul_oblivion
     showTelegraph: 0
     attackLockSeconds: 0
@@ -2458,12 +3502,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2471,12 +3521,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 79
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.7
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 1906f8c71f3615f408344e7307ff83ce, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_shadow_claw
     showTelegraph: 0
     attackLockSeconds: 0
@@ -2486,12 +3542,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2499,12 +3561,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 80
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 4.05
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 1906f8c71f3615f408344e7307ff83ce, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_dark_ripple
     showTelegraph: 0
     attackLockSeconds: 0
@@ -2514,12 +3582,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2527,12 +3601,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 81
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 4.9
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 1906f8c71f3615f408344e7307ff83ce, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_midnight_pulse
     showTelegraph: 0
     attackLockSeconds: 0
@@ -2542,12 +3622,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2555,12 +3641,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 81
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 4.9
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 1906f8c71f3615f408344e7307ff83ce, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_blackout_veil
     showTelegraph: 0
     attackLockSeconds: 0
@@ -2570,12 +3662,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2583,12 +3681,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 81
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 4.9
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 1906f8c71f3615f408344e7307ff83ce, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_cursed_orb
     showTelegraph: 1
     attackLockSeconds: 1.5
@@ -2598,12 +3702,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2611,12 +3721,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 82
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 4.4
       yawOffset: 0
+      sound: {fileID: 8300000, guid: f7ca98df1a739dc4f8d76b0e66f7b801, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_shadow_fall
     showTelegraph: 1
     attackLockSeconds: 1.5
@@ -2626,12 +3742,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2639,12 +3761,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 82
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 4.4
       yawOffset: 0
+      sound: {fileID: 8300000, guid: f7ca98df1a739dc4f8d76b0e66f7b801, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_void_rift
     showTelegraph: 1
     attackLockSeconds: 1.5
@@ -2654,12 +3782,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2667,12 +3801,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 82
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 4.4
       yawOffset: 0
+      sound: {fileID: 8300000, guid: f7ca98df1a739dc4f8d76b0e66f7b801, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_void_collapse
     showTelegraph: 1
     attackLockSeconds: 2
@@ -2682,12 +3822,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2695,12 +3841,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 83
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.5
       yawOffset: 0
+      sound: {fileID: 8300000, guid: f7ca98df1a739dc4f8d76b0e66f7b801, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_abyssal_tentacle
     showTelegraph: 1
     attackLockSeconds: 1.5
@@ -2710,12 +3862,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2723,12 +3881,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 83
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.5
       yawOffset: 0
+      sound: {fileID: 8300000, guid: f7ca98df1a739dc4f8d76b0e66f7b801, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_flame_arrow
     showTelegraph: 0
     attackLockSeconds: 0
@@ -2738,12 +3902,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2751,12 +3921,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 84
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 6.9
       yawOffset: 0
+      sound: {fileID: 8300000, guid: b7567204c2bd677478657caaec542807, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_firebird_swarm
     showTelegraph: 0
     attackLockSeconds: 0
@@ -2766,12 +3942,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2779,12 +3961,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 84
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 6.9
       yawOffset: 0
+      sound: {fileID: 8300000, guid: b7567204c2bd677478657caaec542807, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_phoenix_rising
     showTelegraph: 0
     attackLockSeconds: 0
@@ -2794,12 +3982,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2807,12 +4001,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 84
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 6.9
       yawOffset: 0
+      sound: {fileID: 8300000, guid: b7567204c2bd677478657caaec542807, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_flame_wave
     showTelegraph: 0
     attackLockSeconds: 0
@@ -2822,12 +4022,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2835,12 +4041,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 85
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5
       yawOffset: 0
+      sound: {fileID: 8300000, guid: b7567204c2bd677478657caaec542807, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_inferno_burst
     showTelegraph: 1
     attackLockSeconds: 1.5
@@ -2850,12 +4062,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2863,12 +4081,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 86
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 4.7
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 8ba139963829b6b408d8e1388fd471d8, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_volcanic_shell
     showTelegraph: 1
     attackLockSeconds: 2
@@ -2878,12 +4102,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2891,12 +4121,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 86
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 4.7
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 8ba139963829b6b408d8e1388fd471d8, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_blaze_barrage
     showTelegraph: 1
     attackLockSeconds: 1.5
@@ -2906,12 +4142,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2919,12 +4161,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 86
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 4.7
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 8ba139963829b6b408d8e1388fd471d8, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_hellfire_pillar
     showTelegraph: 1
     attackLockSeconds: 1.5
@@ -2934,12 +4182,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2947,12 +4201,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 87
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.3
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 8ba139963829b6b408d8e1388fd471d8, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_firestorm
     showTelegraph: 1
     attackLockSeconds: 2
@@ -2962,12 +4222,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -2975,12 +4241,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 87
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.3
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 8ba139963829b6b408d8e1388fd471d8, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_solar_flare
     showTelegraph: 0
     attackLockSeconds: 0
@@ -2990,12 +4262,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -3003,12 +4281,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 88
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.3
       yawOffset: 0
+      sound: {fileID: 8300000, guid: b7567204c2bd677478657caaec542807, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_blazing_bloom
     showTelegraph: 0
     attackLockSeconds: 0
@@ -3018,12 +4302,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -3031,12 +4321,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 88
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.3
       yawOffset: 0
+      sound: {fileID: 8300000, guid: b7567204c2bd677478657caaec542807, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_magma_eruption
     showTelegraph: 1
     attackLockSeconds: 1.5
@@ -3046,12 +4342,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -3059,12 +4361,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 86
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 4.7
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 8ba139963829b6b408d8e1388fd471d8, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_frost_dagger
     showTelegraph: 0
     attackLockSeconds: 0
@@ -3074,12 +4382,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -3087,12 +4401,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 66
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 6.8
       yawOffset: 0
+      sound: {fileID: 8300000, guid: 0e6e2f2d7fc6d5d46adba41db991a4bf, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_static_field
     showTelegraph: 0
     attackLockSeconds: 0
@@ -3102,12 +4422,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -3115,12 +4441,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 77
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.3
       yawOffset: 0
+      sound: {fileID: 8300000, guid: b53bdcc3ed8dbc64abff144d709caca6, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   - skillId: wand_thunder_clap
     showTelegraph: 1
     attackLockSeconds: 1.5
@@ -3130,12 +4462,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectile:
       key: 0
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     projectileSpeed: 25
     areaStart:
       key: 0
@@ -3143,12 +4481,18 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+      sound: {fileID: 0}
+      soundVolume: 0.9
+      soundEveryHit: 0
     areaHit:
       key: 77
       offset: {x: 0, y: 0, z: 0}
       scale: 1
       referenceSize: 5.3
       yawOffset: 0
+      sound: {fileID: 8300000, guid: b53bdcc3ed8dbc64abff144d709caca6, type: 3}
+      soundVolume: 0.9
+      soundEveryHit: 0
   telegraphAreaColor: {r: 0.2, g: 0.65, b: 1, a: 0.22}
   telegraphFillColor: {r: 0.25, g: 0.7, b: 1, a: 0.45}
   telegraphEdgeColor: {r: 0.55, g: 0.9, b: 1, a: 0.95}

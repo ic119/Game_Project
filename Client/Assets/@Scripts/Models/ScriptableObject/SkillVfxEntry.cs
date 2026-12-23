@@ -21,6 +21,15 @@ namespace Incheol.Models.SO
 
         [Tooltip("프리팹이 향하는 방향이 시전 방향과 다를 때 더하는 회전(도). 직선 이펙트가 옆으로 누워 있으면 90을 넣는다.")]
         public float yawOffset = 0f;
+
+        [Tooltip("이 이펙트를 만들 때 함께 재생하는 효과음(월드 위치에서 3D로 재생). 비워 두면 소리가 없다.")]
+        public AudioClip sound;
+
+        [Tooltip("효과음 음량(0~1).")]
+        [Range(0f, 1f)] public float soundVolume = 0.9f;
+
+        [Tooltip("범위 타격 이펙트(areaHit)에서 연타마다 효과음을 다시 재생할지. 꺼 두면(기본) 첫 타격에서만 한 번 재생해 연타 스킬이 시끄럽지 않다.")]
+        public bool soundEveryHit = false;
     }
 
     // SkillVfxDatabaseSO에 리스트로 등록되어 스킬 id(SkillDefinitions.json의 id)로 조회된다.

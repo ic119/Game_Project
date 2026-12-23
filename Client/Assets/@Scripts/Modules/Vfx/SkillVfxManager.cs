@@ -301,11 +301,12 @@ namespace Incheol.Modules
                     yield break;
                 }
 
-                SpawnLayer(layer, center, yaw, area);
+                // 연타 스킬은 이펙트만 타격마다 만들고, 효과음은 첫 타격에서 한 번만 낸다(soundEveryHit를 켜면 매 타격).
+                SpawnLayer(layer, center, yaw, area, playSound: hit == 0 || layer.soundEveryHit);
             }
         }
 
-        private static GameObject SpawnLayer(SkillVfxLayer layer, Vector3 basePosition, Quaternion yaw, SkillTable.Area area)
+        private static GameObject SpawnLayer(SkillVfxLayer layer, Vector3 basePosition, Quaternion yaw, SkillTable.Area area, bool playSound = true)
         {
             if (layer == null || layer.key == AddressableAssetKey.None || ObjectPoolManager.Instance == null)
             {
@@ -319,6 +320,11 @@ namespace Incheol.Modules
             if (instance == null)
             {
                 return null;
+            }
+
+            if (playSound && layer.sound != null && SoundManager.Instance != null)
+            {
+                SoundManager.Instance.PlayAt(layer.sound, position, layer.soundVolume);
             }
 
             // 풀에서 돌려받은 인스턴스는 프리팹 원본 크기로 초기화되어 있으므로, 배율은 그 위에 곱한다.

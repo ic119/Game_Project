@@ -19,7 +19,12 @@ namespace Incheol.Modules
 
         [SerializeField] private List<SoundClipData> soundClips = new List<SoundClipData>();
 
+        // 월드 위치에서 겹쳐 재생하는 효과음(PlayAt)용 AudioSource 풀 크기. 다 쓰고 있으면 가장 오래된 것을 끊고 쓴다.
+        [SerializeField, Min(1)] private int worldSourceCount = 16;
+
         private readonly Dictionary<string, AudioSource> soundSourceMap = new Dictionary<string, AudioSource>();
+        private AudioSource[] worldSources;
+        private int nextWorldSource;
         #endregion
 
         #region LifeCycle
@@ -40,10 +45,71 @@ namespace Incheol.Modules
             }
 
             BuildSoundSources();
+            BuildWorldSources();
         }
         #endregion
 
         #region Method
+        /// <summary>월드 효과음(PlayAt)의 전체 음량 배율. 0~1로 잘라 쓴다.</summary>
+        public float SfxVolume { get; set; } = 1f;
+
+        private void BuildWorldSources()
+        {
+            worldSources = new AudioSource[Mathf.Max(1, worldSourceCount)];
+
+            for (int i = 0; i < worldSources.Length; i++)
+            {
+                var child = new GameObject($"WorldSfx_{i}");
+                child.transform.SetParent(transform, false);
+
+                AudioSource source = child.AddComponent<AudioSource>();
+                source.playOnAwake = false;
+                source.loop = false;
+                source.spatialBlend = 1f;
+                source.rolloffMode = AudioRolloffMode.Linear;
+                source.minDistance = 3f;
+                source.maxDistance = 25f;
+                worldSources[i] = source;
+            }
+        }
+
+        /// <summary>
+        /// 월드 위치에서 클립을 3D로 한 번 재생한다. 등록된 이름 재생(Play)과 달리 같은 소리를 겹쳐 재생할 수 있고,
+        /// 거리에 따라 작아진다(3~25m). 풀이 모두 재생 중이면 가장 오래된 소리를 끊고 쓴다.
+        /// </summary>
+        public void PlayAt(AudioClip _clip, Vector3 _position, float _volume = 1f)
+        {
+            if (_clip == null || worldSources == null)
+            {
+                return;
+            }
+
+            AudioSource source = null;
+
+            for (int i = 0; i < worldSources.Length; i++)
+            {
+                int index = (nextWorldSource + i) % worldSources.Length;
+                if (!worldSources[index].isPlaying)
+                {
+                    source = worldSources[index];
+                    nextWorldSource = (index + 1) % worldSources.Length;
+                    break;
+                }
+            }
+
+            if (source == null)
+            {
+                source = worldSources[nextWorldSource];
+                nextWorldSource = (nextWorldSource + 1) % worldSources.Length;
+                source.Stop();
+            }
+
+            source.transform.position = _position;
+            source.clip = _clip;
+            source.volume = Mathf.Clamp01(_volume) * Mathf.Clamp01(SfxVolume);
+            source.Play();
+        }
+
         /// <summary>
         /// Inspector에 등록된 soundClips 항목마다 전용 AudioSource를 만들어 붙인다.
         /// 이름으로 재생/정지를 구분해야 하므로, 하나의 AudioSource를 공유하지 않고 항목별로 분리한다.
