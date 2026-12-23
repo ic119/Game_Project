@@ -72,7 +72,13 @@ namespace Incheol.Models.Define
         ThsShockwaveRing = 52,
         ThsShockwaveLine = 53,
         ThsVortex = 54,
-        ThsSteelArc = 55
+        ThsSteelArc = 55,
+
+        // 한손검 갈래 전용 이펙트(생성 스프라이트). MoonWave/HolyBeam/Thrust는 바닥에 눕는 직선 이펙트, PetalStorm은 바닥의 꽃잎 소용돌이.
+        OhsMoonWave = 56,
+        OhsHolyBeam = 57,
+        OhsPetalStorm = 58,
+        OhsThrust = 59
     }
 
     /// <summary>

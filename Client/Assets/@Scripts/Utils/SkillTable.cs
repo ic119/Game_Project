@@ -116,15 +116,15 @@ namespace Incheol.Utils
             // 한손검 신규 10개(스킬 트리 노드). 모션은 같은 모양의 기존 SkillIndex 상태를 재사용하고, 이펙트는 전용 이펙트가 생길 때까지
             // 같은 범위 형태의 기존 스킬 것을 쓴다(vfxFallbackId).
             new Entry(1, "ohs_twin_slash", "트윈 슬래시", 6, 4f, 0.5f, 8, Cone(2.8f, 90f, 0.2f, hits: 2, hitInterval: 0.15f)),
-            new Entry(1, "ohs_crescent_cut", "크레센트 컷", 7, 4.5f, 0.4f, 4, Circle(2f, 0f, 0.25f), "ohs_whirlwind"),
-            new Entry(1, "ohs_trinity_flurry", "트리니티 플러리", 11, 7f, 0.75f, 1, Cone(3.2f, 100f, 0.2f, hits: 3, hitInterval: 0.18f), "ths_smash"),
-            new Entry(1, "ohs_shadow_ambush", "섀도 앰부시", 11, 7f, 0.75f, 1, Line(3f, 0.9f, 0.6f), "ohs_pierce"),
-            new Entry(1, "ohs_shock_breaker", "쇼크 브레이커", 14, 9f, 0.95f, 5, Circle(1.6f, 2.5f, 0.8f), "ohs_leap_slam"),
-            new Entry(1, "ohs_triple_sting", "트리플 스팅", 16, 11f, 0.7f, 1, Line(3.5f, 1f, 0.2f, hits: 3, hitInterval: 0.15f), "ohs_pierce"),
-            new Entry(1, "ohs_moonlight_wave", "문라이트 웨이브", 18, 12f, 0.7f, 6, Line(8f, 1.4f, 0.3f), "ohs_sword_wave"),
-            new Entry(1, "ohs_petal_storm", "페탈 스톰", 20, 13f, 0.7f, 4, Circle(3.4f, 0f, 0.25f), "ohs_whirlwind"),
-            new Entry(1, "ohs_rose_tempest", "로즈 템페스트", 23, 18f, 1.5f, 4, Circle(2.6f, 0f, 0.2f, hits: 5, hitInterval: 0.3f), "ths_great_spin"),
-            new Entry(1, "ohs_excalibur", "엑스칼리버", 20, 16f, 1.15f, 6, Line(3.6f, 1f, 1.0f), "ohs_sword_wave"),
+            new Entry(1, "ohs_crescent_cut", "크레센트 컷", 7, 4.5f, 0.4f, 4, Circle(2f, 0f, 0.25f)),
+            new Entry(1, "ohs_trinity_flurry", "트리니티 플러리", 11, 7f, 0.75f, 1, Cone(3.2f, 100f, 0.2f, hits: 3, hitInterval: 0.18f)),
+            new Entry(1, "ohs_shadow_ambush", "섀도 앰부시", 11, 7f, 0.75f, 1, Line(3f, 0.9f, 0.6f)),
+            new Entry(1, "ohs_shock_breaker", "쇼크 브레이커", 14, 9f, 0.95f, 5, Circle(1.6f, 2.5f, 0.8f)),
+            new Entry(1, "ohs_triple_sting", "트리플 스팅", 16, 11f, 0.7f, 1, Line(3.5f, 1f, 0.2f, hits: 3, hitInterval: 0.15f)),
+            new Entry(1, "ohs_moonlight_wave", "문라이트 웨이브", 18, 12f, 0.7f, 6, Line(8f, 1.4f, 0.3f)),
+            new Entry(1, "ohs_petal_storm", "페탈 스톰", 20, 13f, 0.7f, 4, Circle(3.4f, 0f, 0.25f)),
+            new Entry(1, "ohs_rose_tempest", "로즈 템페스트", 23, 18f, 1.5f, 4, Circle(2.6f, 0f, 0.2f, hits: 5, hitInterval: 0.3f)),
+            new Entry(1, "ohs_excalibur", "엑스칼리버", 20, 16f, 1.15f, 6, Line(3.6f, 1f, 1.0f)),
 
             // 양손검. 모션 상태는 한손검과 같은 SkillIndex를 쓰고, 애니메이터의 무기별 블렌드 트리(WeaponIndex)가 양손검 클립을 고른다.
             new Entry(2, "ths_smash", "타이탄 스매시", 10, 6f, 0.55f, 1, Cone(2.5f, 120f, 0.25f)),
