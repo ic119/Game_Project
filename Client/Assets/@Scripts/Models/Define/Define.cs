@@ -112,7 +112,14 @@ namespace Incheol.Models.Define
         DarkClaw = 80,
         DarkRing = 81,
         DarkRift = 82,
-        DarkAbyss = 83
+        DarkAbyss = 83,
+
+        // 완드 불꽃 갈래 전용 이펙트(생성 스프라이트). 모두 바닥에 눕는 이펙트.
+        FireBolt = 84,
+        FireFan = 85,
+        FireBurst = 86,
+        FireStorm = 87,
+        FireRing = 88
     }
 
     /// <summary>

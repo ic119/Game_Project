@@ -157,16 +157,16 @@ namespace Incheol.Utils
             new Entry(4, "wand_meteor", "메테오 스트라이크", 27, 22f, 1.45f, 7, Circle(4f, 7f, 1.4f)),
 
             // 불꽃 갈래 신규 10개(스킬 트리 노드). 이펙트는 전용 이펙트가 생길 때까지 기존 완드 스킬 것을 쓴다(vfxFallbackId).
-            new Entry(4, "wand_flame_arrow", "플레임 애로우", 6, 4f, 0.5f, 1, Line(6f, 0.8f, 0.2f, hits: 2, hitInterval: 0.15f), "wand_fireball"),
-            new Entry(4, "wand_inferno_burst", "인페르노 버스트", 8, 5f, 0.75f, 5, Circle(1.5f, 2.5f, 0.6f), "wand_lightning"),
-            new Entry(4, "wand_volcanic_shell", "볼케닉 셸", 16, 10f, 1f, 5, Circle(2.2f, 4f, 0.9f), "wand_meteor"),
-            new Entry(4, "wand_firebird_swarm", "파이어버드 스웜", 13, 8f, 0.5f, 1, Line(7f, 1.2f, 0.3f), "wand_fireball"),
-            new Entry(4, "wand_flame_wave", "플레임 웨이브", 13, 8f, 0.5f, 1, Cone(4.5f, 120f, 0.25f), "ths_smash"),
-            new Entry(4, "wand_blaze_barrage", "블레이즈 배라지", 16, 11f, 0.95f, 5, Circle(1.6f, 4f, 0.2f, hits: 3, hitInterval: 0.3f), "wand_lightning"),
-            new Entry(4, "wand_hellfire_pillar", "헬파이어 필라", 20, 13f, 1.65f, 5, Circle(1.8f, 3f, 0.3f, hits: 4, hitInterval: 0.4f), "wand_lightning"),
-            new Entry(4, "wand_solar_flare", "솔라 플레어", 20, 13f, 0.7f, 4, Circle(4f, 0f, 0.25f), "wand_frost_nova"),
-            new Entry(4, "wand_firestorm", "파이어스톰", 27, 22f, 2.1f, 5, Circle(3f, 3f, 0.3f, hits: 6, hitInterval: 0.35f), "wand_meteor"),
-            new Entry(4, "wand_phoenix_rising", "피닉스 라이징", 25, 20f, 0.9f, 6, Line(9f, 2.4f, 0.3f), "wand_fireball"),
+            new Entry(4, "wand_flame_arrow", "플레임 애로우", 6, 4f, 0.5f, 1, Line(6f, 0.8f, 0.2f, hits: 2, hitInterval: 0.15f)),
+            new Entry(4, "wand_inferno_burst", "인페르노 버스트", 8, 5f, 0.75f, 5, Circle(1.5f, 2.5f, 0.6f)),
+            new Entry(4, "wand_volcanic_shell", "볼케닉 셸", 16, 10f, 1f, 5, Circle(2.2f, 4f, 0.9f)),
+            new Entry(4, "wand_firebird_swarm", "파이어버드 스웜", 13, 8f, 0.5f, 1, Line(7f, 1.2f, 0.3f)),
+            new Entry(4, "wand_flame_wave", "플레임 웨이브", 13, 8f, 0.5f, 1, Cone(4.5f, 120f, 0.25f)),
+            new Entry(4, "wand_blaze_barrage", "블레이즈 배라지", 16, 11f, 0.95f, 5, Circle(1.6f, 4f, 0.2f, hits: 3, hitInterval: 0.3f)),
+            new Entry(4, "wand_hellfire_pillar", "헬파이어 필라", 20, 13f, 1.65f, 5, Circle(1.8f, 3f, 0.3f, hits: 4, hitInterval: 0.4f)),
+            new Entry(4, "wand_solar_flare", "솔라 플레어", 20, 13f, 0.7f, 4, Circle(4f, 0f, 0.25f)),
+            new Entry(4, "wand_firestorm", "파이어스톰", 27, 22f, 2.1f, 5, Circle(3f, 3f, 0.3f, hits: 6, hitInterval: 0.35f)),
+            new Entry(4, "wand_phoenix_rising", "피닉스 라이징", 25, 20f, 0.9f, 6, Line(9f, 2.4f, 0.3f)),
 
             // 얼음 갈래 신규 12개(스킬 트리 노드). 이펙트는 전용 이펙트가 생길 때까지 같은 범위 형태의 기존 스킬 것을 쓴다(vfxFallbackId).
             new Entry(4, "wand_frost_flake", "프로스트 플레이크", 6, 4f, 0.5f, 1, Cone(4f, 60f, 0.2f, hits: 2, hitInterval: 0.12f)),

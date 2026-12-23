@@ -15,6 +15,11 @@ MonoBehaviour:
   m_GroupName: Effect
   m_GUID: 4470c7b6cc249854c8cdf322ae2201ae
   m_SerializeEntries:
+  - m_GUID: 00d9ed837ba71704c8a4b0b940c3b53b
+    m_Address: FireBolt
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 01425e40c864ddb4f84611876353f321
     m_Address: SkillSlashStoneOnce
     m_ReadOnly: 0
@@ -122,6 +127,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 49eedbc2413fdac4ca0fa4fa1a224261
     m_Address: Dash01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4c006b50f26d8694ca9fc87fd90fbd40
+    m_Address: FireBurst
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -315,6 +325,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d240d795b9cc54642ad32357742a0fa5
+    m_Address: FireStorm
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d56a6467e5089d44e906725c683cdc7d
     m_Address: SkillCastFire
     m_ReadOnly: 0
@@ -330,8 +345,18 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ddb5a578c0e125c41b2b5845d10b9fb3
+    m_Address: FireFan
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e7fdc4a5bd0143b408ec4c65f3c31086
     m_Address: SkillProjectileFire
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e8b1d88b304e2e34eb874f0c57e53ceb
+    m_Address: FireRing
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
