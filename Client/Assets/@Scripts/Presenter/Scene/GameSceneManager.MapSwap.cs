@@ -260,6 +260,21 @@ namespace Incheol.Presenter.Scene
         }
 
         /// <summary>
+        /// 지금 스폰돼 있는 원격 플레이어/몬스터/상자/게이트를 모두 비우고 타겟 정보 패널을 닫는다. 맵 교체와 재접속 시작에 쓴다.
+        /// </summary>
+        private void ClearRemoteEntities()
+        {
+            RemotePlayerManager.Instance?.ClearAll();
+            RemoteMonsterManager.Instance?.ClearAll();
+            RemoteChestManager.Instance?.ClearAll();
+            RemoteGateManager.Instance?.ClearAll();
+
+            // ClearAll이 파괴한 몬스터를 UI_GameSceneView의 Update() 폴링(Unity null 비교)이 알아서
+            // 감지하긴 하지만, 명시적으로 타겟 정보 패널을 즉시 닫아 경합 프레임을 없앤다.
+            monsterTargetView?.ClearTarget();
+        }
+
+        /// <summary>
         /// 서버가 승인한 맵 이동을 실제로 적용한다. 여기부터는 되돌리지 않는다. ack가 null이면(서버 연결 기능이 없는 환경)
         /// 프리팹의 진입 지점으로 옮기고, 있으면 서버가 정한 위치/체력으로 맞춘다(HandleGameServerEntered와 같은 처리).
         /// </summary>
@@ -269,14 +284,7 @@ namespace Incheol.Presenter.Scene
 
             // 지금 스폰돼있는 원격 플레이어/몬스터는 전부 이전 맵 소속이므로 비운다.
             // 새 맵 목록은 승인에 담겨 온 목록(DispatchMapChangeEntities)으로 다시 채운다.
-            RemotePlayerManager.Instance?.ClearAll();
-            RemoteMonsterManager.Instance?.ClearAll();
-            RemoteChestManager.Instance?.ClearAll();
-            RemoteGateManager.Instance?.ClearAll();
-
-            // ClearAll이 파괴한 몬스터를 UI_GameSceneView의 Update() 폴링(Unity null 비교)이 알아서
-            // 감지하긴 하지만, 맵 전환 시점에 명시적으로 타겟 정보 패널을 즉시 닫아 경합 프레임을 없앤다.
-            monsterTargetView?.ClearTarget();
+            ClearRemoteEntities();
 
             if (currentMapInstance != null)
             {

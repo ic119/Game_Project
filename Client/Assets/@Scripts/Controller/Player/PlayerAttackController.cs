@@ -292,17 +292,7 @@ namespace Incheol.Controller
 
             GameServerConnectManager.Instance?.SendAttackAnimation(comboStage, WeaponType.Wand, target.Kind, target.Id);
 
-            switch (target.Kind)
-            {
-                case AttackTargetKind.Monster:
-                    GameServerConnectManager.Instance?.SendMonsterAttack(target.Id);
-                    MonsterTargeted?.Invoke(target.Monster);
-                    break;
-
-                case AttackTargetKind.Player:
-                    GameServerConnectManager.Instance?.SendAttack(target.Id);
-                    break;
-            }
+            SendAttackTo(target);
         }
 
         /// <summary>
@@ -424,9 +414,13 @@ namespace Incheol.Controller
 
         private void RequestAttack()
         {
-            // 몬스터와 플레이어는 서로 다른 OpCode(Game_MonsterAttackRequest/Game_AttackRequest)로 요청을 보내야 하므로 종류로 나눈다.
             AttackTarget target = targetFinder.FindNearestInSphere(GetAttackOrigin(), attackRadius);
+            SendAttackTo(target);
+        }
 
+        // 몬스터와 플레이어는 서로 다른 OpCode(Game_MonsterAttackRequest/Game_AttackRequest)로 요청을 보내야 하므로 종류로 나눈다.
+        private void SendAttackTo(AttackTarget target)
+        {
             switch (target.Kind)
             {
                 case AttackTargetKind.Monster:

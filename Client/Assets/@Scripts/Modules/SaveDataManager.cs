@@ -128,7 +128,13 @@ namespace Incheol.Modules
                 return;
             }
 
-            _ = UpdateCustomizationAsyncInternal(SelectedCharacterId.Value, _hairIndex, _eyeIndex, _mouthIndex, _onComplete);
+            var requestBody = new UpdateCustomizationRequestBody
+            {
+                _hairIndex = _hairIndex,
+                _eyeIndex = _eyeIndex,
+                _mouthIndex = _mouthIndex
+            };
+            _ = SendSaveRequestAsync($"{CharacterApiPath}/{SelectedCharacterId.Value}", "PUT", JsonUtility.ToJson(requestBody), "캐릭터 외형 저장 실패", _onComplete);
         }
 
         /// <summary>
@@ -144,7 +150,8 @@ namespace Incheol.Modules
                 return;
             }
 
-            _ = EquipItemAsyncInternal(SelectedCharacterId.Value, _itemId, _equipSlot, _onComplete);
+            var requestBody = new EquipItemRequestBody { _itemId = _itemId, _equipSlot = _equipSlot.ToString() };
+            _ = SendSaveRequestAsync($"{CharacterApiPath}/{SelectedCharacterId.Value}/equipment", "PUT", JsonUtility.ToJson(requestBody), "장비 장착 저장 실패", _onComplete);
         }
 
         /// <summary>
@@ -159,7 +166,7 @@ namespace Incheol.Modules
                 return;
             }
 
-            _ = UnequipItemAsyncInternal(SelectedCharacterId.Value, _equipSlot, _onComplete);
+            _ = SendSaveRequestAsync($"{CharacterApiPath}/{SelectedCharacterId.Value}/equipment/{_equipSlot}", "DELETE", null, "장비 해제 저장 실패", _onComplete);
         }
 
         /// <summary>
@@ -175,7 +182,7 @@ namespace Incheol.Modules
                 return;
             }
 
-            _ = RemoveItemAsyncInternal(SelectedCharacterId.Value, _itemId, _onComplete);
+            _ = SendSaveRequestAsync($"{CharacterApiPath}/{SelectedCharacterId.Value}/items/{_itemId}", "DELETE", null, "아이템 버리기 저장 실패", _onComplete);
         }
 
         /// <summary>
@@ -191,7 +198,7 @@ namespace Incheol.Modules
                 return;
             }
 
-            _ = TouchLastLoginAsyncInternal(SelectedCharacterId.Value, _onComplete);
+            _ = SendSaveRequestAsync($"{CharacterApiPath}/{SelectedCharacterId.Value}/last-login", "PUT", null, "마지막 접속시간 저장 실패", _onComplete);
         }
 
         /// <summary>
@@ -206,7 +213,14 @@ namespace Incheol.Modules
                 return;
             }
 
-            _ = DeleteAsyncInternal(SelectedCharacterId.Value, _onComplete);
+            long characterId = SelectedCharacterId.Value;
+            _ = SendSaveRequestAsync($"{CharacterApiPath}/{characterId}", "DELETE", null, "캐릭터 삭제 실패", _onComplete, () =>
+            {
+                if (SelectedCharacterId.HasValue && SelectedCharacterId.Value == characterId)
+                {
+                    ClearSelection();
+                }
+            });
         }
 
         private async Awaitable FetchCharacterListAsyncInternal(Action<List<CharacterSummary>> _onComplete)
@@ -362,9 +376,10 @@ namespace Incheol.Modules
         }
 
         /// <summary>
-        /// 특정 캐릭터의 외형을 수정(PUT api/characters/{characterId})한다. 닉네임은 생성 이후 변경 대상이 아니므로 전송하지 않는다.
+        /// 저장 요청(응답 본문이 필요 없는 PUT/DELETE) 공용 처리. 실패하면 로그를 남기고, 결과를 _onComplete로 알린다.
+        /// _onSuccess는 성공했을 때 _onComplete보다 먼저 호출된다.
         /// </summary>
-        private async Awaitable UpdateCustomizationAsyncInternal(long _characterId, int _hairIndex, int _eyeIndex, int _mouthIndex, Action<bool> _onComplete)
+        private async Awaitable SendSaveRequestAsync(string _path, string _method, string _json, string _failMessage, Action<bool> _onComplete, Action _onSuccess = null)
         {
             if (ServerConnectManager.Instance == null)
             {
@@ -373,127 +388,18 @@ namespace Incheol.Modules
                 return;
             }
 
-            var requestBody = new UpdateCustomizationRequestBody
-            {
-                _hairIndex = _hairIndex,
-                _eyeIndex = _eyeIndex,
-                _mouthIndex = _mouthIndex
-            };
-            string json = JsonUtility.ToJson(requestBody);
-            (bool success, string _, string error) = await ServerConnectManager.Instance.SendAuthorizedJsonRequestAsync($"{CharacterApiPath}/{_characterId}", "PUT", json);
+            (bool success, string _, string error) = await ServerConnectManager.Instance.SendAuthorizedJsonRequestAsync(_path, _method, _json);
 
-            if (!success)
+            if (success)
             {
-                DebugLogManager.GenerateErrorMessage<SaveDataManager>($"캐릭터 외형 저장 실패 : {error}");
-                _onComplete?.Invoke(false);
-                return;
+                _onSuccess?.Invoke();
             }
-
-            _onComplete?.Invoke(true);
-        }
-
-        private async Awaitable EquipItemAsyncInternal(long _characterId, string _itemId, EquipmentSlotType _equipSlot, Action<bool> _onComplete)
-        {
-            if (ServerConnectManager.Instance == null)
+            else
             {
-                DebugLogManager.GenerateErrorMessage<SaveDataManager>("ServerConnectManager.Instance가 null입니다.");
-                _onComplete?.Invoke(false);
-                return;
-            }
-
-            var requestBody = new EquipItemRequestBody { _itemId = _itemId, _equipSlot = _equipSlot.ToString() };
-            string json = JsonUtility.ToJson(requestBody);
-            (bool success, string _, string error) = await ServerConnectManager.Instance.SendAuthorizedJsonRequestAsync($"{CharacterApiPath}/{_characterId}/equipment", "PUT", json);
-
-            if (!success)
-            {
-                DebugLogManager.GenerateErrorMessage<SaveDataManager>($"장비 장착 저장 실패 : {error}");
+                DebugLogManager.GenerateErrorMessage<SaveDataManager>($"{_failMessage} : {error}");
             }
 
             _onComplete?.Invoke(success);
-        }
-
-        private async Awaitable UnequipItemAsyncInternal(long _characterId, EquipmentSlotType _equipSlot, Action<bool> _onComplete)
-        {
-            if (ServerConnectManager.Instance == null)
-            {
-                DebugLogManager.GenerateErrorMessage<SaveDataManager>("ServerConnectManager.Instance가 null입니다.");
-                _onComplete?.Invoke(false);
-                return;
-            }
-
-            (bool success, string _, string error) = await ServerConnectManager.Instance.SendAuthorizedJsonRequestAsync($"{CharacterApiPath}/{_characterId}/equipment/{_equipSlot}", "DELETE");
-
-            if (!success)
-            {
-                DebugLogManager.GenerateErrorMessage<SaveDataManager>($"장비 해제 저장 실패 : {error}");
-            }
-
-            _onComplete?.Invoke(success);
-        }
-
-        private async Awaitable RemoveItemAsyncInternal(long _characterId, string _itemId, Action<bool> _onComplete)
-        {
-            if (ServerConnectManager.Instance == null)
-            {
-                DebugLogManager.GenerateErrorMessage<SaveDataManager>("ServerConnectManager.Instance가 null입니다.");
-                _onComplete?.Invoke(false);
-                return;
-            }
-
-            (bool success, string _, string error) = await ServerConnectManager.Instance.SendAuthorizedJsonRequestAsync($"{CharacterApiPath}/{_characterId}/items/{_itemId}", "DELETE");
-
-            if (!success)
-            {
-                DebugLogManager.GenerateErrorMessage<SaveDataManager>($"아이템 버리기 저장 실패 : {error}");
-            }
-
-            _onComplete?.Invoke(success);
-        }
-
-        private async Awaitable TouchLastLoginAsyncInternal(long _characterId, Action<bool> _onComplete)
-        {
-            if (ServerConnectManager.Instance == null)
-            {
-                DebugLogManager.GenerateErrorMessage<SaveDataManager>("ServerConnectManager.Instance가 null입니다.");
-                _onComplete?.Invoke(false);
-                return;
-            }
-
-            (bool success, string _, string error) = await ServerConnectManager.Instance.SendAuthorizedJsonRequestAsync($"{CharacterApiPath}/{_characterId}/last-login", "PUT");
-
-            if (!success)
-            {
-                DebugLogManager.GenerateErrorMessage<SaveDataManager>($"마지막 접속시간 저장 실패 : {error}");
-            }
-
-            _onComplete?.Invoke(success);
-        }
-
-        private async Awaitable DeleteAsyncInternal(long _characterId, Action<bool> _onComplete)
-        {
-            if (ServerConnectManager.Instance == null)
-            {
-                DebugLogManager.GenerateErrorMessage<SaveDataManager>("ServerConnectManager.Instance가 null입니다.");
-                _onComplete?.Invoke(false);
-                return;
-            }
-
-            (bool success, string _, string error) = await ServerConnectManager.Instance.SendAuthorizedJsonRequestAsync($"{CharacterApiPath}/{_characterId}", "DELETE");
-
-            if (!success)
-            {
-                DebugLogManager.GenerateErrorMessage<SaveDataManager>($"캐릭터 삭제 실패 : {error}");
-                _onComplete?.Invoke(false);
-                return;
-            }
-
-            if (SelectedCharacterId.HasValue && SelectedCharacterId.Value == _characterId)
-            {
-                ClearSelection();
-            }
-
-            _onComplete?.Invoke(true);
         }
 
         private static CharacterSummary ToSummary(CharacterResponseBody _response)

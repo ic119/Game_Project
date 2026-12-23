@@ -208,23 +208,8 @@ namespace Incheol.Modules
                 return;
             }
 
-            // 후보 마커가 부모면 마커의 위치/회전을 그대로 따른다. 맵 프리팹 안에 있어 맵과 함께 정리되기도 한다.
-            // 못 찾으면(맵 데이터와 프리팹이 어긋난 경우) 서버가 알려준 좌표에 이 매니저 밑으로 만든다.
-            Transform marker = FindCandidateMarker(info.Id);
-            GameObject instance;
-            if (marker != null)
-            {
-                instance = AddressableAssetManager.Instance.InstantiatePrefab(prefab, marker);
-                instance.transform.localPosition = Vector3.zero;
-                instance.transform.localRotation = Quaternion.identity;
-            }
-            else
-            {
-                DebugLogManager.GenerateErrorMessage<RemoteChestManager>($"상자 후보 '{info.Id}'에 해당하는 마커를 씬에서 찾을 수 없어 서버 좌표에 생성합니다.");
-                instance = AddressableAssetManager.Instance.InstantiatePrefab(prefab, transform);
-                instance.transform.position = new Vector3(info.X, info.Y, info.Z);
-            }
-
+            GameObject instance = CandidateMarkerSpawner.Spawn<TreasureChestSpawnPointMarker, RemoteChestManager>(
+                prefab, info.Id, transform, new Vector3(info.X, info.Y, info.Z), "상자");
             instance.name = $"Chest_{info.Id}";
 
             TreasureChestInteractionController controller = instance.GetComponent<TreasureChestInteractionController>();
@@ -242,23 +227,6 @@ namespace Incheol.Modules
             {
                 controller.ApplyOpenedState();
             }
-        }
-
-        /// <summary>
-        /// id와 이름이 같은 TreasureChestSpawnPointMarker 오브젝트를 현재 씬에서 찾는다(MapDataExporter가 마커 이름을
-        /// 그대로 후보 id로 내보냈다). 못 찾으면 null.
-        /// </summary>
-        private static Transform FindCandidateMarker(string id)
-        {
-            foreach (TreasureChestSpawnPointMarker marker in FindObjectsByType<TreasureChestSpawnPointMarker>(FindObjectsInactive.Include))
-            {
-                if (marker.gameObject.name == id)
-                {
-                    return marker.transform;
-                }
-            }
-
-            return null;
         }
 
         /// <summary>

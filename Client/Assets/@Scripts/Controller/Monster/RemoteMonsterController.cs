@@ -26,13 +26,8 @@ namespace Incheol.Controller
         [Tooltip("지면을 찾는 레이의 최대 길이(시작점부터). 이 안에 지면이 없으면 서버가 보낸 높이를 그대로 쓴다.")]
         [SerializeField, Min(0.1f)] private float groundProbeDistance = 10f;
 
-        // 지면 탐색용 레이캐스트 결과 버퍼(매 프레임 할당하지 않도록 재사용).
-        private readonly RaycastHit[] groundHits = new RaycastHit[8];
-
         private static readonly int GetHitHash = Animator.StringToHash("Get Hit");
         private static readonly int DieHash = Animator.StringToHash("Die");
-        private static readonly int IsIdleHash = Animator.StringToHash("IsIdle");
-        private static readonly int IsMoveHash = Animator.StringToHash("IsMove");
         private static readonly int AttackHash = Animator.StringToHash("Attack");
         private static readonly int AttackIndexHash = Animator.StringToHash("AttackIndex");
 
@@ -52,7 +47,7 @@ namespace Incheol.Controller
         // 이 몬스터의 애니메이터가 가진 파라미터 이름 해시. 컨트롤러마다 파라미터가 달라(예: Taunt는 보스만) 없는 파라미터를 건드려
         // 경고가 나지 않게 확인하는 용도다.
         private readonly HashSet<int> animatorParameterHashes = new();
-        private float lastMovingTime = float.NegativeInfinity;
+        private readonly RemoteLocomotion locomotion = new();
 
         /// <summary>
         /// 이 인스턴스가 나타내는 서버측 몬스터 id. RemoteMonsterManager가 스폰 직후 Initialize로 채운다.
@@ -109,21 +104,7 @@ namespace Incheol.Controller
         {
             interpolation.Sample(ServerClock.NowMs - SnapshotInterpolationBuffer.InterpolationDelayMs, out Vector3 position, out float rotationY);
             position = SnapToGround(position);
-
-            float speed = Time.deltaTime > 0f ? Vector3.Distance(transform.position, position) / Time.deltaTime : 0f;
-            if (speed > moveSpeedThreshold)
-            {
-                lastMovingTime = Time.time;
-            }
-
-            transform.SetPositionAndRotation(position, Quaternion.Euler(0f, rotationY, 0f));
-
-            if (animator != null)
-            {
-                bool isMoving = Time.time - lastMovingTime < idleDelay;
-                animator.SetBool(IsMoveHash, isMoving);
-                animator.SetBool(IsIdleHash, !isMoving);
-            }
+            locomotion.Apply(transform, animator, position, rotationY, moveSpeedThreshold, idleDelay);
         }
 
         /// <summary>
@@ -177,26 +158,7 @@ namespace Incheol.Controller
         /// </summary>
         private Vector3 SnapToGround(Vector3 position)
         {
-            Vector3 origin = position + Vector3.up * groundProbeHeight;
-            int hitCount = Physics.RaycastNonAlloc(origin, Vector3.down, groundHits, groundProbeDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
-
-            float nearestDistance = float.PositiveInfinity;
-            for (int i = 0; i < hitCount; i++)
-            {
-                RaycastHit hit = groundHits[i];
-                if (hit.rigidbody != null || hit.transform.IsChildOf(transform))
-                {
-                    continue;
-                }
-
-                if (hit.distance < nearestDistance)
-                {
-                    nearestDistance = hit.distance;
-                    position.y = hit.point.y;
-                }
-            }
-
-            return position;
+            return GroundUtils.SnapToGround(position, groundProbeHeight, groundProbeDistance, transform);
         }
 
         /// <summary>

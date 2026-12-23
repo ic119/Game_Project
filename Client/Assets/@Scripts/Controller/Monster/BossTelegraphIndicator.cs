@@ -69,9 +69,6 @@ namespace Incheol.Controller
 
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
 
-        // 서버 위험 범위와 같은 지점에서 지면을 찾을 때 쓰는 레이 버퍼(매번 할당하지 않도록 재사용).
-        private static readonly RaycastHit[] GroundHits = new RaycastHit[8];
-
         private Renderer areaRenderer;
         private Renderer fillRenderer;
         private Renderer edgeRenderer;
@@ -286,30 +283,10 @@ namespace Incheol.Controller
         }
 
         // 서버 좌표의 높이(Y)를 발밑 지면 높이로 바꾼다. 서버는 지형 정보가 없어 몬스터 높이(스폰 포인트 높이)만 알려 주므로,
-        // 몬스터와 같은 방식(RemoteMonsterController.SnapToGround)으로 지면을 찾아 그 위에 살짝 띄워 깐다.
+        // 몬스터와 같은 방식(GroundUtils.SnapToGround)으로 지면을 찾아 그 위에 살짝 띄워 깐다.
         private Vector3 SnapToGround(Vector3 position)
         {
-            Vector3 origin = position + Vector3.up * groundProbeHeight;
-            int hitCount = Physics.RaycastNonAlloc(origin, Vector3.down, GroundHits, groundProbeDistance, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
-
-            float nearestDistance = float.PositiveInfinity;
-            for (int i = 0; i < hitCount; i++)
-            {
-                RaycastHit hit = GroundHits[i];
-
-                // 플레이어/몬스터(Rigidbody 보유)와 자기 자신은 지면이 아니다.
-                if (hit.rigidbody != null || hit.transform.IsChildOf(transform))
-                {
-                    continue;
-                }
-
-                if (hit.distance < nearestDistance)
-                {
-                    nearestDistance = hit.distance;
-                    position.y = hit.point.y;
-                }
-            }
-
+            position = GroundUtils.SnapToGround(position, groundProbeHeight, groundProbeDistance, transform);
             position.y += groundOffset;
             return position;
         }

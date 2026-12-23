@@ -275,7 +275,7 @@ namespace Incheol.Controller
             // dashDuration이 0으로 설정된 경우(즉시 대쉬) 나눗셈을 피한다 - 어차피 다음 프레임에 바로 EndDash된다.
             currentDashSpeed = dashDuration > 0f ? dashDistance / dashDuration : 0f;
 
-            PlayDashEffect();
+            DashEffect.Play(transform, dashEffectPositionOffset, dashEffectScale);
 
             // 서버가 무적 구간을 정하도록 알린다. 몬스터 공격 판정은 서버 권위라 이 알림이 있어야 대쉬로 피할 수 있다.
             // 방향이 자유라 후방 대쉬는 따로 없으므로 항상 전방 대쉬 모션으로 알린다.
@@ -290,27 +290,6 @@ namespace Incheol.Controller
         private void EndDash()
         {
             isDashing = false;
-        }
-
-        /// <summary>
-        /// Dash01 이펙트를 dashEffectPositionOffset만큼 캐릭터 기준으로 옮긴 위치(기본값은 발밑=바닥면)에,
-        /// 현재 바라보는 방향으로 재생한다. dashEffectScale로 크기를 추가 조절할 수 있다.
-        /// </summary>
-        private void PlayDashEffect()
-        {
-            if (ObjectPoolManager.Instance == null)
-            {
-                return;
-            }
-
-            Vector3 effectPosition = transform.TransformPoint(dashEffectPositionOffset);
-            GameObject effectInstance = ObjectPoolManager.Instance.Get(AddressableAssetKey.Dash01.ToString(), effectPosition, transform.rotation);
-
-            // 풀에서 돌려받은 인스턴스는 프리팹 원본 크기로 초기화되어 있으므로, dashEffectScale은 그 위에 곱해지는 배율이다.
-            if (effectInstance != null && !Mathf.Approximately(dashEffectScale, 1f))
-            {
-                effectInstance.transform.localScale *= dashEffectScale;
-            }
         }
         #endregion
     }

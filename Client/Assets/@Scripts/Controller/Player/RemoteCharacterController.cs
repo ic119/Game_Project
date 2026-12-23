@@ -40,7 +40,7 @@ namespace Incheol.Controller
         private readonly SnapshotInterpolationBuffer interpolation = new();
         private Animator animator;
         private PlayerCharacterModel playerCharacterModel;
-        private float lastMovingTime = float.NegativeInfinity;
+        private readonly RemoteLocomotion locomotion = new();
         private int attackLayerIndex = -1;
         private float attackAnimationEndTime = float.NegativeInfinity;
 
@@ -60,8 +60,6 @@ namespace Incheol.Controller
         /// </summary>
         public long PlayerId { get; private set; }
 
-        private static readonly int IsIdleHash = Animator.StringToHash("IsIdle");
-        private static readonly int IsMoveHash = Animator.StringToHash("IsMove");
         private static readonly int IsDashHash = Animator.StringToHash("IsDash");
         private static readonly int IsBackDashHash = Animator.StringToHash("IsBackDash");
         private static readonly int ComboIndexHash = Animator.StringToHash("ComboIndex");
@@ -83,20 +81,7 @@ namespace Incheol.Controller
         {
             interpolation.Sample(ServerClock.NowMs - SnapshotInterpolationBuffer.InterpolationDelayMs, out Vector3 position, out float rotationY);
 
-            float speed = Time.deltaTime > 0f ? Vector3.Distance(transform.position, position) / Time.deltaTime : 0f;
-            if (speed > moveSpeedThreshold)
-            {
-                lastMovingTime = Time.time;
-            }
-
-            transform.SetPositionAndRotation(position, Quaternion.Euler(0f, rotationY, 0f));
-
-            if (animator != null)
-            {
-                bool isMoving = Time.time - lastMovingTime < idleDelay;
-                animator.SetBool(IsMoveHash, isMoving);
-                animator.SetBool(IsIdleHash, !isMoving);
-            }
+            locomotion.Apply(transform, animator, position, rotationY, moveSpeedThreshold, idleDelay);
 
             UpdateDash();
 
@@ -244,30 +229,13 @@ namespace Incheol.Controller
             if (dashing && !dashEffectPlayed)
             {
                 dashEffectPlayed = true;
-                PlayDashEffect();
+                DashEffect.Play(transform, dashEffectPositionOffset, dashEffectScale);
             }
 
             if (animator != null)
             {
                 animator.SetBool(IsDashHash, dashing && !isBackDash);
                 animator.SetBool(IsBackDashHash, dashing && isBackDash);
-            }
-        }
-
-        private void PlayDashEffect()
-        {
-            if (ObjectPoolManager.Instance == null)
-            {
-                return;
-            }
-
-            Vector3 effectPosition = transform.TransformPoint(dashEffectPositionOffset);
-            GameObject effectInstance = ObjectPoolManager.Instance.Get(AddressableAssetKey.Dash01.ToString(), effectPosition, transform.rotation);
-
-            // 풀에서 돌려받은 인스턴스는 프리팹 원본 크기로 초기화되어 있으므로, dashEffectScale은 그 위에 곱해지는 배율이다.
-            if (effectInstance != null && !Mathf.Approximately(dashEffectScale, 1f))
-            {
-                effectInstance.transform.localScale *= dashEffectScale;
             }
         }
 

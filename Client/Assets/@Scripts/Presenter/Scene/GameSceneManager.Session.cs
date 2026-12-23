@@ -147,11 +147,7 @@ namespace Incheol.Presenter.Scene
                 inventoryView?.SetPotionCooldown(0f);
 
                 SetLocalPlayerControlEnabled(false);
-                RemotePlayerManager.Instance?.ClearAll();
-                RemoteMonsterManager.Instance?.ClearAll();
-                RemoteChestManager.Instance?.ClearAll();
-                RemoteGateManager.Instance?.ClearAll();
-                monsterTargetView?.ClearTarget();
+                ClearRemoteEntities();
                 GameManager.Instance?.ShowLoadingBar();
             }
 
