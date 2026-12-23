@@ -1080,6 +1080,8 @@ MonoBehaviour:
   closeButton: {fileID: 1002473034270457510}
   goldDisplayName: "\uACE8\uB4DC"
   goldIcon: {fileID: 0}
+  rowRevealDuration: 0.3
+  rowRevealInterval: 0.12
 --- !u!114 &7666788338961916313
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5475,8 +5477,6 @@ MonoBehaviour:
   cooldownOverlay: {fileID: 4466696063958444335}
   cooldownLabel: {fileID: 7153055416998223214}
   dimOverlay: {fileID: 4082899781242506625}
-  lockRoot: {fileID: 5497505820292525811}
-  lockLevelLabel: {fileID: 5220010151519883777}
   highlightImage: {fileID: 8185198361322521030}
   enoughManaColor: {r: 0.55, g: 0.8, b: 1, a: 1}
   insufficientManaColor: {r: 1, g: 0.35, b: 0.35, a: 1}
@@ -12632,8 +12632,6 @@ MonoBehaviour:
   cooldownOverlay: {fileID: 7436746032197227879}
   cooldownLabel: {fileID: 5041361052221715872}
   dimOverlay: {fileID: 8241683751327022943}
-  lockRoot: {fileID: 1796181945185431111}
-  lockLevelLabel: {fileID: 6147348637666482729}
   highlightImage: {fileID: 5422006905442236333}
   enoughManaColor: {r: 0.55, g: 0.8, b: 1, a: 1}
   insufficientManaColor: {r: 1, g: 0.35, b: 0.35, a: 1}
