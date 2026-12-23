@@ -26,11 +26,11 @@ namespace Incheol.Modules
 
 
         /// <summary>
-        /// 스킬 등급이 오른 순간 재생하는 이펙트(기본안: 레벨업 이펙트를 그대로 쓴다). 전용 이펙트가 생기면 키만 바꾼다.
+        /// 스킬 등급이 오른 순간 재생하는 이펙트(금빛 별 링 + 효과음, 프리팹의 AudioSource가 이펙트와 함께 재생된다).
         /// </summary>
         public void PlaySkillGradeUpEffect(Transform _anchor)
         {
-            PlayEffect(AddressableAssetKey.LevelUp01, _anchor);
+            PlayEffect(AddressableAssetKey.GradeUpBurst, _anchor);
         }
 
 

@@ -20,6 +20,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0fffc917d1e4dd64bb8e413da3bf880a
+    m_Address: GradeUpBurst
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 13293aabd503676499084fde3bb72094
     m_Address: HpPotion01
     m_ReadOnly: 0

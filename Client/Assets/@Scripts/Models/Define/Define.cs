@@ -63,7 +63,10 @@ namespace Incheol.Models.Define
         SkillCastFire = 49,
 
         // 생성한 초승달 화염 궤적(Fire_Slash 스프라이트). 한손검 트윈 슬래시 시전 이펙트.
-        SkillSlashFireCrescent = 50
+        SkillSlashFireCrescent = 50,
+
+        // 생성한 스킬 승급 연출(GradeUp_Burst 스프라이트 + GradeUp 효과음). CharacterVfxManager.PlaySkillGradeUpEffect가 쓴다.
+        GradeUpBurst = 51
     }
 
     /// <summary>
