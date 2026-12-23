@@ -117,6 +117,11 @@ namespace Incheol.Modules
         public event Action<GamePlayerMpUpdatePacket> OnPlayerMpChanged;
 
         /// <summary>
+        /// 내 방어력이 바뀌었을 때(Game_PlayerDefenseUpdate, 본인에게만). 레벨업/장비 변경/패시브 습득 때 서버 계산값이 온다.
+        /// </summary>
+        public event Action<GamePlayerDefenseUpdatePacket> OnPlayerDefenseChanged;
+
+        /// <summary>
         /// 내가 보낸 스킬 사용 요청의 결과(Game_SkillResult, 본인에게만). 승인되면 쿨다운 값이, 거부되면 사유가 담겨 온다.
         /// </summary>
         public event Action<GameSkillResultPacket> OnSkillResultReceived;

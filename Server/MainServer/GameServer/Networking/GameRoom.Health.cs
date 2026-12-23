@@ -161,7 +161,7 @@ namespace GameServer.Networking
         // 레벨업 시 공격력/방어력/최대 체력/최대 마나를 새 레벨 기준으로 다시 계산하고 체력과 마나를 가득 채운다(PlayerCombatStats.ApplyLevelUp).
         // player.Level은 호출 전에 이미 새 레벨로 바뀌어 있다. 공격력/방어력은 서버 메모리의 PlayerInfo 값이라 이 호출이 끝나는 순간부터
         // 다음 몬스터 판정/피해 계산이 바로 새 값을 쓴다. 클라이언트에는 체력(Game_PlayerHpBroadcast, 주변 전체)과 마나(Game_PlayerMpUpdate, 본인만)를
-        // 보낸다 - 공격력/방어력은 클라이언트가 레벨(Game_ExpGainBroadcast)로 같은 공식(StatGrowth)을 계산해 표시한다.
+        // 보낸다 - 공격력은 클라이언트가 레벨(Game_ExpGainBroadcast)로 같은 공식(StatGrowth)을 계산해 표시하고, 방어력은 패시브 보정 때문에 본인에게 따로 알린다(Game_PlayerDefenseUpdate).
         private void ApplyLevelUp(PlayerInfo player, int previousLevel)
         {
             (int currentHp, int maxHp) = PlayerCombatStats.ApplyLevelUp(player);
@@ -176,6 +176,7 @@ namespace GameServer.Networking
             SendPlayerEffect(player.PlayerId, PlayerEffectType.LevelUp);
 
             SendManaUpdate(player, force: true);
+            SendDefenseUpdate(player);
         }
 
         // 사망 패널티: 현재 레벨에서 쌓인 경험치의 DeathExpPenaltyPercent%를 잃는다(소수점은 버림, 레벨은 내려가지 않음).

@@ -127,6 +127,7 @@ namespace Incheol.Presenter.Scene
                 GameServerConnectManager.Instance.OnPlayerHpChanged += HandlePlayerHpChanged;
                 GameServerConnectManager.Instance.OnPlayerRevived += HandlePlayerRevived;
                 GameServerConnectManager.Instance.OnPlayerMpChanged += HandlePlayerMpChanged;
+                GameServerConnectManager.Instance.OnPlayerDefenseChanged += HandlePlayerDefenseChanged;
                 GameServerConnectManager.Instance.OnUseItemResult += HandleUseItemResult;
                 GameServerConnectManager.Instance.OnPositionCorrected += HandlePositionCorrected;
                 GameServerConnectManager.Instance.OnServerError += HandleGameServerError;
@@ -166,6 +167,7 @@ namespace Incheol.Presenter.Scene
                 GameServerConnectManager.Instance.OnPlayerHpChanged -= HandlePlayerHpChanged;
                 GameServerConnectManager.Instance.OnPlayerRevived -= HandlePlayerRevived;
                 GameServerConnectManager.Instance.OnPlayerMpChanged -= HandlePlayerMpChanged;
+                GameServerConnectManager.Instance.OnPlayerDefenseChanged -= HandlePlayerDefenseChanged;
                 GameServerConnectManager.Instance.OnUseItemResult -= HandleUseItemResult;
                 GameServerConnectManager.Instance.OnPositionCorrected -= HandlePositionCorrected;
                 GameServerConnectManager.Instance.OnServerError -= HandleGameServerError;

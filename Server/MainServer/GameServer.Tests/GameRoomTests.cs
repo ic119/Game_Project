@@ -1,3 +1,5 @@
+using GameServer.Combat;
+using GameServer.Skills;
 using GameServer.Networking;
 using Shared.Networking;
 using Shared.Networking.Packets;
@@ -216,6 +218,76 @@ public class GameRoomTests : IDisposable
         S2CAttackAnimationBroadcast received = S2CAttackAnimationBroadcast.Decode(Assert.Single(nearby.BodiesOf(OpCode.Game_AttackAnimationBroadcast)));
         Assert.Equal(0, received.TargetType);
         Assert.Equal(0, received.TargetId);
+    }
+
+    private static PlayerInfo PassivePlayer(long id)
+    {
+        PlayerInfo player = Player(id);
+        player.Level = 10;
+        player.BaseStr = 10;
+        player.BaseAgi = 20;
+        player.BaseIntel = 10;
+        PlayerCombatStats.ApplyLevelUp(player);
+        return player;
+    }
+
+    [Fact]
+    public void RefreshPassiveStats_NotifiesOwnerOfDefenseAndMaxMp_AndViewersOfMaxHp()
+    {
+        var room = CreateRoom();
+        var owner = new FakeSender();
+        var other = new FakeSender();
+        PlayerInfo ownerInfo = PassivePlayer(1);
+        room.Join(ownerInfo, owner);
+        room.Join(PassivePlayer(2), other);
+        int defenseBefore = ownerInfo.Defense;
+        int maxMpBefore = ownerInfo.MaxMp;
+        int maxHpBefore = ownerInfo.MaxHp;
+
+        var book = new PlayerSkillBook();
+        book.Learn("passive_steel_skin", SkillGrade.Advanced, 10);  // 방어력 +50%, 최대 체력 +6%
+        book.Learn("passive_arcane_well", SkillGrade.Advanced, 10); // 최대 마나 +20%
+        room.RefreshPassiveStats(1, book);
+
+        Assert.True(ownerInfo.Defense > defenseBefore);
+        Assert.True(ownerInfo.MaxMp > maxMpBefore);
+        Assert.True(ownerInfo.MaxHp > maxHpBefore);
+
+        S2CPlayerDefenseUpdate defense = S2CPlayerDefenseUpdate.Decode(Assert.Single(owner.BodiesOf(OpCode.Game_PlayerDefenseUpdate)));
+        Assert.Equal(1, defense.PlayerId);
+        Assert.Equal(ownerInfo.Defense, defense.Defense);
+        Assert.Contains(OpCode.Game_PlayerMpUpdate, owner.OpCodes);
+        Assert.DoesNotContain(OpCode.Game_PlayerDefenseUpdate, other.OpCodes); // 방어력/마나는 본인에게만 알린다
+        Assert.DoesNotContain(OpCode.Game_PlayerMpUpdate, other.OpCodes);
+    }
+
+    [Fact]
+    public void RefreshPassiveStats_WithNoChange_SendsNothing()
+    {
+        var room = CreateRoom();
+        var owner = new FakeSender();
+        room.Join(PassivePlayer(1), owner);
+
+        room.RefreshPassiveStats(1, new PlayerSkillBook());
+
+        Assert.DoesNotContain(OpCode.Game_PlayerDefenseUpdate, owner.OpCodes);
+        Assert.DoesNotContain(OpCode.Game_PlayerMpUpdate, owner.OpCodes);
+    }
+
+    [Fact]
+    public void RegenerateMana_ScalesWithPassiveManaRegenPercent()
+    {
+        var room = CreateRoom();
+        PlayerInfo plain = ManaPlayer(1, 100, 0);
+        PlayerInfo boosted = ManaPlayer(2, 100, 0);
+        boosted.PassiveManaRegenPercent = 100f; // 회복 +100% = 2배
+        room.Join(plain, new FakeSender());
+        room.Join(boosted, new FakeSender());
+
+        room.RegenerateMana(2f); // 기본 2.5%/초 -> 5, 패시브 +100% -> 10
+
+        Assert.Equal(5, plain.CurrentMp);
+        Assert.Equal(10, boosted.CurrentMp);
     }
 
     private static PlayerInfo ManaPlayer(long id, int maxMp, int currentMp)

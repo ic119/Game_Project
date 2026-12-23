@@ -327,6 +327,14 @@ public class PlayerCharacterModel : MonoBehaviour
     }
 
     /// <summary>
+    /// GameServer가 계산한 방어력(패시브/장비/레벨 반영)을 표시값으로 반영한다. 클라이언트 자체 계산은 패시브 보정을 몰라 어긋난다.
+    /// </summary>
+    public void ApplyServerDefense(int defense)
+    {
+        combatStatComponent.ApplyServerDefense(defense);
+    }
+
+    /// <summary>
     /// GameServer가 계산한 체력을 반영한다(로컬/원격 공용). 피격 브로드캐스트(Game_DamageBroadcast/
     /// Game_MonsterAttackBroadcast)는 wasHit=true, 레벨업/부활은 false로 호출한다. 이 호출로 사망하거나
     /// 부활하면 사망/기상 애니메이션도 함께 전환한다.

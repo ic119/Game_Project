@@ -125,6 +125,10 @@ namespace Shared.Networking
         Game_SkillProgressNotify = 0x0238,
         Game_SkillGradeUpBroadcast = 0x0239,
 
+        // 서버가 계산한 본인의 방어력(패시브/장비/레벨 반영)을 본인에게만 알린다. 클라이언트는 패시브 보정을 몰라 자체 계산이 어긋나므로
+        // 레벨업/장비 변경/패시브 습득 때 이 값으로 표시를 맞춘다. 입장 직후는 Game_EnterAck의 Self.Defense가 같은 역할을 한다.
+        Game_PlayerDefenseUpdate = 0x023A,
+
         // 0x03XX = Dungeon
     }
 }

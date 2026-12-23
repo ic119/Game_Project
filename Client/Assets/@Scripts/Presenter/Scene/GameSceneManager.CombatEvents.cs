@@ -118,6 +118,21 @@ namespace Incheol.Presenter.Scene
         }
 
         /// <summary>
+        /// 서버가 알려 준 내 방어력(Game_PlayerDefenseUpdate)을 표시에 반영한다. 레벨업/장비 변경/패시브 습득 후 서버가 계산한 값이며,
+        /// 인벤토리가 열려 있으면 스탯 패널도 바로 갱신한다.
+        /// </summary>
+        private void HandlePlayerDefenseChanged(GamePlayerDefenseUpdatePacket packet)
+        {
+            if (!IsLocalPlayer(packet.PlayerId) || spawnedPlayerModel == null)
+            {
+                return;
+            }
+
+            spawnedPlayerModel.ApplyServerDefense(packet.Defense);
+            RefreshStatsPanel();
+        }
+
+        /// <summary>
         /// 팝업에서 부활 방식을 골랐을 때 서버에 요청한다. 부활 자체는 서버가 승인해 Game_PlayerRevived를 보낼 때 일어난다.
         /// </summary>
         private void HandleReviveSelected(bool inPlace)

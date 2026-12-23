@@ -318,6 +318,11 @@ namespace Incheol.Modules
                     pendingActions.Enqueue(() => OnPlayerMpChanged?.Invoke(mpChanged));
                     break;
 
+                case GameOpCode.Game_PlayerDefenseUpdate:
+                    var defenseChanged = GamePlayerDefenseUpdatePacket.Decode(body);
+                    pendingActions.Enqueue(() => OnPlayerDefenseChanged?.Invoke(defenseChanged));
+                    break;
+
                 case GameOpCode.Game_SkillResult:
                     var skillResult = GameSkillResultPacket.Decode(body);
                     pendingActions.Enqueue(() => OnSkillResultReceived?.Invoke(skillResult));

@@ -70,6 +70,9 @@ namespace Incheol.Presenter.Scene
 
                 // 마나도 체력과 같이 서버 값으로 맞춘다(최초 입장은 가득 찬 값, 재접속/맵 이동은 이어받은 값).
                 spawnedPlayerModel.ApplyServerMp(self.CurrentMp, self.MaxMp);
+
+                // 방어력도 서버 계산값(패시브 보정 포함)으로 맞춘다. 이후 변화는 Game_PlayerDefenseUpdate로 온다.
+                spawnedPlayerModel.ApplyServerDefense(self.Defense);
             }
             else
             {

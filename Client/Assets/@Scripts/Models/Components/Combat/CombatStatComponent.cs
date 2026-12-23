@@ -17,7 +17,11 @@ public class CombatStatComponent : MonoBehaviour
     private int equipmentDefenseBonus;
 
     public int AttackPower => baseAttackPower + equipmentAttackBonus;
-    public int Defense => baseDefense + equipmentDefenseBonus;
+    // 서버가 계산해 알려 준 내 방어력(패시브 보정 포함). 있으면 자체 계산보다 우선한다 - 클라이언트는 패시브 방어력 보정을 모른다.
+    // 원격 플레이어/몬스터 쪽 컴포넌트에는 쓰이지 않는다.
+    private int? serverDefense;
+
+    public int Defense => serverDefense ?? (baseDefense + equipmentDefenseBonus);
 
     // UserStats(str/agi/intel)와 레벨로부터 공격력/방어력을 계산해 반영한다.
     // str 1당 공격력 1, agi 2당 방어력 1로 잡은 임시 공식이며, 실제 밸런스 기획이 정해지면
@@ -50,5 +54,11 @@ public class CombatStatComponent : MonoBehaviour
     {
         equipmentAttackBonus = attackPower;
         equipmentDefenseBonus = defense;
+    }
+
+    // 서버가 계산한 방어력(Game_PlayerDefenseUpdate, 입장 응답의 Self.Defense)을 표시값으로 쓴다. 전투 판정은 서버가 하므로 표시 전용이다.
+    public void ApplyServerDefense(int defense)
+    {
+        serverDefense = defense;
     }
 }

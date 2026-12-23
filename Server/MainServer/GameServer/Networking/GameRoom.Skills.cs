@@ -264,6 +264,27 @@ namespace GameServer.Networking
             {
                 SendManaUpdate(player, force: true);
             }
+
+            SendDefenseUpdate(player);
+        }
+
+        // 서버가 계산한 본인의 방어력을 본인에게만 알린다. 클라이언트는 패시브 방어력 보정을 몰라 자체 계산이 어긋나므로 표시용으로 맞춰 준다.
+        // 레벨업, 장비 변경(TryUpdateCombatStats), 패시브 습득/승급(RefreshPassiveStats) 때 부른다. 입장 직후는 Game_EnterAck의 Self.Defense가 대신한다.
+        private void SendDefenseUpdate(PlayerInfo player)
+        {
+            int defense;
+            lock (player)
+            {
+                defense = player.Defense;
+            }
+
+            if (!_players.TryGetValue(player.PlayerId, out var entry) || !ReferenceEquals(entry.Info, player))
+            {
+                return;
+            }
+
+            var update = new S2CPlayerDefenseUpdate { PlayerId = player.PlayerId, Defense = defense };
+            entry.Session.Send(OpCode.Game_PlayerDefenseUpdate, update.Encode());
         }
 
         // 숙련 적립 결과를 알린다: 바뀐 노드의 진행도는 본인에게만(Game_SkillProgressNotify), 승급은 본인과 보고 있는 사람에게

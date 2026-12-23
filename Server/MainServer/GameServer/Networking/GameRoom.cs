@@ -187,6 +187,7 @@ namespace GameServer.Networking
             }
 
             PlayerCombatStats.ApplySnapshot(entry.Info, snapshot);
+            SendDefenseUpdate(entry.Info);
             return true;
         }
 
