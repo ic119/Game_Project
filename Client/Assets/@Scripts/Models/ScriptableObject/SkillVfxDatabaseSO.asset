@@ -1637,6 +1637,398 @@ MonoBehaviour:
       scale: 1
       referenceSize: 5.5
       yawOffset: 0
+  - skillId: wand_wind_blade
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 70
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5.8
+      yawOffset: 0
+  - skillId: wand_dual_wind_cut
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 70
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5.8
+      yawOffset: 0
+  - skillId: wand_air_piercer
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 70
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5.8
+      yawOffset: 0
+  - skillId: wand_gale_lash
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 70
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5.8
+      yawOffset: 0
+  - skillId: wand_stratos_cut
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 70
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5.8
+      yawOffset: 0
+  - skillId: wand_sylph_waltz
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 71
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5
+      yawOffset: 0
+  - skillId: wand_gust
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 71
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5
+      yawOffset: 0
+  - skillId: wand_fairy_veil
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 72
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 4.8
+      yawOffset: 0
+  - skillId: wand_wind_shear
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 72
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 4.8
+      yawOffset: 0
+  - skillId: wand_air_burst
+    showTelegraph: 1
+    attackLockSeconds: 1.5
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 73
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 4.7
+      yawOffset: 0
+  - skillId: wand_hurricane_impact
+    showTelegraph: 1
+    attackLockSeconds: 2
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 73
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 4.7
+      yawOffset: 0
+  - skillId: wand_tornado
+    showTelegraph: 1
+    attackLockSeconds: 1.5
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 74
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5.2
+      yawOffset: 0
+  - skillId: wand_storm_eye
+    showTelegraph: 1
+    attackLockSeconds: 1.5
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 74
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5.2
+      yawOffset: 0
+  - skillId: wand_great_tempest
+    showTelegraph: 1
+    attackLockSeconds: 2
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 74
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5.2
+      yawOffset: 0
   telegraphAreaColor: {r: 0.2, g: 0.65, b: 1, a: 0.22}
   telegraphFillColor: {r: 0.25, g: 0.7, b: 1, a: 0.45}
   telegraphEdgeColor: {r: 0.55, g: 0.9, b: 1, a: 0.95}
