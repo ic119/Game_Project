@@ -336,6 +336,50 @@ public class SkillCatalogTests
         Assert.Equal("spear_flurry", passive.Parent);
     }
 
+    // 불꽃 갈래 14개(기획서 "마법 갈래별 스킬"): id, 이름, 단계, 선행, 총 배율, 쿨다운, 마나, 최대 대상.
+    [Theory]
+    [InlineData("wand_fireball", "파이어볼", 1, "arcane_bolt", 2.5f, 5f, 8, 8)]
+    [InlineData("wand_flame_arrow", "플레임 애로우", 1, "arcane_bolt", 1.7f, 4f, 6, 1)]
+    [InlineData("wand_inferno_burst", "인페르노 버스트", 1, "arcane_bolt", 1.5f, 5f, 8, 5)]
+    [InlineData("wand_blazing_bloom", "블레이징 블룸", 2, "wand_fireball", 2.15f, 8f, 13, 8)]
+    [InlineData("wand_volcanic_shell", "볼케닉 셸", 2, "wand_inferno_burst", 3.4f, 10f, 16, 6)]
+    [InlineData("wand_firebird_swarm", "파이어버드 스웜", 2, "wand_flame_arrow", 2.55f, 8f, 13, 8)]
+    [InlineData("wand_flame_wave", "플레임 웨이브", 2, "wand_fireball", 2.15f, 8f, 13, 8)]
+    [InlineData("wand_magma_eruption", "마그마 이럽션", 3, "wand_blazing_bloom", 3.95f, 12f, 18, 6)]
+    [InlineData("wand_blaze_barrage", "블레이즈 배라지", 3, "wand_firebird_swarm", 5.1f, 11f, 16, 4)]
+    [InlineData("wand_hellfire_pillar", "헬파이어 필라", 3, "wand_volcanic_shell", 3.8f, 13f, 20, 6)]
+    [InlineData("wand_solar_flare", "솔라 플레어", 3, "wand_flame_wave", 3.85f, 13f, 20, 10)]
+    [InlineData("wand_meteor", "메테오 스트라이크", 4, "wand_magma_eruption", 6.3f, 22f, 27, 8)]
+    [InlineData("wand_firestorm", "파이어스톰", 4, "wand_hellfire_pillar", 7.2f, 22f, 27, 8)]
+    [InlineData("wand_phoenix_rising", "피닉스 라이징", 4, "wand_blaze_barrage", 8.0f, 20f, 25, 8)]
+    public void RealCatalog_FireBranchMatchesDesignTable(string id, string name, int tier, string parent, float totalMultiplier, float cooldown, int mana, int maxTargets)
+    {
+        Assert.True(SkillCatalog.TryGet(id, out SkillDefinition skill), id);
+        Assert.Equal(name, skill.Name);
+        Assert.Equal(SkillBranch.Fire, skill.BranchValue);
+        Assert.Equal(tier, skill.Tier);
+        Assert.Equal(parent, skill.Parent);
+        Assert.Equal(totalMultiplier, skill.TotalMultiplier, 2);
+        Assert.Equal(cooldown, skill.CooldownSeconds, 2);
+        Assert.Equal(mana, skill.ManaCost);
+        Assert.Equal(maxTargets, skill.MaxTargets);
+    }
+
+    [Fact]
+    public void RealCatalog_FireBranchHasFourteenActivesInTiers3_4_4_3_AndItsPassive()
+    {
+        List<SkillDefinition> actives = SkillCatalog.All()
+            .Where(s => s.KindValue == SkillKind.Active && s.BranchValue == SkillBranch.Fire)
+            .ToList();
+
+        Assert.Equal(14, actives.Count);
+        Assert.Equal(new[] { 3, 4, 4, 3 }, Enumerable.Range(1, 4).Select(t => actives.Count(s => s.Tier == t)).ToArray());
+        Assert.All(actives, s => Assert.Equal(SkillBuild.Magic, s.BuildValue));
+
+        Assert.True(SkillCatalog.TryGet("passive_flame_contract", out SkillDefinition passive));
+        Assert.Equal("wand_fireball", passive.Parent);
+    }
+
     // 마나 ÷ 쿨다운: T1/T2 1.6, T3 1.5, T4 1.25. 마나가 정수라서 목표값(비율 x 쿨다운)에서 0.5 이내면 맞는 것으로 본다.
     [Fact]
     public void RealCatalog_ManaPerCooldownFollowsTierRatio()

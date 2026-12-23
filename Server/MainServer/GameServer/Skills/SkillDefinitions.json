@@ -379,6 +379,86 @@
     "shape": "Circle", "radius": 4, "forwardOffset": 7,
     "damageMultiplier": 6.3, "hitDelaySeconds": 1.4
   },
+  {
+    "id": "wand_flame_arrow", "name": "플레임 애로우", "kind": "Active", "build": "Magic", "branch": "Fire", "tier": 1, "role": "Combo",
+    "parent": "arcane_bolt", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 6, "cooldownSeconds": 4, "castLockSeconds": 0.5,
+    "shape": "Line", "length": 6, "width": 0.8,
+    "damageMultiplier": 0.85, "hits": 2, "hitIntervalSeconds": 0.15, "hitDelaySeconds": 0.2, "maxTargets": 1
+  },
+  {
+    "id": "wand_inferno_burst", "name": "인페르노 버스트", "kind": "Active", "build": "Magic", "branch": "Fire", "tier": 1, "role": "Burst",
+    "parent": "arcane_bolt", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 8, "cooldownSeconds": 5, "castLockSeconds": 0.75,
+    "shape": "Circle", "radius": 1.5, "forwardOffset": 2.5,
+    "damageMultiplier": 1.5, "hitDelaySeconds": 0.6, "maxTargets": 5
+  },
+  {
+    "id": "wand_volcanic_shell", "name": "볼케닉 셸", "kind": "Active", "build": "Magic", "branch": "Fire", "tier": 2, "role": "Burst",
+    "parent": "wand_inferno_burst", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 16, "cooldownSeconds": 10, "castLockSeconds": 1.0,
+    "shape": "Circle", "radius": 2.2, "forwardOffset": 4,
+    "damageMultiplier": 3.4, "hitDelaySeconds": 0.9, "maxTargets": 6
+  },
+  {
+    "id": "wand_firebird_swarm", "name": "파이어버드 스웜", "kind": "Active", "build": "Magic", "branch": "Fire", "tier": 2, "role": "Pierce",
+    "parent": "wand_flame_arrow", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 13, "cooldownSeconds": 8, "castLockSeconds": 0.5,
+    "shape": "Line", "length": 7, "width": 1.2,
+    "damageMultiplier": 2.55, "hitDelaySeconds": 0.3
+  },
+  {
+    "id": "wand_flame_wave", "name": "플레임 웨이브", "kind": "Active", "build": "Magic", "branch": "Fire", "tier": 2, "role": "Area",
+    "parent": "wand_fireball", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 13, "cooldownSeconds": 8, "castLockSeconds": 0.5,
+    "shape": "Cone", "length": 4.5, "angle": 120,
+    "damageMultiplier": 2.15, "hitDelaySeconds": 0.25, "maxTargets": 8
+  },
+  {
+    "id": "wand_blaze_barrage", "name": "블레이즈 배라지", "kind": "Active", "build": "Magic", "branch": "Fire", "tier": 3, "role": "Combo",
+    "parent": "wand_firebird_swarm", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 16, "cooldownSeconds": 11, "castLockSeconds": 0.95,
+    "shape": "Circle", "radius": 1.6, "forwardOffset": 4,
+    "damageMultiplier": 1.7, "hits": 3, "hitIntervalSeconds": 0.3, "hitDelaySeconds": 0.2, "maxTargets": 4
+  },
+  {
+    "id": "wand_hellfire_pillar", "name": "헬파이어 필라", "kind": "Active", "build": "Magic", "branch": "Fire", "tier": 3, "role": "Channel",
+    "parent": "wand_volcanic_shell", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 20, "cooldownSeconds": 13, "castLockSeconds": 1.65,
+    "shape": "Circle", "radius": 1.8, "forwardOffset": 3,
+    "damageMultiplier": 0.95, "hits": 4, "hitIntervalSeconds": 0.4, "hitDelaySeconds": 0.3, "maxTargets": 6
+  },
+  {
+    "id": "wand_solar_flare", "name": "솔라 플레어", "kind": "Active", "build": "Magic", "branch": "Fire", "tier": 3, "role": "Area",
+    "parent": "wand_flame_wave", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 20, "cooldownSeconds": 13, "castLockSeconds": 0.7,
+    "shape": "Circle", "radius": 4, "forwardOffset": 0,
+    "damageMultiplier": 3.85, "hitDelaySeconds": 0.25, "maxTargets": 10
+  },
+  {
+    "id": "wand_firestorm", "name": "파이어스톰", "kind": "Active", "build": "Magic", "branch": "Fire", "tier": 4, "role": "Channel",
+    "parent": "wand_hellfire_pillar", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 27, "cooldownSeconds": 22, "castLockSeconds": 2.1,
+    "shape": "Circle", "radius": 3, "forwardOffset": 3,
+    "damageMultiplier": 1.2, "hits": 6, "hitIntervalSeconds": 0.35, "hitDelaySeconds": 0.3, "maxTargets": 8
+  },
+  {
+    "id": "wand_phoenix_rising", "name": "피닉스 라이징", "kind": "Active", "build": "Magic", "branch": "Fire", "tier": 4, "role": "Pierce",
+    "parent": "wand_blaze_barrage", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 25, "cooldownSeconds": 20, "castLockSeconds": 0.9,
+    "shape": "Line", "length": 9, "width": 2.4,
+    "damageMultiplier": 8.0, "hitDelaySeconds": 0.3
+  },
 
   {
     "id": "wand_frost_dagger", "name": "프로스트 대거", "kind": "Active", "build": "Magic", "branch": "Ice", "tier": 1, "role": "Poke",
