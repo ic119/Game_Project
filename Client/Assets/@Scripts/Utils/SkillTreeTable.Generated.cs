@@ -107,6 +107,20 @@ namespace Incheol.Utils
             new Node("wand_thunderstorm", "썬더스톰", "Active", "Magic", "Lightning", 4, "Channel", "wand_thunder_pillar", 3, 4, 22, 18f, 1.45f, 4, 8, "Circle", NoEffects),
             new Node("wand_stormlord_hammer", "스톰로드의 해머", "Active", "Magic", "Lightning", 4, "Focus", "wand_chain_lightning", 3, 4, 20, 16f, 9f, 1, 1, "Circle", NoEffects),
             new Node("wand_lightning_stream", "라이트닝 스트림", "Active", "Magic", "Lightning", 4, "Pierce", "wand_lightning", 3, 4, 25, 20f, 8f, 1, 8, "Line", NoEffects),
+            new Node("wand_shadow_bolt", "섀도 볼트", "Active", "Magic", "Dark", 1, "Poke", "arcane_bolt", 3, 4, 6, 4f, 2f, 1, 1, "Line", NoEffects),
+            new Node("wand_shadow_claw", "섀도 클로", "Active", "Magic", "Dark", 1, "Combo", "arcane_bolt", 3, 4, 6, 4f, 0.85f, 2, 3, "Cone", NoEffects),
+            new Node("wand_dark_ripple", "다크 리플", "Active", "Magic", "Dark", 1, "Area", "arcane_bolt", 3, 4, 8, 5f, 1.35f, 1, 6, "Circle", NoEffects),
+            new Node("wand_midnight_pulse", "미드나잇 펄스", "Active", "Magic", "Dark", 2, "Area", "wand_dark_ripple", 3, 4, 13, 8f, 2.15f, 1, 8, "Circle", NoEffects),
+            new Node("wand_soul_reap", "리퍼의 수확", "Active", "Magic", "Dark", 2, "Focus", "wand_shadow_bolt", 3, 4, 13, 8f, 3.8f, 1, 1, "Line", NoEffects),
+            new Node("wand_obsidian_spear", "옵시디언 스피어", "Active", "Magic", "Dark", 2, "Pierce", "wand_shadow_bolt", 3, 4, 13, 8f, 2.55f, 1, 8, "Line", NoEffects),
+            new Node("wand_cursed_orb", "커스드 오브", "Active", "Magic", "Dark", 2, "Burst", "wand_shadow_claw", 3, 4, 16, 10f, 3f, 1, 4, "Circle", NoEffects),
+            new Node("wand_shadow_fall", "섀도 폴", "Active", "Magic", "Dark", 3, "Burst", "wand_midnight_pulse", 3, 4, 18, 12f, 3.95f, 1, 6, "Circle", NoEffects),
+            new Node("wand_soul_rend", "소울 렌드", "Active", "Magic", "Dark", 3, "Combo", "wand_soul_reap", 3, 4, 16, 11f, 1.7f, 3, 2, "Line", NoEffects),
+            new Node("wand_blackout_veil", "블랙아웃 베일", "Active", "Magic", "Dark", 3, "Channel", "wand_cursed_orb", 3, 4, 21, 14f, 0.8f, 5, 8, "Circle", NoEffects),
+            new Node("wand_void_rift", "보이드 리프트", "Active", "Magic", "Dark", 3, "Focus", "wand_obsidian_spear", 3, 4, 20, 13f, 6.45f, 1, 2, "Circle", NoEffects),
+            new Node("wand_void_collapse", "보이드 콜랩스", "Active", "Magic", "Dark", 4, "Burst", "wand_shadow_fall", 3, 4, 30, 24f, 6.6f, 1, 10, "Circle", NoEffects),
+            new Node("wand_abyssal_tentacle", "어비설 텐타클", "Active", "Magic", "Dark", 4, "Channel", "wand_blackout_veil", 3, 4, 28, 22f, 1.85f, 6, 3, "Circle", NoEffects),
+            new Node("wand_soul_oblivion", "소울 오블리비언", "Active", "Magic", "Dark", 4, "Focus", "wand_soul_rend", 3, 4, 25, 20f, 11.25f, 1, 1, "Line", NoEffects),
             new Node("passive_battle_tempering", "배틀 템퍼링", "Passive", "Physical", "", 0, "", "knight_slash", 3, 0, 0, 0f, 0f, 1, 8, "", new[] { new Effect("MaxHp", "Character", 20f, 1), new Effect("AttackPower", "Character", 6f, 2), new Effect("Defense", "Character", 10f, 3) }),
             new Node("passive_steel_skin", "스틸 스킨", "Passive", "Physical", "", 0, "", "passive_battle_tempering", 3, 0, 0, 0f, 0f, 1, 8, "", new[] { new Effect("Defense", "Character", 50f, 1), new Effect("MaxHp", "Character", 6f, 2), new Effect("ManaRegen", "Character", 10f, 3) }),
             new Node("passive_blade_mastery", "블레이드 마스터리", "Passive", "Physical", "OneHanded", 0, "", "ohs_pierce", 3, 0, 0, 0f, 0f, 1, 8, "", new[] { new Effect("SkillCooldown", "Branch", -14f, 1), new Effect("SkillDamage", "Branch", 4f, 2), new Effect("AttackPower", "Character", 5f, 3) }),
@@ -118,6 +132,7 @@ namespace Incheol.Utils
             new Node("passive_frost_oath", "프로스트 오스", "Passive", "Magic", "Ice", 0, "", "wand_frost_dagger", 3, 0, 0, 0f, 0f, 1, 8, "", new[] { new Effect("SkillManaCost", "Branch", -25f, 1), new Effect("SkillDamage", "Branch", 5f, 2), new Effect("MaxMp", "Character", 8f, 3) }),
             new Node("passive_wind_blessing", "윈드 블레싱", "Passive", "Magic", "Wind", 0, "", "wand_wind_blade", 3, 0, 0, 0f, 0f, 1, 8, "", new[] { new Effect("SkillCooldown", "Branch", -14f, 1), new Effect("SkillDamage", "Branch", 4f, 2), new Effect("ManaRegen", "Character", 8f, 3) }),
             new Node("passive_thunder_contract", "썬더 컨트랙트", "Passive", "Magic", "Lightning", 0, "", "wand_spark_shot", 3, 0, 0, 0f, 0f, 1, 8, "", new[] { new Effect("SkillDamage", "Branch", 16f, 1), new Effect("SkillCooldown", "Branch", -5f, 2), new Effect("AttackPower", "Character", 5f, 3) }),
+            new Node("passive_abyss_contract", "어비스 컨트랙트", "Passive", "Magic", "Dark", 0, "", "wand_shadow_bolt", 3, 0, 0, 0f, 0f, 1, 8, "", new[] { new Effect("SkillDamage", "Branch", 16f, 1), new Effect("SkillCooldown", "Branch", -5f, 2), new Effect("MaxHp", "Character", 6f, 3) }),
         };
     }
 }

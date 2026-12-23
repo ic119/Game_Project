@@ -800,6 +800,119 @@
   },
 
   {
+    "id": "wand_shadow_bolt", "name": "섀도 볼트", "kind": "Active", "build": "Magic", "branch": "Dark", "tier": 1, "role": "Poke",
+    "parent": "arcane_bolt", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 6, "cooldownSeconds": 4, "castLockSeconds": 0.45,
+    "shape": "Line", "length": 5, "width": 0.9,
+    "damageMultiplier": 2.0, "hitDelaySeconds": 0.3, "maxTargets": 1
+  },
+  {
+    "id": "wand_shadow_claw", "name": "섀도 클로", "kind": "Active", "build": "Magic", "branch": "Dark", "tier": 1, "role": "Combo",
+    "parent": "arcane_bolt", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 6, "cooldownSeconds": 4, "castLockSeconds": 0.5,
+    "shape": "Cone", "length": 3.2, "angle": 70,
+    "damageMultiplier": 0.85, "hits": 2, "hitIntervalSeconds": 0.15, "hitDelaySeconds": 0.2, "maxTargets": 3
+  },
+  {
+    "id": "wand_dark_ripple", "name": "다크 리플", "kind": "Active", "build": "Magic", "branch": "Dark", "tier": 1, "role": "Area",
+    "parent": "arcane_bolt", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 8, "cooldownSeconds": 5, "castLockSeconds": 0.4,
+    "shape": "Circle", "radius": 2, "forwardOffset": 0,
+    "damageMultiplier": 1.35, "hitDelaySeconds": 0.25, "maxTargets": 6
+  },
+  {
+    "id": "wand_midnight_pulse", "name": "미드나잇 펄스", "kind": "Active", "build": "Magic", "branch": "Dark", "tier": 2, "role": "Area",
+    "parent": "wand_dark_ripple", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 13, "cooldownSeconds": 8, "castLockSeconds": 0.5,
+    "shape": "Circle", "radius": 2.6, "forwardOffset": 0,
+    "damageMultiplier": 2.15, "hitDelaySeconds": 0.25, "maxTargets": 8
+  },
+  {
+    "id": "wand_soul_reap", "name": "리퍼의 수확", "kind": "Active", "build": "Magic", "branch": "Dark", "tier": 2, "role": "Focus",
+    "parent": "wand_shadow_bolt", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 13, "cooldownSeconds": 8, "castLockSeconds": 0.7,
+    "shape": "Line", "length": 4, "width": 0.9,
+    "damageMultiplier": 3.8, "hitDelaySeconds": 0.5, "maxTargets": 1
+  },
+  {
+    "id": "wand_obsidian_spear", "name": "옵시디언 스피어", "kind": "Active", "build": "Magic", "branch": "Dark", "tier": 2, "role": "Pierce",
+    "parent": "wand_shadow_bolt", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 13, "cooldownSeconds": 8, "castLockSeconds": 0.5,
+    "shape": "Line", "length": 7, "width": 1,
+    "damageMultiplier": 2.55, "hitDelaySeconds": 0.3
+  },
+  {
+    "id": "wand_cursed_orb", "name": "커스드 오브", "kind": "Active", "build": "Magic", "branch": "Dark", "tier": 2, "role": "Burst",
+    "parent": "wand_shadow_claw", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 16, "cooldownSeconds": 10, "castLockSeconds": 0.95,
+    "shape": "Circle", "radius": 1.8, "forwardOffset": 4,
+    "damageMultiplier": 3.0, "hitDelaySeconds": 0.8, "maxTargets": 4
+  },
+  {
+    "id": "wand_shadow_fall", "name": "섀도 폴", "kind": "Active", "build": "Magic", "branch": "Dark", "tier": 3, "role": "Burst",
+    "parent": "wand_midnight_pulse", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 18, "cooldownSeconds": 12, "castLockSeconds": 1.15,
+    "shape": "Circle", "radius": 2.2, "forwardOffset": 4,
+    "damageMultiplier": 3.95, "hitDelaySeconds": 1.0, "maxTargets": 6
+  },
+  {
+    "id": "wand_soul_rend", "name": "소울 렌드", "kind": "Active", "build": "Magic", "branch": "Dark", "tier": 3, "role": "Combo",
+    "parent": "wand_soul_reap", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 16, "cooldownSeconds": 11, "castLockSeconds": 0.75,
+    "shape": "Line", "length": 5, "width": 0.9,
+    "damageMultiplier": 1.7, "hits": 3, "hitIntervalSeconds": 0.2, "hitDelaySeconds": 0.2, "maxTargets": 2
+  },
+  {
+    "id": "wand_blackout_veil", "name": "블랙아웃 베일", "kind": "Active", "build": "Magic", "branch": "Dark", "tier": 3, "role": "Channel",
+    "parent": "wand_cursed_orb", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 21, "cooldownSeconds": 14, "castLockSeconds": 1.85,
+    "shape": "Circle", "radius": 3, "forwardOffset": 0,
+    "damageMultiplier": 0.8, "hits": 5, "hitIntervalSeconds": 0.35, "hitDelaySeconds": 0.3
+  },
+  {
+    "id": "wand_void_rift", "name": "보이드 리프트", "kind": "Active", "build": "Magic", "branch": "Dark", "tier": 3, "role": "Focus",
+    "parent": "wand_obsidian_spear", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 20, "cooldownSeconds": 13, "castLockSeconds": 1.05,
+    "shape": "Circle", "radius": 1.2, "forwardOffset": 3,
+    "damageMultiplier": 6.45, "hitDelaySeconds": 0.9, "maxTargets": 2
+  },
+  {
+    "id": "wand_void_collapse", "name": "보이드 콜랩스", "kind": "Active", "build": "Magic", "branch": "Dark", "tier": 4, "role": "Burst",
+    "parent": "wand_shadow_fall", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 30, "cooldownSeconds": 24, "castLockSeconds": 1.35,
+    "shape": "Circle", "radius": 3.2, "forwardOffset": 5,
+    "damageMultiplier": 6.6, "hitDelaySeconds": 1.2, "maxTargets": 10
+  },
+  {
+    "id": "wand_abyssal_tentacle", "name": "어비설 텐타클", "kind": "Active", "build": "Magic", "branch": "Dark", "tier": 4, "role": "Channel",
+    "parent": "wand_blackout_veil", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 28, "cooldownSeconds": 22, "castLockSeconds": 2.3,
+    "shape": "Circle", "radius": 1.8, "forwardOffset": 3,
+    "damageMultiplier": 1.85, "hits": 6, "hitIntervalSeconds": 0.4, "hitDelaySeconds": 0.3, "maxTargets": 3
+  },
+  {
+    "id": "wand_soul_oblivion", "name": "소울 오블리비언", "kind": "Active", "build": "Magic", "branch": "Dark", "tier": 4, "role": "Focus",
+    "parent": "wand_soul_rend", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 25, "cooldownSeconds": 20, "castLockSeconds": 1.15,
+    "shape": "Line", "length": 5, "width": 1,
+    "damageMultiplier": 11.25, "hitDelaySeconds": 1.0, "maxTargets": 1
+  },
+
+  {
     "id": "passive_battle_tempering", "name": "배틀 템퍼링", "kind": "Passive", "build": "Physical",
     "parent": "knight_slash", "parentMinStep": 3, "progressEvent": "BuildHit",
     "effects": [
@@ -897,6 +1010,15 @@
       { "stat": "SkillDamage", "scope": "Branch", "percent": 16, "unlockGrade": "Beginner" },
       { "stat": "SkillCooldown", "scope": "Branch", "percent": -5, "unlockGrade": "Intermediate" },
       { "stat": "AttackPower", "scope": "Character", "percent": 5, "unlockGrade": "Advanced" }
+    ]
+  },
+  {
+    "id": "passive_abyss_contract", "name": "어비스 컨트랙트", "kind": "Passive", "build": "Magic", "branch": "Dark",
+    "parent": "wand_shadow_bolt", "parentMinStep": 3, "progressEvent": "BranchHit",
+    "effects": [
+      { "stat": "SkillDamage", "scope": "Branch", "percent": 16, "unlockGrade": "Beginner" },
+      { "stat": "SkillCooldown", "scope": "Branch", "percent": -5, "unlockGrade": "Intermediate" },
+      { "stat": "MaxHp", "scope": "Character", "percent": 6, "unlockGrade": "Advanced" }
     ]
   }
 ]

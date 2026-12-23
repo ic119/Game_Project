@@ -512,6 +512,61 @@ public class SkillCatalogTests
         Assert.Equal("wand_spark_shot", passive.Parent);
     }
 
+    // 어둠 갈래 14개(기획서 "마법 갈래별 스킬"): id, 이름, 단계, 선행, 총 배율, 쿨다운, 마나, 최대 대상.
+    [Theory]
+    [InlineData("wand_shadow_bolt", "섀도 볼트", 1, "arcane_bolt", 2.0f, 4f, 6, 1)]
+    [InlineData("wand_shadow_claw", "섀도 클로", 1, "arcane_bolt", 1.7f, 4f, 6, 3)]
+    [InlineData("wand_dark_ripple", "다크 리플", 1, "arcane_bolt", 1.35f, 5f, 8, 6)]
+    [InlineData("wand_midnight_pulse", "미드나잇 펄스", 2, "wand_dark_ripple", 2.15f, 8f, 13, 8)]
+    [InlineData("wand_soul_reap", "리퍼의 수확", 2, "wand_shadow_bolt", 3.8f, 8f, 13, 1)]
+    [InlineData("wand_obsidian_spear", "옵시디언 스피어", 2, "wand_shadow_bolt", 2.55f, 8f, 13, 8)]
+    [InlineData("wand_cursed_orb", "커스드 오브", 2, "wand_shadow_claw", 3.0f, 10f, 16, 4)]
+    [InlineData("wand_shadow_fall", "섀도 폴", 3, "wand_midnight_pulse", 3.95f, 12f, 18, 6)]
+    [InlineData("wand_soul_rend", "소울 렌드", 3, "wand_soul_reap", 5.1f, 11f, 16, 2)]
+    [InlineData("wand_blackout_veil", "블랙아웃 베일", 3, "wand_cursed_orb", 4.0f, 14f, 21, 8)]
+    [InlineData("wand_void_rift", "보이드 리프트", 3, "wand_obsidian_spear", 6.45f, 13f, 20, 2)]
+    [InlineData("wand_void_collapse", "보이드 콜랩스", 4, "wand_shadow_fall", 6.6f, 24f, 30, 10)]
+    [InlineData("wand_abyssal_tentacle", "어비설 텐타클", 4, "wand_blackout_veil", 11.1f, 22f, 28, 3)]
+    [InlineData("wand_soul_oblivion", "소울 오블리비언", 4, "wand_soul_rend", 11.25f, 20f, 25, 1)]
+    public void RealCatalog_DarkBranchMatchesDesignTable(string id, string name, int tier, string parent, float totalMultiplier, float cooldown, int mana, int maxTargets)
+    {
+        Assert.True(SkillCatalog.TryGet(id, out SkillDefinition skill), id);
+        Assert.Equal(name, skill.Name);
+        Assert.Equal(SkillBranch.Dark, skill.BranchValue);
+        Assert.Equal(tier, skill.Tier);
+        Assert.Equal(parent, skill.Parent);
+        Assert.Equal(totalMultiplier, skill.TotalMultiplier, 2);
+        Assert.Equal(cooldown, skill.CooldownSeconds, 2);
+        Assert.Equal(mana, skill.ManaCost);
+        Assert.Equal(maxTargets, skill.MaxTargets);
+    }
+
+    [Fact]
+    public void RealCatalog_DarkBranchHasFourteenActivesInTiers3_4_4_3_AndItsPassive()
+    {
+        List<SkillDefinition> actives = SkillCatalog.All()
+            .Where(s => s.KindValue == SkillKind.Active && s.BranchValue == SkillBranch.Dark)
+            .ToList();
+
+        Assert.Equal(14, actives.Count);
+        Assert.Equal(new[] { 3, 4, 4, 3 }, Enumerable.Range(1, 4).Select(t => actives.Count(s => s.Tier == t)).ToArray());
+        Assert.All(actives, s => Assert.Equal(SkillBuild.Magic, s.BuildValue));
+
+        Assert.True(SkillCatalog.TryGet("passive_abyss_contract", out SkillDefinition passive));
+        Assert.Equal("wand_shadow_bolt", passive.Parent);
+    }
+
+    // 8개 갈래 x 14개 = 액티브 112개, 패시브 12개, 루트 2개(기획서 "전체 규모").
+    [Fact]
+    public void RealCatalog_HasFullTreeSize_112Actives_12Passives_2Roots()
+    {
+        List<SkillDefinition> all = SkillCatalog.All().ToList();
+
+        Assert.Equal(112, all.Count(s => s.KindValue == SkillKind.Active));
+        Assert.Equal(12, all.Count(s => s.KindValue == SkillKind.Passive));
+        Assert.Equal(2, all.Count(s => s.KindValue == SkillKind.Basic));
+    }
+
     // 마나 ÷ 쿨다운: T1/T2 1.6, T3 1.5, T4 1.25. 마나가 정수라서 목표값(비율 x 쿨다운)에서 0.5 이내면 맞는 것으로 본다.
     [Fact]
     public void RealCatalog_ManaPerCooldownFollowsTierRatio()

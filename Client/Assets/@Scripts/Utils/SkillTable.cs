@@ -211,6 +211,22 @@ namespace Incheol.Utils
             new Entry(4, 0, "wand_stormlord_hammer", "스톰로드의 해머", 0, 20, 16f, 1.15f, 5, Circle(1f, 6f, 1f), "wand_lightning"),
             new Entry(4, 0, "wand_lightning_stream", "라이트닝 스트림", 0, 25, 20f, 0.9f, 6, Line(10f, 2f, 0.3f), "wand_fireball"),
 
+            // 어둠 갈래 신규 14개(스킬 트리 노드, 슬롯/해금 레벨 없음 = 0). 이펙트는 전용 이펙트가 생길 때까지 같은 범위 형태의 기존 스킬 것을 쓴다(vfxFallbackId).
+            new Entry(4, 0, "wand_shadow_bolt", "섀도 볼트", 0, 6, 4f, 0.45f, 1, Line(5f, 0.9f, 0.3f), "wand_fireball"),
+            new Entry(4, 0, "wand_shadow_claw", "섀도 클로", 0, 6, 4f, 0.5f, 1, Cone(3.2f, 70f, 0.2f, hits: 2, hitInterval: 0.15f), "ths_smash"),
+            new Entry(4, 0, "wand_dark_ripple", "다크 리플", 0, 8, 5f, 0.4f, 4, Circle(2f, 0f, 0.25f), "wand_frost_nova"),
+            new Entry(4, 0, "wand_midnight_pulse", "미드나잇 펄스", 0, 13, 8f, 0.5f, 4, Circle(2.6f, 0f, 0.25f), "wand_frost_nova"),
+            new Entry(4, 0, "wand_soul_reap", "리퍼의 수확", 0, 13, 8f, 0.7f, 1, Line(4f, 0.9f, 0.5f), "wand_fireball"),
+            new Entry(4, 0, "wand_obsidian_spear", "옵시디언 스피어", 0, 13, 8f, 0.5f, 1, Line(7f, 1f, 0.3f), "wand_fireball"),
+            new Entry(4, 0, "wand_cursed_orb", "커스드 오브", 0, 16, 10f, 0.95f, 5, Circle(1.8f, 4f, 0.8f), "wand_lightning"),
+            new Entry(4, 0, "wand_shadow_fall", "섀도 폴", 0, 18, 12f, 1.15f, 5, Circle(2.2f, 4f, 1f), "wand_lightning"),
+            new Entry(4, 0, "wand_soul_rend", "소울 렌드", 0, 16, 11f, 0.75f, 1, Line(5f, 0.9f, 0.2f, hits: 3, hitInterval: 0.2f), "wand_fireball"),
+            new Entry(4, 0, "wand_blackout_veil", "블랙아웃 베일", 0, 21, 14f, 1.85f, 4, Circle(3f, 0f, 0.3f, hits: 5, hitInterval: 0.35f), "wand_frost_nova"),
+            new Entry(4, 0, "wand_void_rift", "보이드 리프트", 0, 20, 13f, 1.05f, 5, Circle(1.2f, 3f, 0.9f), "wand_lightning"),
+            new Entry(4, 0, "wand_void_collapse", "보이드 콜랩스", 0, 30, 24f, 1.35f, 5, Circle(3.2f, 5f, 1.2f), "wand_meteor"),
+            new Entry(4, 0, "wand_abyssal_tentacle", "어비설 텐타클", 0, 28, 22f, 2.3f, 5, Circle(1.8f, 3f, 0.3f, hits: 6, hitInterval: 0.4f), "wand_lightning"),
+            new Entry(4, 0, "wand_soul_oblivion", "소울 오블리비언", 0, 25, 20f, 1.15f, 1, Line(5f, 1f, 1f), "wand_fireball"),
+
             // 창.
             new Entry(5, 1, "spear_flurry", "랜서 플러리", 3, 8, 5f, 0.6f, 1, Line(3.5f, 1f, 0.25f, hits: 3, hitInterval: 0.1f)),
             new Entry(5, 2, "spear_charge", "크루세이더 차지", 6, 13, 8f, 0.7f, 4, Line(5f, 1.2f, 0.25f)),
