@@ -1021,6 +1021,286 @@ MonoBehaviour:
       scale: 1
       referenceSize: 5.1
       yawOffset: 0
+  - skillId: spear_quick_jab
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 60
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5
+      yawOffset: 0
+  - skillId: spear_viper_sting
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 60
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5
+      yawOffset: 0
+  - skillId: spear_trident_fang
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 60
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5
+      yawOffset: 0
+  - skillId: spear_constellation_lance
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 61
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 7.8
+      yawOffset: 0
+  - skillId: spear_holy_lance
+    showTelegraph: 1
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 61
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 7.8
+      yawOffset: 0
+  - skillId: spear_sky_piercer
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 62
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 8.4
+      yawOffset: 0
+  - skillId: spear_wyvern_dive
+    showTelegraph: 1
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 62
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 8.4
+      yawOffset: 0
+  - skillId: spear_shaft_bash
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 63
+      offset: {x: 0, y: 1.1, z: 0}
+      scale: 1
+      referenceSize: 5.1
+      yawOffset: 0
+  - skillId: spear_phalanx_wall
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 63
+      offset: {x: 0, y: 1.4, z: 0}
+      scale: 1
+      referenceSize: 5.1
+      yawOffset: 0
+  - skillId: spear_rain
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 64
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 7
+      yawOffset: 0
   telegraphAreaColor: {r: 0.2, g: 0.65, b: 1, a: 0.22}
   telegraphFillColor: {r: 0.25, g: 0.7, b: 1, a: 0.45}
   telegraphEdgeColor: {r: 0.55, g: 0.9, b: 1, a: 0.95}

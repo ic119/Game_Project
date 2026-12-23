@@ -234,16 +234,16 @@ namespace Incheol.Utils
             new Entry(5, "spear_ascension", "드래곤 어센트", 25, 20f, 0.8f, 6, Line(7f, 2f, 0.45f)),
 
             // 창 신규 10개(스킬 트리 노드). 이펙트는 전용 이펙트가 생길 때까지 기존 창 스킬 것을 쓴다(vfxFallbackId).
-            new Entry(5, "spear_quick_jab", "퀵 재브", 6, 3.5f, 0.45f, 1, Line(4f, 0.9f, 0.3f), "spear_flurry"),
-            new Entry(5, "spear_shaft_bash", "섀프트 배시", 8, 5f, 0.4f, 1, Line(2.4f, 2.2f, 0.25f), "spear_charge"),
-            new Entry(5, "spear_viper_sting", "바이퍼 스팅", 11, 7f, 0.55f, 1, Line(6f, 0.8f, 0.25f), "spear_throw"),
-            new Entry(5, "spear_trident_fang", "트라이던트 팽", 13, 8f, 0.55f, 1, Line(4.5f, 1.8f, 0.2f, hits: 2, hitInterval: 0.2f), "spear_flurry"),
-            new Entry(5, "spear_sky_piercer", "스카이피어서", 14, 9f, 0.5f, 4, Line(9f, 0.8f, 0.3f), "spear_throw"),
-            new Entry(5, "spear_wyvern_dive", "와이번 다이브", 18, 12f, 1.15f, 5, Line(5f, 1.6f, 1f), "spear_ascension"),
-            new Entry(5, "spear_constellation_lance", "컨스텔레이션 랜스", 18, 12f, 0.75f, 1, Line(8f, 0.8f, 0.2f, hits: 3, hitInterval: 0.2f), "spear_flurry"),
-            new Entry(5, "spear_phalanx_wall", "팔랑크스 월", 20, 13f, 0.7f, 4, Line(3.5f, 4f, 0.25f), "spear_charge"),
-            new Entry(5, "spear_rain", "스피어 레인", 25, 20f, 1.55f, 6, Line(7f, 2.6f, 0.35f, hits: 5, hitInterval: 0.3f), "spear_ascension"),
-            new Entry(5, "spear_holy_lance", "홀리 랜스", 25, 20f, 1.15f, 5, Line(10f, 0.8f, 1f), "spear_throw"),
+            new Entry(5, "spear_quick_jab", "퀵 재브", 6, 3.5f, 0.45f, 1, Line(4f, 0.9f, 0.3f)),
+            new Entry(5, "spear_shaft_bash", "섀프트 배시", 8, 5f, 0.4f, 1, Line(2.4f, 2.2f, 0.25f)),
+            new Entry(5, "spear_viper_sting", "바이퍼 스팅", 11, 7f, 0.55f, 1, Line(6f, 0.8f, 0.25f)),
+            new Entry(5, "spear_trident_fang", "트라이던트 팽", 13, 8f, 0.55f, 1, Line(4.5f, 1.8f, 0.2f, hits: 2, hitInterval: 0.2f)),
+            new Entry(5, "spear_sky_piercer", "스카이피어서", 14, 9f, 0.5f, 4, Line(9f, 0.8f, 0.3f)),
+            new Entry(5, "spear_wyvern_dive", "와이번 다이브", 18, 12f, 1.15f, 5, Line(5f, 1.6f, 1f)),
+            new Entry(5, "spear_constellation_lance", "컨스텔레이션 랜스", 18, 12f, 0.75f, 1, Line(8f, 0.8f, 0.2f, hits: 3, hitInterval: 0.2f)),
+            new Entry(5, "spear_phalanx_wall", "팔랑크스 월", 20, 13f, 0.7f, 4, Line(3.5f, 4f, 0.25f)),
+            new Entry(5, "spear_rain", "스피어 레인", 25, 20f, 1.55f, 6, Line(7f, 2.6f, 0.35f, hits: 5, hitInterval: 0.3f)),
+            new Entry(5, "spear_holy_lance", "홀리 랜스", 25, 20f, 1.15f, 5, Line(10f, 0.8f, 1f)),
         };
 
         public static System.Collections.Generic.IReadOnlyList<Entry> All => Entries;

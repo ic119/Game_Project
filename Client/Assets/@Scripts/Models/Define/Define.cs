@@ -78,7 +78,14 @@ namespace Incheol.Models.Define
         OhsMoonWave = 56,
         OhsHolyBeam = 57,
         OhsPetalStorm = 58,
-        OhsThrust = 59
+        OhsThrust = 59,
+
+        // 창 갈래 전용 이펙트(생성 스프라이트). Fang/Holy/Sky/Rain은 바닥에 눕는 이펙트, Wall은 세워서 카메라를 보는 이펙트.
+        SpearFang = 60,
+        SpearHoly = 61,
+        SpearSky = 62,
+        SpearWall = 63,
+        SpearRain = 64
     }
 
     /// <summary>
