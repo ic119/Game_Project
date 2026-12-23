@@ -489,6 +489,286 @@ MonoBehaviour:
       scale: 1
       referenceSize: 0
       yawOffset: 0
+  - skillId: ths_earth_shock
+    showTelegraph: 1
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 52
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5.1
+      yawOffset: 0
+  - skillId: ths_rock_crusher
+    showTelegraph: 1
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 52
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5.1
+      yawOffset: 0
+  - skillId: ths_gravity_seal
+    showTelegraph: 1
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 52
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5.1
+      yawOffset: 0
+  - skillId: ths_mountain_press
+    showTelegraph: 1
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 52
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5.1
+      yawOffset: 0
+  - skillId: ths_cataclysm
+    showTelegraph: 1
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 52
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5.1
+      yawOffset: 0
+  - skillId: ths_ground_roar
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 53
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 7
+      yawOffset: 0
+  - skillId: ths_judgment_guillotine
+    showTelegraph: 1
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 53
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 7
+      yawOffset: 0
+  - skillId: ths_iron_vortex
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 54
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 5
+      yawOffset: 0
+  - skillId: ths_howling_sweep
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 55
+      offset: {x: 0, y: 1, z: 1.1}
+      scale: 0.9
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+  - skillId: ths_double_crush
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 55
+      offset: {x: 0, y: 1, z: 1.1}
+      scale: 0.9
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
   telegraphAreaColor: {r: 0.2, g: 0.65, b: 1, a: 0.22}
   telegraphFillColor: {r: 0.25, g: 0.7, b: 1, a: 0.45}
   telegraphEdgeColor: {r: 0.55, g: 0.9, b: 1, a: 0.95}

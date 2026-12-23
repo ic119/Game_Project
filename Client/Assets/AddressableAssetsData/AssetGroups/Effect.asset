@@ -75,6 +75,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5ad9c0ffa803ac541aa58eb6d68ebdb1
+    m_Address: ThsShockwaveRing
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 5b7bf217d69bf3643b31e1d38059485a
     m_Address: TwoHandedAttack01
     m_ReadOnly: 0
@@ -130,6 +135,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a476074dc55385f4f8541682e94953ab
+    m_Address: ThsSteelArc
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a68ee70fb5a5bbe4b81e17b8e3b0592d
     m_Address: SkillMagicCircle
     m_ReadOnly: 0
@@ -142,6 +152,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: bac16ef29dba2f444ac57a90ff1c1d96
     m_Address: SpearHit01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bc3a05730c5d5914eb00e9f885b8bbf5
+    m_Address: ThsShockwaveLine
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -192,6 +207,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e8ff3ea4de61f444bbf4db7fa92ce4f3
     m_Address: OneHandedAttack01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eb84fe6d6fd1bf5479c462e3f0c17b99
+    m_Address: ThsVortex
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

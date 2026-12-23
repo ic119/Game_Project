@@ -133,16 +133,16 @@ namespace Incheol.Utils
             new Entry(2, "ths_fury_strike", "버서커 레이지", 27, 22f, 1.05f, 6, Circle(4f, 3f, 1.0f)),
 
             // 양손검 신규 10개(스킬 트리 노드). 이펙트는 전용 이펙트가 생길 때까지 같은 범위 형태의 기존 양손검 스킬 것을 쓴다(vfxFallbackId).
-            new Entry(2, "ths_earth_shock", "어스 쇼크", 9, 5.5f, 0.75f, 5, Circle(1.4f, 1.8f, 0.6f), "ths_fury_strike"),
-            new Entry(2, "ths_howling_sweep", "하울링 스윕", 7, 4.5f, 0.4f, 1, Cone(2.6f, 140f, 0.25f), "ths_smash"),
-            new Entry(2, "ths_rock_crusher", "락 크러셔", 14, 9f, 0.85f, 5, Circle(1.8f, 2f, 0.7f), "ths_fury_strike"),
-            new Entry(2, "ths_gravity_seal", "그래비티 시일", 16, 10f, 0.95f, 5, Circle(2.4f, 3f, 0.8f), "ths_fury_strike"),
-            new Entry(2, "ths_double_crush", "더블 크러시", 13, 8f, 0.65f, 1, Cone(3f, 80f, 0.2f, hits: 2, hitInterval: 0.3f), "ths_smash"),
-            new Entry(2, "ths_ground_roar", "그라운드 로어", 20, 13f, 0.7f, 6, Line(7f, 2f, 0.3f), "ths_earth_cleave"),
-            new Entry(2, "ths_iron_vortex", "아이언 보텍스", 21, 14f, 1.5f, 4, Circle(2.8f, 0f, 0.3f, hits: 4, hitInterval: 0.35f), "ths_great_spin"),
-            new Entry(2, "ths_mountain_press", "마운틴 프레스", 18, 12f, 1.05f, 5, Circle(1.2f, 2f, 0.9f), "ths_fury_strike"),
-            new Entry(2, "ths_judgment_guillotine", "저지먼트 기요틴", 28, 22f, 1.2f, 6, Line(3.2f, 0.9f, 0.9f), "ths_earth_cleave"),
-            new Entry(2, "ths_cataclysm", "카타클리즘", 30, 24f, 1.35f, 4, Circle(5f, 0f, 1.2f), "ths_great_spin"),
+            new Entry(2, "ths_earth_shock", "어스 쇼크", 9, 5.5f, 0.75f, 5, Circle(1.4f, 1.8f, 0.6f)),
+            new Entry(2, "ths_howling_sweep", "하울링 스윕", 7, 4.5f, 0.4f, 1, Cone(2.6f, 140f, 0.25f)),
+            new Entry(2, "ths_rock_crusher", "락 크러셔", 14, 9f, 0.85f, 5, Circle(1.8f, 2f, 0.7f)),
+            new Entry(2, "ths_gravity_seal", "그래비티 시일", 16, 10f, 0.95f, 5, Circle(2.4f, 3f, 0.8f)),
+            new Entry(2, "ths_double_crush", "더블 크러시", 13, 8f, 0.65f, 1, Cone(3f, 80f, 0.2f, hits: 2, hitInterval: 0.3f)),
+            new Entry(2, "ths_ground_roar", "그라운드 로어", 20, 13f, 0.7f, 6, Line(7f, 2f, 0.3f)),
+            new Entry(2, "ths_iron_vortex", "아이언 보텍스", 21, 14f, 1.5f, 4, Circle(2.8f, 0f, 0.3f, hits: 4, hitInterval: 0.35f)),
+            new Entry(2, "ths_mountain_press", "마운틴 프레스", 18, 12f, 1.05f, 5, Circle(1.2f, 2f, 0.9f)),
+            new Entry(2, "ths_judgment_guillotine", "저지먼트 기요틴", 28, 22f, 1.2f, 6, Line(3.2f, 0.9f, 0.9f)),
+            new Entry(2, "ths_cataclysm", "카타클리즘", 30, 24f, 1.35f, 4, Circle(5f, 0f, 1.2f)),
 
             // 완드. 메테오 스트라이크만 전용 긴 시전 상태(MeteorCast, SkillIndex 7)를 쓴다.
             // 아래 5개는 스킬 트리 전환 때 기존 노드로 추가된 것이다(블레이징 블룸, 마그마 이럽션, 프로스트 대거, 스태틱 필드, 썬더 클랩). 이펙트는 기존 완드 스킬 것을 쓴다.

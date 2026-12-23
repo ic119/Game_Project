@@ -66,7 +66,13 @@ namespace Incheol.Models.Define
         SkillSlashFireCrescent = 50,
 
         // 생성한 스킬 승급 연출(GradeUp_Burst 스프라이트 + GradeUp 효과음). CharacterVfxManager.PlaySkillGradeUpEffect가 쓴다.
-        GradeUpBurst = 51
+        GradeUpBurst = 51,
+
+        // 양손검 갈래 전용 이펙트(생성 스프라이트). Ring/Line은 바닥에 눕는 충격파, Vortex는 바닥의 소용돌이, SteelArc는 시전자 곁의 강철 호.
+        ThsShockwaveRing = 52,
+        ThsShockwaveLine = 53,
+        ThsVortex = 54,
+        ThsSteelArc = 55
     }
 
     /// <summary>
