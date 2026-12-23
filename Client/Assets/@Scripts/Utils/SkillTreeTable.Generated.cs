@@ -79,6 +79,20 @@ namespace Incheol.Utils
             new Node("wand_blizzard", "블리자드", "Active", "Magic", "Ice", 4, "Channel", "wand_eternal_pillar", 3, 4, 30, 24f, 1.3f, 6, 10, "Circle", NoEffects),
             new Node("wand_absolute_zero", "앱솔루트 제로", "Active", "Magic", "Ice", 4, "Burst", "wand_frostorm", 3, 4, 30, 24f, 6.6f, 1, 12, "Circle", NoEffects),
             new Node("wand_frost_dragon_breath", "프로스트 드래곤 브레스", "Active", "Magic", "Ice", 4, "Pierce", "wand_glacial_barrage", 3, 4, 25, 20f, 8f, 1, 8, "Line", NoEffects),
+            new Node("wand_wind_blade", "윈드 블레이드", "Active", "Magic", "Wind", 1, "Poke", "arcane_bolt", 3, 4, 6, 3.5f, 1.75f, 1, 1, "Line", NoEffects),
+            new Node("wand_dual_wind_cut", "듀얼 윈드 컷", "Active", "Magic", "Wind", 1, "Combo", "arcane_bolt", 3, 4, 6, 4f, 0.85f, 2, 3, "Line", NoEffects),
+            new Node("wand_sylph_waltz", "실프의 왈츠", "Active", "Magic", "Wind", 1, "Area", "arcane_bolt", 3, 4, 6, 4f, 1.1f, 1, 6, "Circle", NoEffects),
+            new Node("wand_gust", "가스트", "Active", "Magic", "Wind", 2, "Area", "wand_sylph_waltz", 3, 4, 11, 7f, 1.9f, 1, 8, "Circle", NoEffects),
+            new Node("wand_air_piercer", "에어 피어서", "Active", "Magic", "Wind", 2, "Pierce", "wand_wind_blade", 3, 4, 10, 6f, 1.9f, 1, 8, "Line", NoEffects),
+            new Node("wand_fairy_veil", "페어리 베일", "Active", "Magic", "Wind", 2, "Combo", "wand_dual_wind_cut", 3, 4, 11, 7f, 1.45f, 2, 8, "Cone", NoEffects),
+            new Node("wand_air_burst", "에어 버스트", "Active", "Magic", "Wind", 2, "Burst", "wand_sylph_waltz", 3, 4, 14, 9f, 2.7f, 1, 6, "Circle", NoEffects),
+            new Node("wand_tornado", "토네이도", "Active", "Magic", "Wind", 3, "Channel", "wand_fairy_veil", 3, 4, 20, 13f, 0.75f, 5, 8, "Circle", NoEffects),
+            new Node("wand_storm_eye", "스톰 아이", "Active", "Magic", "Wind", 3, "Burst", "wand_air_piercer", 3, 4, 18, 12f, 3.95f, 1, 6, "Circle", NoEffects),
+            new Node("wand_gale_lash", "게일 래시", "Active", "Magic", "Wind", 3, "Combo", "wand_air_piercer", 3, 4, 16, 11f, 1.7f, 3, 3, "Line", NoEffects),
+            new Node("wand_wind_shear", "윈드 시어", "Active", "Magic", "Wind", 3, "Area", "wand_gust", 3, 4, 18, 12f, 3.55f, 1, 10, "Cone", NoEffects),
+            new Node("wand_great_tempest", "그레이트 템페스트", "Active", "Magic", "Wind", 4, "Channel", "wand_tornado", 3, 4, 30, 24f, 1.3f, 6, 10, "Circle", NoEffects),
+            new Node("wand_stratos_cut", "스트라토스 컷", "Active", "Magic", "Wind", 4, "Pierce", "wand_gale_lash", 3, 4, 25, 20f, 8f, 1, 8, "Line", NoEffects),
+            new Node("wand_hurricane_impact", "허리케인 임팩트", "Active", "Magic", "Wind", 4, "Burst", "wand_storm_eye", 3, 4, 30, 24f, 6.6f, 1, 10, "Circle", NoEffects),
             new Node("wand_static_field", "스태틱 필드", "Active", "Magic", "Lightning", 1, "Area", "arcane_bolt", 3, 4, 8, 5f, 1.35f, 1, 6, "Circle", NoEffects),
             new Node("wand_thunder_clap", "썬더 클랩", "Active", "Magic", "Lightning", 2, "Burst", "wand_static_field", 3, 4, 14, 9f, 2.7f, 1, 5, "Circle", NoEffects),
             new Node("wand_lightning", "디바인 라이트닝", "Active", "Magic", "Lightning", 3, "Burst", "wand_thunder_clap", 3, 4, 18, 12f, 3.6f, 1, 8, "Circle", NoEffects),
@@ -91,6 +105,7 @@ namespace Incheol.Utils
             new Node("passive_moonlight_meditation", "문라이트 메디테이션", "Passive", "Magic", "", 0, "", "passive_arcane_well", 3, 0, 0, 0f, 0f, 1, 8, "", new[] { new Effect("ManaRegen", "Character", 30f, 1), new Effect("MaxMp", "Character", 6f, 2), new Effect("SkillManaCost", "Build", -6f, 3) }),
             new Node("passive_flame_contract", "플레임 컨트랙트", "Passive", "Magic", "Fire", 0, "", "wand_fireball", 3, 0, 0, 0f, 0f, 1, 8, "", new[] { new Effect("SkillDamage", "Branch", 16f, 1), new Effect("SkillManaCost", "Branch", -6f, 2), new Effect("AttackPower", "Character", 5f, 3) }),
             new Node("passive_frost_oath", "프로스트 오스", "Passive", "Magic", "Ice", 0, "", "wand_frost_dagger", 3, 0, 0, 0f, 0f, 1, 8, "", new[] { new Effect("SkillManaCost", "Branch", -25f, 1), new Effect("SkillDamage", "Branch", 5f, 2), new Effect("MaxMp", "Character", 8f, 3) }),
+            new Node("passive_wind_blessing", "윈드 블레싱", "Passive", "Magic", "Wind", 0, "", "wand_wind_blade", 3, 0, 0, 0f, 0f, 1, 8, "", new[] { new Effect("SkillCooldown", "Branch", -14f, 1), new Effect("SkillDamage", "Branch", 4f, 2), new Effect("ManaRegen", "Character", 8f, 3) }),
         };
     }
 }

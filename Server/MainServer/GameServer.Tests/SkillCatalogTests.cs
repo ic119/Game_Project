@@ -424,6 +424,50 @@ public class SkillCatalogTests
         Assert.Equal("wand_frost_dagger", passive.Parent);
     }
 
+    // 바람 갈래 14개(기획서 "마법 갈래별 스킬"): id, 이름, 단계, 선행, 총 배율, 쿨다운, 마나, 최대 대상.
+    [Theory]
+    [InlineData("wand_wind_blade", "윈드 블레이드", 1, "arcane_bolt", 1.75f, 3.5f, 6, 1)]
+    [InlineData("wand_dual_wind_cut", "듀얼 윈드 컷", 1, "arcane_bolt", 1.7f, 4f, 6, 3)]
+    [InlineData("wand_sylph_waltz", "실프의 왈츠", 1, "arcane_bolt", 1.1f, 4f, 6, 6)]
+    [InlineData("wand_gust", "가스트", 2, "wand_sylph_waltz", 1.9f, 7f, 11, 8)]
+    [InlineData("wand_air_piercer", "에어 피어서", 2, "wand_wind_blade", 1.9f, 6f, 10, 8)]
+    [InlineData("wand_fairy_veil", "페어리 베일", 2, "wand_dual_wind_cut", 2.9f, 7f, 11, 8)]
+    [InlineData("wand_air_burst", "에어 버스트", 2, "wand_sylph_waltz", 2.7f, 9f, 14, 6)]
+    [InlineData("wand_tornado", "토네이도", 3, "wand_fairy_veil", 3.75f, 13f, 20, 8)]
+    [InlineData("wand_storm_eye", "스톰 아이", 3, "wand_air_piercer", 3.95f, 12f, 18, 6)]
+    [InlineData("wand_gale_lash", "게일 래시", 3, "wand_air_piercer", 5.1f, 11f, 16, 3)]
+    [InlineData("wand_wind_shear", "윈드 시어", 3, "wand_gust", 3.55f, 12f, 18, 10)]
+    [InlineData("wand_great_tempest", "그레이트 템페스트", 4, "wand_tornado", 7.8f, 24f, 30, 10)]
+    [InlineData("wand_stratos_cut", "스트라토스 컷", 4, "wand_gale_lash", 8.0f, 20f, 25, 8)]
+    [InlineData("wand_hurricane_impact", "허리케인 임팩트", 4, "wand_storm_eye", 6.6f, 24f, 30, 10)]
+    public void RealCatalog_WindBranchMatchesDesignTable(string id, string name, int tier, string parent, float totalMultiplier, float cooldown, int mana, int maxTargets)
+    {
+        Assert.True(SkillCatalog.TryGet(id, out SkillDefinition skill), id);
+        Assert.Equal(name, skill.Name);
+        Assert.Equal(SkillBranch.Wind, skill.BranchValue);
+        Assert.Equal(tier, skill.Tier);
+        Assert.Equal(parent, skill.Parent);
+        Assert.Equal(totalMultiplier, skill.TotalMultiplier, 2);
+        Assert.Equal(cooldown, skill.CooldownSeconds, 2);
+        Assert.Equal(mana, skill.ManaCost);
+        Assert.Equal(maxTargets, skill.MaxTargets);
+    }
+
+    [Fact]
+    public void RealCatalog_WindBranchHasFourteenActivesInTiers3_4_4_3_AndItsPassive()
+    {
+        List<SkillDefinition> actives = SkillCatalog.All()
+            .Where(s => s.KindValue == SkillKind.Active && s.BranchValue == SkillBranch.Wind)
+            .ToList();
+
+        Assert.Equal(14, actives.Count);
+        Assert.Equal(new[] { 3, 4, 4, 3 }, Enumerable.Range(1, 4).Select(t => actives.Count(s => s.Tier == t)).ToArray());
+        Assert.All(actives, s => Assert.Equal(SkillBuild.Magic, s.BuildValue));
+
+        Assert.True(SkillCatalog.TryGet("passive_wind_blessing", out SkillDefinition passive));
+        Assert.Equal("wand_wind_blade", passive.Parent);
+    }
+
     // 마나 ÷ 쿨다운: T1/T2 1.6, T3 1.5, T4 1.25. 마나가 정수라서 목표값(비율 x 쿨다운)에서 0.5 이내면 맞는 것으로 본다.
     [Fact]
     public void RealCatalog_ManaPerCooldownFollowsTierRatio()

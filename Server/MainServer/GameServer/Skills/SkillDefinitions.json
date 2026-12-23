@@ -574,6 +574,119 @@
   },
 
   {
+    "id": "wand_wind_blade", "name": "윈드 블레이드", "kind": "Active", "build": "Magic", "branch": "Wind", "tier": 1, "role": "Poke",
+    "parent": "arcane_bolt", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 6, "cooldownSeconds": 3.5, "castLockSeconds": 0.45,
+    "shape": "Line", "length": 5, "width": 0.9,
+    "damageMultiplier": 1.75, "hitDelaySeconds": 0.3, "maxTargets": 1
+  },
+  {
+    "id": "wand_dual_wind_cut", "name": "듀얼 윈드 컷", "kind": "Active", "build": "Magic", "branch": "Wind", "tier": 1, "role": "Combo",
+    "parent": "arcane_bolt", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 6, "cooldownSeconds": 4, "castLockSeconds": 0.5,
+    "shape": "Line", "length": 5, "width": 1,
+    "damageMultiplier": 0.85, "hits": 2, "hitIntervalSeconds": 0.12, "hitDelaySeconds": 0.2, "maxTargets": 3
+  },
+  {
+    "id": "wand_sylph_waltz", "name": "실프의 왈츠", "kind": "Active", "build": "Magic", "branch": "Wind", "tier": 1, "role": "Area",
+    "parent": "arcane_bolt", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 6, "cooldownSeconds": 4, "castLockSeconds": 0.4,
+    "shape": "Circle", "radius": 2, "forwardOffset": 0,
+    "damageMultiplier": 1.1, "hitDelaySeconds": 0.25, "maxTargets": 6
+  },
+  {
+    "id": "wand_gust", "name": "가스트", "kind": "Active", "build": "Magic", "branch": "Wind", "tier": 2, "role": "Area",
+    "parent": "wand_sylph_waltz", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 11, "cooldownSeconds": 7, "castLockSeconds": 0.5,
+    "shape": "Circle", "radius": 2.6, "forwardOffset": 0,
+    "damageMultiplier": 1.9, "hitDelaySeconds": 0.25, "maxTargets": 8
+  },
+  {
+    "id": "wand_air_piercer", "name": "에어 피어서", "kind": "Active", "build": "Magic", "branch": "Wind", "tier": 2, "role": "Pierce",
+    "parent": "wand_wind_blade", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 10, "cooldownSeconds": 6, "castLockSeconds": 0.5,
+    "shape": "Line", "length": 7, "width": 1,
+    "damageMultiplier": 1.9, "hitDelaySeconds": 0.3
+  },
+  {
+    "id": "wand_fairy_veil", "name": "페어리 베일", "kind": "Active", "build": "Magic", "branch": "Wind", "tier": 2, "role": "Combo",
+    "parent": "wand_dual_wind_cut", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 11, "cooldownSeconds": 7, "castLockSeconds": 0.55,
+    "shape": "Cone", "length": 4.5, "angle": 100,
+    "damageMultiplier": 1.45, "hits": 2, "hitIntervalSeconds": 0.2, "hitDelaySeconds": 0.2
+  },
+  {
+    "id": "wand_air_burst", "name": "에어 버스트", "kind": "Active", "build": "Magic", "branch": "Wind", "tier": 2, "role": "Burst",
+    "parent": "wand_sylph_waltz", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 14, "cooldownSeconds": 9, "castLockSeconds": 0.95,
+    "shape": "Circle", "radius": 2, "forwardOffset": 3.5,
+    "damageMultiplier": 2.7, "hitDelaySeconds": 0.8, "maxTargets": 6
+  },
+  {
+    "id": "wand_tornado", "name": "토네이도", "kind": "Active", "build": "Magic", "branch": "Wind", "tier": 3, "role": "Channel",
+    "parent": "wand_fairy_veil", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 20, "cooldownSeconds": 13, "castLockSeconds": 1.65,
+    "shape": "Circle", "radius": 2.2, "forwardOffset": 4,
+    "damageMultiplier": 0.75, "hits": 5, "hitIntervalSeconds": 0.3, "hitDelaySeconds": 0.3
+  },
+  {
+    "id": "wand_storm_eye", "name": "스톰 아이", "kind": "Active", "build": "Magic", "branch": "Wind", "tier": 3, "role": "Burst",
+    "parent": "wand_air_piercer", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 18, "cooldownSeconds": 12, "castLockSeconds": 1.15,
+    "shape": "Circle", "radius": 2.4, "forwardOffset": 5,
+    "damageMultiplier": 3.95, "hitDelaySeconds": 1.0, "maxTargets": 6
+  },
+  {
+    "id": "wand_gale_lash", "name": "게일 래시", "kind": "Active", "build": "Magic", "branch": "Wind", "tier": 3, "role": "Combo",
+    "parent": "wand_air_piercer", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 16, "cooldownSeconds": 11, "castLockSeconds": 0.7,
+    "shape": "Line", "length": 6, "width": 1,
+    "damageMultiplier": 1.7, "hits": 3, "hitIntervalSeconds": 0.15, "hitDelaySeconds": 0.2, "maxTargets": 3
+  },
+  {
+    "id": "wand_wind_shear", "name": "윈드 시어", "kind": "Active", "build": "Magic", "branch": "Wind", "tier": 3, "role": "Area",
+    "parent": "wand_gust", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 18, "cooldownSeconds": 12, "castLockSeconds": 0.7,
+    "shape": "Cone", "length": 4.8, "angle": 160,
+    "damageMultiplier": 3.55, "hitDelaySeconds": 0.25, "maxTargets": 10
+  },
+  {
+    "id": "wand_great_tempest", "name": "그레이트 템페스트", "kind": "Active", "build": "Magic", "branch": "Wind", "tier": 4, "role": "Channel",
+    "parent": "wand_tornado", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 30, "cooldownSeconds": 24, "castLockSeconds": 2.45,
+    "shape": "Circle", "radius": 3.6, "forwardOffset": 5,
+    "damageMultiplier": 1.3, "hits": 6, "hitIntervalSeconds": 0.4, "hitDelaySeconds": 0.3, "maxTargets": 10
+  },
+  {
+    "id": "wand_stratos_cut", "name": "스트라토스 컷", "kind": "Active", "build": "Magic", "branch": "Wind", "tier": 4, "role": "Pierce",
+    "parent": "wand_gale_lash", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 25, "cooldownSeconds": 20, "castLockSeconds": 0.9,
+    "shape": "Line", "length": 10, "width": 1.6,
+    "damageMultiplier": 8.0, "hitDelaySeconds": 0.3
+  },
+  {
+    "id": "wand_hurricane_impact", "name": "허리케인 임팩트", "kind": "Active", "build": "Magic", "branch": "Wind", "tier": 4, "role": "Burst",
+    "parent": "wand_storm_eye", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 30, "cooldownSeconds": 24, "castLockSeconds": 1.35,
+    "shape": "Circle", "radius": 3, "forwardOffset": 6,
+    "damageMultiplier": 6.6, "hitDelaySeconds": 1.2, "maxTargets": 10
+  },
+
+  {
     "id": "wand_static_field", "name": "스태틱 필드", "kind": "Active", "build": "Magic", "branch": "Lightning", "tier": 1, "role": "Area",
     "parent": "arcane_bolt", "parentMinStep": 3,
     "weaponType": "Wand",
@@ -678,6 +791,15 @@
       { "stat": "SkillManaCost", "scope": "Branch", "percent": -25, "unlockGrade": "Beginner" },
       { "stat": "SkillDamage", "scope": "Branch", "percent": 5, "unlockGrade": "Intermediate" },
       { "stat": "MaxMp", "scope": "Character", "percent": 8, "unlockGrade": "Advanced" }
+    ]
+  },
+  {
+    "id": "passive_wind_blessing", "name": "윈드 블레싱", "kind": "Passive", "build": "Magic", "branch": "Wind",
+    "parent": "wand_wind_blade", "parentMinStep": 3, "progressEvent": "BranchHit",
+    "effects": [
+      { "stat": "SkillCooldown", "scope": "Branch", "percent": -14, "unlockGrade": "Beginner" },
+      { "stat": "SkillDamage", "scope": "Branch", "percent": 4, "unlockGrade": "Intermediate" },
+      { "stat": "ManaRegen", "scope": "Character", "percent": 8, "unlockGrade": "Advanced" }
     ]
   }
 ]
