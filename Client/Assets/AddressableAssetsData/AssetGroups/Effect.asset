@@ -35,6 +35,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0ae202f1780c8084e8ae0ece579f1768
+    m_Address: DarkBolt
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0fffc917d1e4dd64bb8e413da3bf880a
     m_Address: GradeUpBurst
     m_ReadOnly: 0
@@ -60,6 +65,16 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1c5f08978f638e44b9f06c2bb901710b
+    m_Address: DarkRing
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1f01e0ae8d35fde4c9f290c21e0a0bdf
+    m_Address: DarkAbyss
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 208e8fa67d850204e911f2332801bed0
     m_Address: SkillSlashStoneLong
     m_ReadOnly: 0
@@ -80,6 +95,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2f9a0358217462141b61366b3498a80c
+    m_Address: DarkClaw
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 34cabc2ff66c44e418162dcaddb45eac
     m_Address: TwoHandedHit01
     m_ReadOnly: 0
@@ -87,6 +107,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 379a71a8b24bc7e4189031d40e0cb680
     m_Address: BossTelegraph01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3c6d2a30486223c4a9fe2355ba1fb8cf
+    m_Address: DarkRift
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

@@ -105,7 +105,14 @@ namespace Incheol.Models.Define
         ThunderBolt = 75,
         ThunderFan = 76,
         ThunderStrike = 77,
-        ThunderStorm = 78
+        ThunderStorm = 78,
+
+        // 완드 어둠 갈래 전용 이펙트(생성 스프라이트). 모두 바닥에 눕는 이펙트.
+        DarkBolt = 79,
+        DarkClaw = 80,
+        DarkRing = 81,
+        DarkRift = 82,
+        DarkAbyss = 83
     }
 
     /// <summary>
