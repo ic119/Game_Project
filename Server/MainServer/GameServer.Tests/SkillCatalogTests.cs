@@ -140,13 +140,13 @@ public class SkillCatalogTests
     }
 
     [Fact]
-    public void RealCatalog_SpearFlurryIsThreeHitsTotaling300Percent()
+    public void RealCatalog_SpearFlurryIsThreeHitsTotaling210Percent()
     {
         Assert.True(SkillCatalog.TryGet("spear_flurry", out SkillDefinition flurry));
 
         Assert.Equal(3, flurry.Hits);
         Assert.True(flurry.HitIntervalSeconds > 0f);
-        Assert.Equal(3.0f, flurry.TotalMultiplier, 2);
+        Assert.Equal(2.1f, flurry.TotalMultiplier, 2);
     }
 
     [Fact]
@@ -172,11 +172,11 @@ public class SkillCatalogTests
     [InlineData("ohs_trinity_flurry", "트리니티 플러리", 2, "ohs_twin_slash", 3.15f, 7f, 11, 5)]
     [InlineData("ohs_shadow_ambush", "섀도 앰부시", 2, "ohs_pierce", 3.15f, 7f, 11, 1)]
     [InlineData("ohs_shock_breaker", "쇼크 브레이커", 2, "ohs_crescent_cut", 2.7f, 9f, 14, 4)]
-    [InlineData("ohs_leap_slam", "스카이폴 스트라이크", 3, "ohs_whirlwind", 3.5f, 12f, 18, 8)]
+    [InlineData("ohs_leap_slam", "스카이폴 스트라이크", 3, "ohs_whirlwind", 3.96f, 12f, 18, 8)]
     [InlineData("ohs_triple_sting", "트리플 스팅", 3, "ohs_shadow_ambush", 5.1f, 11f, 16, 2)]
     [InlineData("ohs_moonlight_wave", "문라이트 웨이브", 3, "ohs_trinity_flurry", 4.2f, 12f, 18, 8)]
     [InlineData("ohs_petal_storm", "페탈 스톰", 3, "ohs_shock_breaker", 3.85f, 13f, 20, 10)]
-    [InlineData("ohs_sword_wave", "스텔라 엣지", 4, "ohs_leap_slam", 5.0f, 20f, 25, 8)]
+    [InlineData("ohs_sword_wave", "스텔라 엣지", 4, "ohs_leap_slam", 8.0f, 20f, 25, 8)]
     [InlineData("ohs_rose_tempest", "로즈 템페스트", 4, "ohs_triple_sting", 5.75f, 18f, 23, 8)]
     [InlineData("ohs_excalibur", "엑스칼리버", 4, "ohs_moonlight_wave", 9.0f, 16f, 20, 1)]
     public void RealCatalog_OneHandedBranchMatchesDesignTable(string id, string name, int tier, string parent, float totalMultiplier, float cooldown, int mana, int maxTargets)
@@ -215,13 +215,13 @@ public class SkillCatalogTests
     [InlineData("ths_rock_crusher", "락 크러셔", 2, "ths_earth_shock", 4.0f, 9f, 14, 2)]
     [InlineData("ths_gravity_seal", "그래비티 시일", 2, "ths_earth_shock", 3.0f, 10f, 16, 6)]
     [InlineData("ths_double_crush", "더블 크러시", 2, "ths_smash", 3.4f, 8f, 13, 5)]
-    [InlineData("ths_earth_cleave", "레이라인 클리브", 3, "ths_great_spin", 3.9f, 13f, 20, 8)]
+    [InlineData("ths_earth_cleave", "레이라인 클리브", 3, "ths_great_spin", 4.58f, 13f, 20, 8)]
     [InlineData("ths_ground_roar", "그라운드 로어", 3, "ths_rock_crusher", 4.6f, 13f, 20, 8)]
     [InlineData("ths_iron_vortex", "아이언 보텍스", 3, "ths_double_crush", 4.0f, 14f, 21, 8)]
     [InlineData("ths_mountain_press", "마운틴 프레스", 3, "ths_gravity_seal", 5.95f, 12f, 18, 2)]
-    [InlineData("ths_fury_strike", "버서커 레이지", 4, "ths_earth_cleave", 6.3f, 22f, 27, 8)]
+    [InlineData("ths_fury_strike", "버서커 레이지", 4, "ths_earth_cleave", 8.25f, 22f, 27, 8)]
     [InlineData("ths_judgment_guillotine", "저지먼트 기요틴", 4, "ths_mountain_press", 12.4f, 22f, 28, 1)]
-    [InlineData("ths_cataclysm", "카타클리즘", 4, "ths_ground_roar", 6.6f, 24f, 30, 12)]
+    [InlineData("ths_cataclysm", "카타클리즘", 4, "ths_ground_roar", 9.0f, 24f, 30, 12)]
     public void RealCatalog_TwoHandedBranchMatchesDesignTable(string id, string name, int tier, string parent, float totalMultiplier, float cooldown, int mana, int maxTargets)
     {
         Assert.True(SkillCatalog.TryGet(id, out SkillDefinition skill), id);
@@ -251,18 +251,18 @@ public class SkillCatalogTests
 
     // 창 갈래 14개(기획서 "물리 갈래별 스킬"): id, 이름, 단계, 선행, 총 배율, 쿨다운, 마나, 최대 대상.
     [Theory]
-    [InlineData("spear_flurry", "랜서 플러리", 1, "knight_slash", 3.0f, 5f, 8, 8)]
+    [InlineData("spear_flurry", "랜서 플러리", 1, "knight_slash", 2.1f, 5f, 8, 8)]
     [InlineData("spear_quick_jab", "퀵 재브", 1, "knight_slash", 1.75f, 3.5f, 6, 1)]
     [InlineData("spear_shaft_bash", "섀프트 배시", 1, "knight_slash", 1.35f, 5f, 8, 5)]
     [InlineData("spear_charge", "크루세이더 차지", 2, "spear_flurry", 2.8f, 8f, 13, 8)]
     [InlineData("spear_viper_sting", "바이퍼 스팅", 2, "spear_quick_jab", 3.2f, 7f, 11, 1)]
     [InlineData("spear_trident_fang", "트라이던트 팽", 2, "spear_shaft_bash", 3.4f, 8f, 13, 5)]
     [InlineData("spear_sky_piercer", "스카이피어서", 2, "spear_flurry", 2.9f, 9f, 14, 8)]
-    [InlineData("spear_throw", "썬더 재블린", 3, "spear_charge", 4.2f, 12f, 18, 8)]
+    [InlineData("spear_throw", "썬더 재블린", 3, "spear_charge", 5.94f, 12f, 18, 8)]
     [InlineData("spear_wyvern_dive", "와이번 다이브", 3, "spear_viper_sting", 3.95f, 12f, 18, 4)]
     [InlineData("spear_constellation_lance", "컨스텔레이션 랜스", 3, "spear_sky_piercer", 5.55f, 12f, 18, 2)]
     [InlineData("spear_phalanx_wall", "팔랑크스 월", 3, "spear_trident_fang", 3.85f, 13f, 20, 10)]
-    [InlineData("spear_ascension", "드래곤 어센트", 4, "spear_throw", 5.9f, 20f, 25, 8)]
+    [InlineData("spear_ascension", "드래곤 어센트", 4, "spear_throw", 8.0f, 20f, 25, 8)]
     [InlineData("spear_rain", "스피어 레인", 4, "spear_constellation_lance", 6.5f, 20f, 25, 6)]
     [InlineData("spear_holy_lance", "홀리 랜스", 4, "spear_wyvern_dive", 11.25f, 20f, 25, 1)]
     public void RealCatalog_SpearBranchMatchesDesignTable(string id, string name, int tier, string parent, float totalMultiplier, float cooldown, int mana, int maxTargets)
@@ -306,7 +306,7 @@ public class SkillCatalogTests
     [InlineData("wand_blaze_barrage", "블레이즈 배라지", 3, "wand_firebird_swarm", 5.1f, 11f, 16, 4)]
     [InlineData("wand_hellfire_pillar", "헬파이어 필라", 3, "wand_volcanic_shell", 3.8f, 13f, 20, 6)]
     [InlineData("wand_solar_flare", "솔라 플레어", 3, "wand_flame_wave", 3.85f, 13f, 20, 10)]
-    [InlineData("wand_meteor", "메테오 스트라이크", 4, "wand_magma_eruption", 6.3f, 22f, 27, 8)]
+    [InlineData("wand_meteor", "메테오 스트라이크", 4, "wand_magma_eruption", 8.25f, 22f, 27, 8)]
     [InlineData("wand_firestorm", "파이어스톰", 4, "wand_hellfire_pillar", 7.2f, 22f, 27, 8)]
     [InlineData("wand_phoenix_rising", "피닉스 라이징", 4, "wand_blaze_barrage", 8.0f, 20f, 25, 8)]
     public void RealCatalog_FireBranchMatchesDesignTable(string id, string name, int tier, string parent, float totalMultiplier, float cooldown, int mana, int maxTargets)
@@ -351,7 +351,7 @@ public class SkillCatalogTests
     [InlineData("wand_glacial_barrage", "글레이셜 배라지", 3, "wand_glacial_lance", 5.1f, 11f, 16, 2)]
     [InlineData("wand_frostorm", "프로스트스톰", 3, "wand_winter_breath", 3.55f, 12f, 18, 10)]
     [InlineData("wand_blizzard", "블리자드", 4, "wand_eternal_pillar", 7.8f, 24f, 30, 10)]
-    [InlineData("wand_absolute_zero", "앱솔루트 제로", 4, "wand_frostorm", 6.6f, 24f, 30, 12)]
+    [InlineData("wand_absolute_zero", "앱솔루트 제로", 4, "wand_frostorm", 9.0f, 24f, 30, 12)]
     [InlineData("wand_frost_dragon_breath", "프로스트 드래곤 브레스", 4, "wand_glacial_barrage", 8.0f, 20f, 25, 8)]
     public void RealCatalog_IceBranchMatchesDesignTable(string id, string name, int tier, string parent, float totalMultiplier, float cooldown, int mana, int maxTargets)
     {
@@ -396,7 +396,7 @@ public class SkillCatalogTests
     [InlineData("wand_wind_shear", "윈드 시어", 3, "wand_gust", 3.55f, 12f, 18, 10)]
     [InlineData("wand_great_tempest", "그레이트 템페스트", 4, "wand_tornado", 7.8f, 24f, 30, 10)]
     [InlineData("wand_stratos_cut", "스트라토스 컷", 4, "wand_gale_lash", 8.0f, 20f, 25, 8)]
-    [InlineData("wand_hurricane_impact", "허리케인 임팩트", 4, "wand_storm_eye", 6.6f, 24f, 30, 10)]
+    [InlineData("wand_hurricane_impact", "허리케인 임팩트", 4, "wand_storm_eye", 9.0f, 24f, 30, 10)]
     public void RealCatalog_WindBranchMatchesDesignTable(string id, string name, int tier, string parent, float totalMultiplier, float cooldown, int mana, int maxTargets)
     {
         Assert.True(SkillCatalog.TryGet(id, out SkillDefinition skill), id);
@@ -482,7 +482,7 @@ public class SkillCatalogTests
     [InlineData("wand_soul_rend", "소울 렌드", 3, "wand_soul_reap", 5.1f, 11f, 16, 2)]
     [InlineData("wand_blackout_veil", "블랙아웃 베일", 3, "wand_cursed_orb", 4.0f, 14f, 21, 8)]
     [InlineData("wand_void_rift", "보이드 리프트", 3, "wand_obsidian_spear", 6.45f, 13f, 20, 2)]
-    [InlineData("wand_void_collapse", "보이드 콜랩스", 4, "wand_shadow_fall", 6.6f, 24f, 30, 10)]
+    [InlineData("wand_void_collapse", "보이드 콜랩스", 4, "wand_shadow_fall", 9.0f, 24f, 30, 10)]
     [InlineData("wand_abyssal_tentacle", "어비설 텐타클", 4, "wand_blackout_veil", 11.1f, 22f, 28, 3)]
     [InlineData("wand_soul_oblivion", "소울 오블리비언", 4, "wand_soul_rend", 11.25f, 20f, 25, 1)]
     public void RealCatalog_DarkBranchMatchesDesignTable(string id, string name, int tier, string parent, float totalMultiplier, float cooldown, int mana, int maxTargets)
