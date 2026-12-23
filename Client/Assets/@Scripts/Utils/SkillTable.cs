@@ -115,7 +115,7 @@ namespace Incheol.Utils
 
             // 한손검 신규 10개(스킬 트리 노드). 모션은 같은 모양의 기존 SkillIndex 상태를 재사용하고, 이펙트는 전용 이펙트가 생길 때까지
             // 같은 범위 형태의 기존 스킬 것을 쓴다(vfxFallbackId).
-            new Entry(1, "ohs_twin_slash", "트윈 슬래시", 6, 4f, 0.5f, 8, Cone(2.8f, 90f, 0.2f, hits: 2, hitInterval: 0.15f), "ths_smash"),
+            new Entry(1, "ohs_twin_slash", "트윈 슬래시", 6, 4f, 0.5f, 8, Cone(2.8f, 90f, 0.2f, hits: 2, hitInterval: 0.15f)),
             new Entry(1, "ohs_crescent_cut", "크레센트 컷", 7, 4.5f, 0.4f, 4, Circle(2f, 0f, 0.25f), "ohs_whirlwind"),
             new Entry(1, "ohs_trinity_flurry", "트리니티 플러리", 11, 7f, 0.75f, 1, Cone(3.2f, 100f, 0.2f, hits: 3, hitInterval: 0.18f), "ths_smash"),
             new Entry(1, "ohs_shadow_ambush", "섀도 앰부시", 11, 7f, 0.75f, 1, Line(3f, 0.9f, 0.6f), "ohs_pierce"),

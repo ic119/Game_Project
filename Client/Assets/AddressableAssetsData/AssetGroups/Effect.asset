@@ -85,6 +85,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 64428e67bcd071646ae156afb3f7195a
+    m_Address: SkillSlashFireCrescent
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 65f41524e80d481438e22b319a108eea
     m_Address: SkillAreaStoneLine
     m_ReadOnly: 0

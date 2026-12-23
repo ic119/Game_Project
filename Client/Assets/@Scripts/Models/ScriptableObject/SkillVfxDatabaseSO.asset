@@ -461,6 +461,34 @@ MonoBehaviour:
       scale: 1
       referenceSize: 9.1
       yawOffset: 90
+  - skillId: ohs_twin_slash
+    showTelegraph: 0
+    attackLockSeconds: 0
+    cast:
+      key: 50
+      offset: {x: 0, y: 1, z: 1}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectile:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    projectileSpeed: 25
+    areaStart:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
+    areaHit:
+      key: 0
+      offset: {x: 0, y: 0, z: 0}
+      scale: 1
+      referenceSize: 0
+      yawOffset: 0
   telegraphAreaColor: {r: 0.2, g: 0.65, b: 1, a: 0.22}
   telegraphFillColor: {r: 0.25, g: 0.7, b: 1, a: 0.45}
   telegraphEdgeColor: {r: 0.55, g: 0.9, b: 1, a: 0.95}

@@ -60,7 +60,10 @@ namespace Incheol.Models.Define
         SkillProjectileFire = 48,
 
         // 완드 파이어볼 시전 섬광(붉은색). WandCast01(파랑, 기본 공격과 공유)과 같은 Klaus Energy 계열의 붉은 버전.
-        SkillCastFire = 49
+        SkillCastFire = 49,
+
+        // 생성한 초승달 화염 궤적(Fire_Slash 스프라이트). 한손검 트윈 슬래시 시전 이펙트.
+        SkillSlashFireCrescent = 50
     }
 
     /// <summary>
