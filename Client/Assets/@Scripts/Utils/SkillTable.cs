@@ -146,11 +146,11 @@ namespace Incheol.Utils
 
             // 완드. 메테오 스트라이크만 전용 긴 시전 상태(MeteorCast, SkillIndex 7)를 쓴다.
             // 아래 5개는 스킬 트리 전환 때 기존 노드로 추가된 것이다(블레이징 블룸, 마그마 이럽션, 프로스트 대거, 스태틱 필드, 썬더 클랩). 이펙트는 기존 완드 스킬 것을 쓴다.
-            new Entry(4, "wand_blazing_bloom", "블레이징 블룸", 13, 8f, 0.5f, 4, Circle(2.6f, 0f, 0.25f), "wand_frost_nova"),
-            new Entry(4, "wand_magma_eruption", "마그마 이럽션", 18, 12f, 1.15f, 5, Circle(2.2f, 4f, 1f), "wand_lightning"),
-            new Entry(4, "wand_frost_dagger", "프로스트 대거", 6, 4f, 0.45f, 1, Line(5f, 0.9f, 0.3f), "wand_fireball"),
-            new Entry(4, "wand_static_field", "스태틱 필드", 8, 5f, 0.4f, 4, Circle(2.2f, 0f, 0.25f), "wand_frost_nova"),
-            new Entry(4, "wand_thunder_clap", "썬더 클랩", 14, 9f, 0.95f, 5, Circle(1.8f, 3f, 0.8f), "wand_lightning"),
+            new Entry(4, "wand_blazing_bloom", "블레이징 블룸", 13, 8f, 0.5f, 4, Circle(2.6f, 0f, 0.25f)),
+            new Entry(4, "wand_magma_eruption", "마그마 이럽션", 18, 12f, 1.15f, 5, Circle(2.2f, 4f, 1f)),
+            new Entry(4, "wand_frost_dagger", "프로스트 대거", 6, 4f, 0.45f, 1, Line(5f, 0.9f, 0.3f)),
+            new Entry(4, "wand_static_field", "스태틱 필드", 8, 5f, 0.4f, 4, Circle(2.2f, 0f, 0.25f)),
+            new Entry(4, "wand_thunder_clap", "썬더 클랩", 14, 9f, 0.95f, 5, Circle(1.8f, 3f, 0.8f)),
             new Entry(4, "wand_fireball", "파이어볼", 8, 5f, 0.6f, 1, Line(6f, 1f, 0.3f)),
             new Entry(4, "wand_frost_nova", "프로스트 노바", 13, 8f, 0.7f, 4, Circle(3f, 0f, 0.2f)),
             new Entry(4, "wand_lightning", "디바인 라이트닝", 18, 12f, 1.35f, 5, Circle(2.5f, 6f, 1.0f)),
