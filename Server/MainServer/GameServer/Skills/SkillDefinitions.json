@@ -153,6 +153,86 @@
     "shape": "Circle", "radius": 4, "forwardOffset": 3,
     "damageMultiplier": 6.3, "hitDelaySeconds": 1.0
   },
+  {
+    "id": "ths_earth_shock", "name": "어스 쇼크", "kind": "Active", "build": "Physical", "branch": "TwoHanded", "tier": 1, "role": "Burst",
+    "parent": "knight_slash", "parentMinStep": 3,
+    "weaponType": "TwoHanded",
+    "manaCost": 9, "cooldownSeconds": 5.5, "castLockSeconds": 0.75,
+    "shape": "Circle", "radius": 1.4, "forwardOffset": 1.8,
+    "damageMultiplier": 1.65, "hitDelaySeconds": 0.6, "maxTargets": 3
+  },
+  {
+    "id": "ths_howling_sweep", "name": "하울링 스윕", "kind": "Active", "build": "Physical", "branch": "TwoHanded", "tier": 1, "role": "Area",
+    "parent": "knight_slash", "parentMinStep": 3,
+    "weaponType": "TwoHanded",
+    "manaCost": 7, "cooldownSeconds": 4.5, "castLockSeconds": 0.4,
+    "shape": "Cone", "length": 2.6, "angle": 140,
+    "damageMultiplier": 1.2, "hitDelaySeconds": 0.25, "maxTargets": 6
+  },
+  {
+    "id": "ths_rock_crusher", "name": "락 크러셔", "kind": "Active", "build": "Physical", "branch": "TwoHanded", "tier": 2, "role": "Focus",
+    "parent": "ths_earth_shock", "parentMinStep": 3,
+    "weaponType": "TwoHanded",
+    "manaCost": 14, "cooldownSeconds": 9, "castLockSeconds": 0.85,
+    "shape": "Circle", "radius": 1.8, "forwardOffset": 2,
+    "damageMultiplier": 4.0, "hitDelaySeconds": 0.7, "maxTargets": 2
+  },
+  {
+    "id": "ths_gravity_seal", "name": "그래비티 시일", "kind": "Active", "build": "Physical", "branch": "TwoHanded", "tier": 2, "role": "Burst",
+    "parent": "ths_earth_shock", "parentMinStep": 3,
+    "weaponType": "TwoHanded",
+    "manaCost": 16, "cooldownSeconds": 10, "castLockSeconds": 0.95,
+    "shape": "Circle", "radius": 2.4, "forwardOffset": 3,
+    "damageMultiplier": 3.0, "hitDelaySeconds": 0.8, "maxTargets": 6
+  },
+  {
+    "id": "ths_double_crush", "name": "더블 크러시", "kind": "Active", "build": "Physical", "branch": "TwoHanded", "tier": 2, "role": "Combo",
+    "parent": "ths_smash", "parentMinStep": 3,
+    "weaponType": "TwoHanded",
+    "manaCost": 13, "cooldownSeconds": 8, "castLockSeconds": 0.65,
+    "shape": "Cone", "length": 3.0, "angle": 80,
+    "damageMultiplier": 1.7, "hits": 2, "hitIntervalSeconds": 0.3, "hitDelaySeconds": 0.2, "maxTargets": 5
+  },
+  {
+    "id": "ths_ground_roar", "name": "그라운드 로어", "kind": "Active", "build": "Physical", "branch": "TwoHanded", "tier": 3, "role": "Pierce",
+    "parent": "ths_rock_crusher", "parentMinStep": 3,
+    "weaponType": "TwoHanded",
+    "manaCost": 20, "cooldownSeconds": 13, "castLockSeconds": 0.7,
+    "shape": "Line", "length": 7, "width": 2,
+    "damageMultiplier": 4.6, "hitDelaySeconds": 0.3
+  },
+  {
+    "id": "ths_iron_vortex", "name": "아이언 보텍스", "kind": "Active", "build": "Physical", "branch": "TwoHanded", "tier": 3, "role": "Channel",
+    "parent": "ths_double_crush", "parentMinStep": 3,
+    "weaponType": "TwoHanded",
+    "manaCost": 21, "cooldownSeconds": 14, "castLockSeconds": 1.5,
+    "shape": "Circle", "radius": 2.8, "forwardOffset": 0,
+    "damageMultiplier": 1.0, "hits": 4, "hitIntervalSeconds": 0.35, "hitDelaySeconds": 0.3
+  },
+  {
+    "id": "ths_mountain_press", "name": "마운틴 프레스", "kind": "Active", "build": "Physical", "branch": "TwoHanded", "tier": 3, "role": "Focus",
+    "parent": "ths_gravity_seal", "parentMinStep": 3,
+    "weaponType": "TwoHanded",
+    "manaCost": 18, "cooldownSeconds": 12, "castLockSeconds": 1.05,
+    "shape": "Circle", "radius": 1.2, "forwardOffset": 2,
+    "damageMultiplier": 5.95, "hitDelaySeconds": 0.9, "maxTargets": 2
+  },
+  {
+    "id": "ths_judgment_guillotine", "name": "저지먼트 기요틴", "kind": "Active", "build": "Physical", "branch": "TwoHanded", "tier": 4, "role": "Focus",
+    "parent": "ths_mountain_press", "parentMinStep": 3,
+    "weaponType": "TwoHanded",
+    "manaCost": 28, "cooldownSeconds": 22, "castLockSeconds": 1.2,
+    "shape": "Line", "length": 3.2, "width": 0.9,
+    "damageMultiplier": 12.4, "hitDelaySeconds": 0.9, "maxTargets": 1
+  },
+  {
+    "id": "ths_cataclysm", "name": "카타클리즘", "kind": "Active", "build": "Physical", "branch": "TwoHanded", "tier": 4, "role": "Burst",
+    "parent": "ths_ground_roar", "parentMinStep": 3,
+    "weaponType": "TwoHanded",
+    "manaCost": 30, "cooldownSeconds": 24, "castLockSeconds": 1.35,
+    "shape": "Circle", "radius": 5, "forwardOffset": 0,
+    "damageMultiplier": 6.6, "hitDelaySeconds": 1.2, "maxTargets": 12
+  },
 
   {
     "id": "spear_flurry", "name": "랜서 플러리", "kind": "Active", "build": "Physical", "branch": "Spear", "tier": 1, "role": "Combo",

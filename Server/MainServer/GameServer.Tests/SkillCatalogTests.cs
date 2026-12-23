@@ -249,6 +249,49 @@ public class SkillCatalogTests
         Assert.Equal("ohs_pierce", passive.Parent);
     }
 
+    // 양손검 갈래 14개(기획서 "물리 갈래별 스킬"): id, 이름, 단계, 선행, 총 배율, 쿨다운, 마나, 최대 대상.
+    [Theory]
+    [InlineData("ths_smash", "타이탄 스매시", 1, "knight_slash", 2.8f, 6f, 10, 8)]
+    [InlineData("ths_earth_shock", "어스 쇼크", 1, "knight_slash", 1.65f, 5.5f, 9, 3)]
+    [InlineData("ths_howling_sweep", "하울링 스윕", 1, "knight_slash", 1.2f, 4.5f, 7, 6)]
+    [InlineData("ths_great_spin", "워윈드 스핀", 2, "ths_smash", 2.5f, 9f, 14, 8)]
+    [InlineData("ths_rock_crusher", "락 크러셔", 2, "ths_earth_shock", 4.0f, 9f, 14, 2)]
+    [InlineData("ths_gravity_seal", "그래비티 시일", 2, "ths_earth_shock", 3.0f, 10f, 16, 6)]
+    [InlineData("ths_double_crush", "더블 크러시", 2, "ths_smash", 3.4f, 8f, 13, 5)]
+    [InlineData("ths_earth_cleave", "레이라인 클리브", 3, "ths_great_spin", 3.9f, 13f, 20, 8)]
+    [InlineData("ths_ground_roar", "그라운드 로어", 3, "ths_rock_crusher", 4.6f, 13f, 20, 8)]
+    [InlineData("ths_iron_vortex", "아이언 보텍스", 3, "ths_double_crush", 4.0f, 14f, 21, 8)]
+    [InlineData("ths_mountain_press", "마운틴 프레스", 3, "ths_gravity_seal", 5.95f, 12f, 18, 2)]
+    [InlineData("ths_fury_strike", "버서커 레이지", 4, "ths_earth_cleave", 6.3f, 22f, 27, 8)]
+    [InlineData("ths_judgment_guillotine", "저지먼트 기요틴", 4, "ths_mountain_press", 12.4f, 22f, 28, 1)]
+    [InlineData("ths_cataclysm", "카타클리즘", 4, "ths_ground_roar", 6.6f, 24f, 30, 12)]
+    public void RealCatalog_TwoHandedBranchMatchesDesignTable(string id, string name, int tier, string parent, float totalMultiplier, float cooldown, int mana, int maxTargets)
+    {
+        Assert.True(SkillCatalog.TryGet(id, out SkillDefinition skill), id);
+        Assert.Equal(name, skill.Name);
+        Assert.Equal(SkillBranch.TwoHanded, skill.BranchValue);
+        Assert.Equal(tier, skill.Tier);
+        Assert.Equal(parent, skill.Parent);
+        Assert.Equal(totalMultiplier, skill.TotalMultiplier, 2);
+        Assert.Equal(cooldown, skill.CooldownSeconds, 2);
+        Assert.Equal(mana, skill.ManaCost);
+        Assert.Equal(maxTargets, skill.MaxTargets);
+    }
+
+    [Fact]
+    public void RealCatalog_TwoHandedBranchHasFourteenActivesInTiers3_4_4_3_AndItsPassive()
+    {
+        List<SkillDefinition> actives = SkillCatalog.All()
+            .Where(s => s.KindValue == SkillKind.Active && s.BranchValue == SkillBranch.TwoHanded)
+            .ToList();
+
+        Assert.Equal(14, actives.Count);
+        Assert.Equal(new[] { 3, 4, 4, 3 }, Enumerable.Range(1, 4).Select(t => actives.Count(s => s.Tier == t)).ToArray());
+
+        Assert.True(SkillCatalog.TryGet("passive_titan_might", out SkillDefinition passive));
+        Assert.Equal("ths_smash", passive.Parent);
+    }
+
     // 마나 ÷ 쿨다운: T1/T2 1.6, T3 1.5, T4 1.25. 마나가 정수라서 목표값(비율 x 쿨다운)에서 0.5 이내면 맞는 것으로 본다.
     [Fact]
     public void RealCatalog_ManaPerCooldownFollowsTierRatio()

@@ -138,6 +138,18 @@ namespace Incheol.Utils
             new Entry(2, 3, "ths_earth_cleave", "레이라인 클리브", 9, 20, 13f, 1.15f, 5, Line(5f, 2f, 0.8f)),
             new Entry(2, 4, "ths_fury_strike", "버서커 레이지", 12, 27, 22f, 1.05f, 6, Circle(4f, 3f, 1.0f)),
 
+            // 양손검 신규 10개(스킬 트리 노드, 슬롯/해금 레벨 없음 = 0). 이펙트는 전용 이펙트가 생길 때까지 같은 범위 형태의 기존 양손검 스킬 것을 쓴다(vfxFallbackId).
+            new Entry(2, 0, "ths_earth_shock", "어스 쇼크", 0, 9, 5.5f, 0.75f, 5, Circle(1.4f, 1.8f, 0.6f), "ths_fury_strike"),
+            new Entry(2, 0, "ths_howling_sweep", "하울링 스윕", 0, 7, 4.5f, 0.4f, 1, Cone(2.6f, 140f, 0.25f), "ths_smash"),
+            new Entry(2, 0, "ths_rock_crusher", "락 크러셔", 0, 14, 9f, 0.85f, 5, Circle(1.8f, 2f, 0.7f), "ths_fury_strike"),
+            new Entry(2, 0, "ths_gravity_seal", "그래비티 시일", 0, 16, 10f, 0.95f, 5, Circle(2.4f, 3f, 0.8f), "ths_fury_strike"),
+            new Entry(2, 0, "ths_double_crush", "더블 크러시", 0, 13, 8f, 0.65f, 1, Cone(3f, 80f, 0.2f, hits: 2, hitInterval: 0.3f), "ths_smash"),
+            new Entry(2, 0, "ths_ground_roar", "그라운드 로어", 0, 20, 13f, 0.7f, 6, Line(7f, 2f, 0.3f), "ths_earth_cleave"),
+            new Entry(2, 0, "ths_iron_vortex", "아이언 보텍스", 0, 21, 14f, 1.5f, 4, Circle(2.8f, 0f, 0.3f, hits: 4, hitInterval: 0.35f), "ths_great_spin"),
+            new Entry(2, 0, "ths_mountain_press", "마운틴 프레스", 0, 18, 12f, 1.05f, 5, Circle(1.2f, 2f, 0.9f), "ths_fury_strike"),
+            new Entry(2, 0, "ths_judgment_guillotine", "저지먼트 기요틴", 0, 28, 22f, 1.2f, 6, Line(3.2f, 0.9f, 0.9f), "ths_earth_cleave"),
+            new Entry(2, 0, "ths_cataclysm", "카타클리즘", 0, 30, 24f, 1.35f, 4, Circle(5f, 0f, 1.2f), "ths_great_spin"),
+
             // 완드. 4번(메테오)만 전용 긴 시전 상태(MeteorCast, SkillIndex 7)를 쓴다.
             new Entry(4, 1, "wand_fireball", "파이어볼", 3, 8, 5f, 0.6f, 1, Line(6f, 1f, 0.3f)),
             new Entry(4, 2, "wand_frost_nova", "프로스트 노바", 6, 13, 8f, 0.7f, 4, Circle(3f, 0f, 0.2f)),
