@@ -198,6 +198,19 @@ namespace Incheol.Utils
             new Entry(4, 0, "wand_stratos_cut", "스트라토스 컷", 0, 25, 20f, 0.9f, 6, Line(10f, 1.6f, 0.3f), "wand_fireball"),
             new Entry(4, 0, "wand_hurricane_impact", "허리케인 임팩트", 0, 30, 24f, 1.35f, 5, Circle(3f, 6f, 1.2f), "wand_meteor"),
 
+            // 번개 갈래 신규 11개(스킬 트리 노드, 슬롯/해금 레벨 없음 = 0). 이펙트는 전용 이펙트가 생길 때까지 같은 범위 형태의 기존 스킬 것을 쓴다(vfxFallbackId).
+            new Entry(4, 0, "wand_spark_shot", "스파크 샷", 0, 6, 3.5f, 0.45f, 1, Line(6f, 0.8f, 0.3f), "wand_fireball"),
+            new Entry(4, 0, "wand_twin_spark", "트윈 스파크", 0, 6, 4f, 0.45f, 1, Line(6f, 0.9f, 0.2f, hits: 2, hitInterval: 0.1f), "wand_fireball"),
+            new Entry(4, 0, "wand_lightning_bolt", "라이트닝 볼트", 0, 10, 6f, 0.75f, 1, Line(7f, 0.8f, 0.6f), "wand_fireball"),
+            new Entry(4, 0, "wand_arc_discharge", "아크 디스차지", 0, 13, 8f, 0.5f, 1, Line(8f, 1f, 0.3f), "wand_fireball"),
+            new Entry(4, 0, "wand_surge_wave", "서지 웨이브", 0, 13, 8f, 0.5f, 1, Cone(4f, 130f, 0.25f), "ths_smash"),
+            new Entry(4, 0, "wand_chain_lightning", "체인 라이트닝", 0, 15, 10f, 0.8f, 1, Line(8f, 1f, 0.2f, hits: 4, hitInterval: 0.15f), "wand_fireball"),
+            new Entry(4, 0, "wand_thunder_pillar", "썬더 필라", 0, 21, 14f, 1.65f, 5, Circle(1.8f, 4f, 0.3f, hits: 4, hitInterval: 0.4f), "wand_lightning"),
+            new Entry(4, 0, "wand_overcharge_shot", "오버차지 샷", 0, 18, 12f, 1.05f, 1, Line(8f, 0.8f, 0.9f), "wand_fireball"),
+            new Entry(4, 0, "wand_thunderstorm", "썬더스톰", 0, 22, 18f, 1.65f, 5, Circle(3.2f, 6f, 0.3f, hits: 4, hitInterval: 0.45f), "wand_meteor"),
+            new Entry(4, 0, "wand_stormlord_hammer", "스톰로드의 해머", 0, 20, 16f, 1.15f, 5, Circle(1f, 6f, 1f), "wand_lightning"),
+            new Entry(4, 0, "wand_lightning_stream", "라이트닝 스트림", 0, 25, 20f, 0.9f, 6, Line(10f, 2f, 0.3f), "wand_fireball"),
+
             // 창.
             new Entry(5, 1, "spear_flurry", "랜서 플러리", 3, 8, 5f, 0.6f, 1, Line(3.5f, 1f, 0.25f, hits: 3, hitInterval: 0.1f)),
             new Entry(5, 2, "spear_charge", "크루세이더 차지", 6, 13, 8f, 0.7f, 4, Line(5f, 1.2f, 0.25f)),

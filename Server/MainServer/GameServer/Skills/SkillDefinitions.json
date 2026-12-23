@@ -710,6 +710,94 @@
     "shape": "Circle", "radius": 2.5, "forwardOffset": 6,
     "damageMultiplier": 3.6, "hitDelaySeconds": 1.0
   },
+  {
+    "id": "wand_spark_shot", "name": "스파크 샷", "kind": "Active", "build": "Magic", "branch": "Lightning", "tier": 1, "role": "Poke",
+    "parent": "arcane_bolt", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 6, "cooldownSeconds": 3.5, "castLockSeconds": 0.45,
+    "shape": "Line", "length": 6, "width": 0.8,
+    "damageMultiplier": 1.75, "hitDelaySeconds": 0.3, "maxTargets": 1
+  },
+  {
+    "id": "wand_twin_spark", "name": "트윈 스파크", "kind": "Active", "build": "Magic", "branch": "Lightning", "tier": 1, "role": "Combo",
+    "parent": "arcane_bolt", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 6, "cooldownSeconds": 4, "castLockSeconds": 0.45,
+    "shape": "Line", "length": 6, "width": 0.9,
+    "damageMultiplier": 0.85, "hits": 2, "hitIntervalSeconds": 0.1, "hitDelaySeconds": 0.2, "maxTargets": 2
+  },
+  {
+    "id": "wand_lightning_bolt", "name": "라이트닝 볼트", "kind": "Active", "build": "Magic", "branch": "Lightning", "tier": 2, "role": "Focus",
+    "parent": "wand_spark_shot", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 10, "cooldownSeconds": 6, "castLockSeconds": 0.75,
+    "shape": "Line", "length": 7, "width": 0.8,
+    "damageMultiplier": 2.7, "hitDelaySeconds": 0.6, "maxTargets": 1
+  },
+  {
+    "id": "wand_arc_discharge", "name": "아크 디스차지", "kind": "Active", "build": "Magic", "branch": "Lightning", "tier": 2, "role": "Pierce",
+    "parent": "wand_twin_spark", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 13, "cooldownSeconds": 8, "castLockSeconds": 0.5,
+    "shape": "Line", "length": 8, "width": 1,
+    "damageMultiplier": 2.55, "hitDelaySeconds": 0.3
+  },
+  {
+    "id": "wand_surge_wave", "name": "서지 웨이브", "kind": "Active", "build": "Magic", "branch": "Lightning", "tier": 2, "role": "Area",
+    "parent": "wand_static_field", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 13, "cooldownSeconds": 8, "castLockSeconds": 0.5,
+    "shape": "Cone", "length": 4, "angle": 130,
+    "damageMultiplier": 2.15, "hitDelaySeconds": 0.25, "maxTargets": 8
+  },
+  {
+    "id": "wand_chain_lightning", "name": "체인 라이트닝", "kind": "Active", "build": "Magic", "branch": "Lightning", "tier": 3, "role": "Combo",
+    "parent": "wand_lightning_bolt", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 15, "cooldownSeconds": 10, "castLockSeconds": 0.8,
+    "shape": "Line", "length": 8, "width": 1,
+    "damageMultiplier": 1.15, "hits": 4, "hitIntervalSeconds": 0.15, "hitDelaySeconds": 0.2, "maxTargets": 3
+  },
+  {
+    "id": "wand_thunder_pillar", "name": "썬더 필라", "kind": "Active", "build": "Magic", "branch": "Lightning", "tier": 3, "role": "Channel",
+    "parent": "wand_surge_wave", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 21, "cooldownSeconds": 14, "castLockSeconds": 1.65,
+    "shape": "Circle", "radius": 1.8, "forwardOffset": 4,
+    "damageMultiplier": 1.0, "hits": 4, "hitIntervalSeconds": 0.4, "hitDelaySeconds": 0.3, "maxTargets": 6
+  },
+  {
+    "id": "wand_overcharge_shot", "name": "오버차지 샷", "kind": "Active", "build": "Magic", "branch": "Lightning", "tier": 3, "role": "Focus",
+    "parent": "wand_arc_discharge", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 18, "cooldownSeconds": 12, "castLockSeconds": 1.05,
+    "shape": "Line", "length": 8, "width": 0.8,
+    "damageMultiplier": 5.95, "hitDelaySeconds": 0.9, "maxTargets": 1
+  },
+  {
+    "id": "wand_thunderstorm", "name": "썬더스톰", "kind": "Active", "build": "Magic", "branch": "Lightning", "tier": 4, "role": "Channel",
+    "parent": "wand_thunder_pillar", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 22, "cooldownSeconds": 18, "castLockSeconds": 1.65,
+    "shape": "Circle", "radius": 3.2, "forwardOffset": 6,
+    "damageMultiplier": 1.45, "hits": 4, "hitIntervalSeconds": 0.45, "hitDelaySeconds": 0.3
+  },
+  {
+    "id": "wand_stormlord_hammer", "name": "스톰로드의 해머", "kind": "Active", "build": "Magic", "branch": "Lightning", "tier": 4, "role": "Focus",
+    "parent": "wand_chain_lightning", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 20, "cooldownSeconds": 16, "castLockSeconds": 1.15,
+    "shape": "Circle", "radius": 1, "forwardOffset": 6,
+    "damageMultiplier": 9.0, "hitDelaySeconds": 1.0, "maxTargets": 1
+  },
+  {
+    "id": "wand_lightning_stream", "name": "라이트닝 스트림", "kind": "Active", "build": "Magic", "branch": "Lightning", "tier": 4, "role": "Pierce",
+    "parent": "wand_lightning", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 25, "cooldownSeconds": 20, "castLockSeconds": 0.9,
+    "shape": "Line", "length": 10, "width": 2,
+    "damageMultiplier": 8.0, "hitDelaySeconds": 0.3
+  },
 
   {
     "id": "passive_battle_tempering", "name": "배틀 템퍼링", "kind": "Passive", "build": "Physical",
@@ -800,6 +888,15 @@
       { "stat": "SkillCooldown", "scope": "Branch", "percent": -14, "unlockGrade": "Beginner" },
       { "stat": "SkillDamage", "scope": "Branch", "percent": 4, "unlockGrade": "Intermediate" },
       { "stat": "ManaRegen", "scope": "Character", "percent": 8, "unlockGrade": "Advanced" }
+    ]
+  },
+  {
+    "id": "passive_thunder_contract", "name": "썬더 컨트랙트", "kind": "Passive", "build": "Magic", "branch": "Lightning",
+    "parent": "wand_spark_shot", "parentMinStep": 3, "progressEvent": "BranchHit",
+    "effects": [
+      { "stat": "SkillDamage", "scope": "Branch", "percent": 16, "unlockGrade": "Beginner" },
+      { "stat": "SkillCooldown", "scope": "Branch", "percent": -5, "unlockGrade": "Intermediate" },
+      { "stat": "AttackPower", "scope": "Character", "percent": 5, "unlockGrade": "Advanced" }
     ]
   }
 ]

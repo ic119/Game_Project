@@ -468,6 +468,50 @@ public class SkillCatalogTests
         Assert.Equal("wand_wind_blade", passive.Parent);
     }
 
+    // 번개 갈래 14개(기획서 "마법 갈래별 스킬"): id, 이름, 단계, 선행, 총 배율, 쿨다운, 마나, 최대 대상.
+    [Theory]
+    [InlineData("wand_spark_shot", "스파크 샷", 1, "arcane_bolt", 1.75f, 3.5f, 6, 1)]
+    [InlineData("wand_twin_spark", "트윈 스파크", 1, "arcane_bolt", 1.7f, 4f, 6, 2)]
+    [InlineData("wand_static_field", "스태틱 필드", 1, "arcane_bolt", 1.35f, 5f, 8, 6)]
+    [InlineData("wand_lightning_bolt", "라이트닝 볼트", 2, "wand_spark_shot", 2.7f, 6f, 10, 1)]
+    [InlineData("wand_thunder_clap", "썬더 클랩", 2, "wand_static_field", 2.7f, 9f, 14, 5)]
+    [InlineData("wand_arc_discharge", "아크 디스차지", 2, "wand_twin_spark", 2.55f, 8f, 13, 8)]
+    [InlineData("wand_surge_wave", "서지 웨이브", 2, "wand_static_field", 2.15f, 8f, 13, 8)]
+    [InlineData("wand_chain_lightning", "체인 라이트닝", 3, "wand_lightning_bolt", 4.6f, 10f, 15, 3)]
+    [InlineData("wand_lightning", "디바인 라이트닝", 3, "wand_thunder_clap", 3.6f, 12f, 18, 8)]
+    [InlineData("wand_thunder_pillar", "썬더 필라", 3, "wand_surge_wave", 4.0f, 14f, 21, 6)]
+    [InlineData("wand_overcharge_shot", "오버차지 샷", 3, "wand_arc_discharge", 5.95f, 12f, 18, 1)]
+    [InlineData("wand_thunderstorm", "썬더스톰", 4, "wand_thunder_pillar", 5.8f, 18f, 22, 8)]
+    [InlineData("wand_stormlord_hammer", "스톰로드의 해머", 4, "wand_chain_lightning", 9.0f, 16f, 20, 1)]
+    [InlineData("wand_lightning_stream", "라이트닝 스트림", 4, "wand_lightning", 8.0f, 20f, 25, 8)]
+    public void RealCatalog_LightningBranchMatchesDesignTable(string id, string name, int tier, string parent, float totalMultiplier, float cooldown, int mana, int maxTargets)
+    {
+        Assert.True(SkillCatalog.TryGet(id, out SkillDefinition skill), id);
+        Assert.Equal(name, skill.Name);
+        Assert.Equal(SkillBranch.Lightning, skill.BranchValue);
+        Assert.Equal(tier, skill.Tier);
+        Assert.Equal(parent, skill.Parent);
+        Assert.Equal(totalMultiplier, skill.TotalMultiplier, 2);
+        Assert.Equal(cooldown, skill.CooldownSeconds, 2);
+        Assert.Equal(mana, skill.ManaCost);
+        Assert.Equal(maxTargets, skill.MaxTargets);
+    }
+
+    [Fact]
+    public void RealCatalog_LightningBranchHasFourteenActivesInTiers3_4_4_3_AndItsPassive()
+    {
+        List<SkillDefinition> actives = SkillCatalog.All()
+            .Where(s => s.KindValue == SkillKind.Active && s.BranchValue == SkillBranch.Lightning)
+            .ToList();
+
+        Assert.Equal(14, actives.Count);
+        Assert.Equal(new[] { 3, 4, 4, 3 }, Enumerable.Range(1, 4).Select(t => actives.Count(s => s.Tier == t)).ToArray());
+        Assert.All(actives, s => Assert.Equal(SkillBuild.Magic, s.BuildValue));
+
+        Assert.True(SkillCatalog.TryGet("passive_thunder_contract", out SkillDefinition passive));
+        Assert.Equal("wand_spark_shot", passive.Parent);
+    }
+
     // 마나 ÷ 쿨다운: T1/T2 1.6, T3 1.5, T4 1.25. 마나가 정수라서 목표값(비율 x 쿨다운)에서 0.5 이내면 맞는 것으로 본다.
     [Fact]
     public void RealCatalog_ManaPerCooldownFollowsTierRatio()

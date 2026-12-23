@@ -96,6 +96,17 @@ namespace Incheol.Utils
             new Node("wand_static_field", "스태틱 필드", "Active", "Magic", "Lightning", 1, "Area", "arcane_bolt", 3, 4, 8, 5f, 1.35f, 1, 6, "Circle", NoEffects),
             new Node("wand_thunder_clap", "썬더 클랩", "Active", "Magic", "Lightning", 2, "Burst", "wand_static_field", 3, 4, 14, 9f, 2.7f, 1, 5, "Circle", NoEffects),
             new Node("wand_lightning", "디바인 라이트닝", "Active", "Magic", "Lightning", 3, "Burst", "wand_thunder_clap", 3, 4, 18, 12f, 3.6f, 1, 8, "Circle", NoEffects),
+            new Node("wand_spark_shot", "스파크 샷", "Active", "Magic", "Lightning", 1, "Poke", "arcane_bolt", 3, 4, 6, 3.5f, 1.75f, 1, 1, "Line", NoEffects),
+            new Node("wand_twin_spark", "트윈 스파크", "Active", "Magic", "Lightning", 1, "Combo", "arcane_bolt", 3, 4, 6, 4f, 0.85f, 2, 2, "Line", NoEffects),
+            new Node("wand_lightning_bolt", "라이트닝 볼트", "Active", "Magic", "Lightning", 2, "Focus", "wand_spark_shot", 3, 4, 10, 6f, 2.7f, 1, 1, "Line", NoEffects),
+            new Node("wand_arc_discharge", "아크 디스차지", "Active", "Magic", "Lightning", 2, "Pierce", "wand_twin_spark", 3, 4, 13, 8f, 2.55f, 1, 8, "Line", NoEffects),
+            new Node("wand_surge_wave", "서지 웨이브", "Active", "Magic", "Lightning", 2, "Area", "wand_static_field", 3, 4, 13, 8f, 2.15f, 1, 8, "Cone", NoEffects),
+            new Node("wand_chain_lightning", "체인 라이트닝", "Active", "Magic", "Lightning", 3, "Combo", "wand_lightning_bolt", 3, 4, 15, 10f, 1.15f, 4, 3, "Line", NoEffects),
+            new Node("wand_thunder_pillar", "썬더 필라", "Active", "Magic", "Lightning", 3, "Channel", "wand_surge_wave", 3, 4, 21, 14f, 1f, 4, 6, "Circle", NoEffects),
+            new Node("wand_overcharge_shot", "오버차지 샷", "Active", "Magic", "Lightning", 3, "Focus", "wand_arc_discharge", 3, 4, 18, 12f, 5.95f, 1, 1, "Line", NoEffects),
+            new Node("wand_thunderstorm", "썬더스톰", "Active", "Magic", "Lightning", 4, "Channel", "wand_thunder_pillar", 3, 4, 22, 18f, 1.45f, 4, 8, "Circle", NoEffects),
+            new Node("wand_stormlord_hammer", "스톰로드의 해머", "Active", "Magic", "Lightning", 4, "Focus", "wand_chain_lightning", 3, 4, 20, 16f, 9f, 1, 1, "Circle", NoEffects),
+            new Node("wand_lightning_stream", "라이트닝 스트림", "Active", "Magic", "Lightning", 4, "Pierce", "wand_lightning", 3, 4, 25, 20f, 8f, 1, 8, "Line", NoEffects),
             new Node("passive_battle_tempering", "배틀 템퍼링", "Passive", "Physical", "", 0, "", "knight_slash", 3, 0, 0, 0f, 0f, 1, 8, "", new[] { new Effect("MaxHp", "Character", 20f, 1), new Effect("AttackPower", "Character", 6f, 2), new Effect("Defense", "Character", 10f, 3) }),
             new Node("passive_steel_skin", "스틸 스킨", "Passive", "Physical", "", 0, "", "passive_battle_tempering", 3, 0, 0, 0f, 0f, 1, 8, "", new[] { new Effect("Defense", "Character", 50f, 1), new Effect("MaxHp", "Character", 6f, 2), new Effect("ManaRegen", "Character", 10f, 3) }),
             new Node("passive_blade_mastery", "블레이드 마스터리", "Passive", "Physical", "OneHanded", 0, "", "ohs_pierce", 3, 0, 0, 0f, 0f, 1, 8, "", new[] { new Effect("SkillCooldown", "Branch", -14f, 1), new Effect("SkillDamage", "Branch", 4f, 2), new Effect("AttackPower", "Character", 5f, 3) }),
@@ -106,6 +117,7 @@ namespace Incheol.Utils
             new Node("passive_flame_contract", "플레임 컨트랙트", "Passive", "Magic", "Fire", 0, "", "wand_fireball", 3, 0, 0, 0f, 0f, 1, 8, "", new[] { new Effect("SkillDamage", "Branch", 16f, 1), new Effect("SkillManaCost", "Branch", -6f, 2), new Effect("AttackPower", "Character", 5f, 3) }),
             new Node("passive_frost_oath", "프로스트 오스", "Passive", "Magic", "Ice", 0, "", "wand_frost_dagger", 3, 0, 0, 0f, 0f, 1, 8, "", new[] { new Effect("SkillManaCost", "Branch", -25f, 1), new Effect("SkillDamage", "Branch", 5f, 2), new Effect("MaxMp", "Character", 8f, 3) }),
             new Node("passive_wind_blessing", "윈드 블레싱", "Passive", "Magic", "Wind", 0, "", "wand_wind_blade", 3, 0, 0, 0f, 0f, 1, 8, "", new[] { new Effect("SkillCooldown", "Branch", -14f, 1), new Effect("SkillDamage", "Branch", 4f, 2), new Effect("ManaRegen", "Character", 8f, 3) }),
+            new Node("passive_thunder_contract", "썬더 컨트랙트", "Passive", "Magic", "Lightning", 0, "", "wand_spark_shot", 3, 0, 0, 0f, 0f, 1, 8, "", new[] { new Effect("SkillDamage", "Branch", 16f, 1), new Effect("SkillCooldown", "Branch", -5f, 2), new Effect("AttackPower", "Character", 5f, 3) }),
         };
     }
 }
