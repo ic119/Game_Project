@@ -284,10 +284,10 @@ public class GameRoomTests : IDisposable
         room.Join(plain, new FakeSender());
         room.Join(boosted, new FakeSender());
 
-        room.RegenerateMana(2f); // 기본 2.5%/초 -> 5, 패시브 +100% -> 10
+        room.RegenerateMana(2f); // 기본 3.0%/초 -> 6, 패시브 +100% -> 12
 
-        Assert.Equal(5, plain.CurrentMp);
-        Assert.Equal(10, boosted.CurrentMp);
+        Assert.Equal(6, plain.CurrentMp);
+        Assert.Equal(12, boosted.CurrentMp);
     }
 
     private static PlayerInfo ManaPlayer(long id, int maxMp, int currentMp)
@@ -344,11 +344,11 @@ public class GameRoomTests : IDisposable
         room.Join(ManaPlayer(1, 100, 0), owner);
         room.TryGetInfo(1, out PlayerInfo? info);
 
-        // 기본 설정은 초당 최대 마나의 2.5%(CombatTuning.ManaRegenPercentPerSecond) = 2.5/초.
-        room.RegenerateMana(1f);
-        Assert.Equal(2, info!.CurrentMp);  // 소수점 0.5는 모아 둔다
-        room.RegenerateMana(1f);
-        Assert.Equal(5, info.CurrentMp);   // 0.5 + 2.5 = 3.0 -> 3이 더해진다
+        // 기본 설정은 초당 최대 마나의 3.0%(CombatTuning.ManaRegenPercentPerSecond) = 3.0/초.
+        room.RegenerateMana(0.5f);
+        Assert.Equal(1, info!.CurrentMp);  // 1.5 중 1만 더하고 소수점 0.5는 모아 둔다
+        room.RegenerateMana(0.5f);
+        Assert.Equal(3, info.CurrentMp);   // 0.5 + 1.5 = 2.0 -> 2가 더해진다
 
         Assert.Contains(OpCode.Game_PlayerMpUpdate, owner.OpCodes);
     }

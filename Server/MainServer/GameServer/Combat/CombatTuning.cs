@@ -46,7 +46,7 @@ namespace GameServer.Combat
 
         // 마나 자연 회복: 초당 최대 마나의 몇 %를 회복할지. 0이면 자연 회복을 끈다(체력처럼 레벨업/부활로만 차는 방식).
         // 2.5이면 최대 마나가 가득 차는 데 40초가 걸린다. 근거와 스킬 소모량 가이드는 Server/마나_밸런싱_공식.txt에 있다.
-        public double ManaRegenPercentPerSecond { get; init; } = 2.5;
+        public double ManaRegenPercentPerSecond { get; init; } = 3.0;
 
         public float MaxAttackRangeSquared => MaxAttackRange * MaxAttackRange;
 

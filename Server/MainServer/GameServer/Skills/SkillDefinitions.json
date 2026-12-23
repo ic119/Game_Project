@@ -989,7 +989,7 @@
     "id": "passive_frost_oath", "name": "프로스트 오스", "kind": "Passive", "build": "Magic", "branch": "Ice",
     "parent": "wand_frost_dagger", "parentMinStep": 3, "progressEvent": "BranchHit",
     "effects": [
-      { "stat": "SkillManaCost", "scope": "Branch", "percent": -25, "unlockGrade": "Beginner" },
+      { "stat": "SkillManaCost", "scope": "Branch", "percent": -15, "unlockGrade": "Beginner" },
       { "stat": "SkillDamage", "scope": "Branch", "percent": 5, "unlockGrade": "Intermediate" },
       { "stat": "MaxMp", "scope": "Character", "percent": 8, "unlockGrade": "Advanced" }
     ]

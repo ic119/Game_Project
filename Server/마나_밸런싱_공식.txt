@@ -26,14 +26,14 @@
   지능     = 기본 지능 + StatGrowth.BonusAtLevel(레벨)        // 레벨 성장 보너스 = (레벨-1) / 2 (정수 나눗셈)
   최대 마나 = 30 + 지능 * 3 + (레벨 - 1) * 3
 
-  초당 회복량 = 최대 마나 * 2.5%                              // CombatTuning.ManaRegenPercentPerSecond (0이면 자연 회복 끔)
+  초당 회복량 = 최대 마나 * 3.0%                              // CombatTuning.ManaRegenPercentPerSecond (0이면 자연 회복 끔)
 
   비교(체력): 최대 체력 = 100 + 민첩 * 5 + (레벨 - 1) * 10
 
 상수 위치(셋은 같은 값이어야 하며, 테스트가 일치를 검사한다)
   서버 : GameServer/Combat/CombatStatCalculator.cs   BaseMaxMp=30, MaxMpPerIntel=3, MaxMpPerLevel=3
   클라 : Client/Assets/@Scripts/Utils/ManaFormula.cs 같은 값
-  회복 : GameServer/appsettings.json "Combat": { "ManaRegenPercentPerSecond": 2.5 } (CombatTuning에서 검증, 범위 0~50)
+  회복 : GameServer/appsettings.json "Combat": { "ManaRegenPercentPerSecond": 3.0 } (CombatTuning에서 검증, 범위 0~50)
 
 
 3. 레벨별 값 (기본 지능 10 기준)
@@ -61,7 +61,7 @@
 4. 지능 1당 효과
 ----------------
 
-  지능 +1 -> 최대 마나 +3, 초당 회복 +0.075 (2.5% 기준)
+  지능 +1 -> 최대 마나 +3, 초당 회복 +0.09 (3.0% 기준)
   비교 : 민첩 +1 -> 최대 체력 +5 (그리고 방어력 +0.5)
 
   최대 마나에서 지능이 차지하는 비중 : 1레벨 50%(30/60) -> 50레벨 약 37%(102/279).
