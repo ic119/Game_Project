@@ -95,7 +95,7 @@ namespace GameServer.Networking
 
                     foreach (long monsterId in room.FindSkillTargets(skill, cast.X, cast.Z, cast.RotationY, cast.Modifiers.LengthScale))
                     {
-                        MonsterAttackResult result = room.ApplyMonsterAttack(monsterId, playerId, attackPower, timestamp);
+                        MonsterAttackResult result = room.ApplyMonsterAttack(monsterId, playerId, attackPower, timestamp, skill.Hits);
                         ProcessMonsterAttackResult(monsterId, playerId, attacker, result);
                         if (result.Hit)
                         {

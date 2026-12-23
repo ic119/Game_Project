@@ -150,4 +150,29 @@ public class CombatStatCalculatorTests
 
         Assert.Equal(expectedDamage, actualDamage);
     }
+
+    [Theory]
+    [InlineData(20, 13, 1, 7)]  // 단일 타격은 방어력을 그대로 뺀다
+    [InlineData(20, 13, 0, 7)]
+    [InlineData(20, 13, 3, 16)] // 13 / 3 = 4.33 -> 4
+    [InlineData(20, 13, 5, 17)] // 13 / 5 = 2.6 -> 3
+    [InlineData(20, 5, 2, 17)]  // 5 / 2 = 2.5 -> 3 (반올림)
+    [InlineData(2, 100, 5, 1)]  // 나눠도 최소 1
+    public void ApplyDefenseSplitAcrossHits_DividesDefenseByHitCount(int rawDamage, int defense, int hits, int expectedDamage)
+    {
+        Assert.Equal(expectedDamage, CombatStatCalculator.ApplyDefenseSplitAcrossHits(rawDamage, defense, hits));
+    }
+
+    [Fact]
+    public void ApplyDefenseSplitAcrossHits_TotalDamageNoLessThanPerHitDefense()
+    {
+        const int rawPerHit = 20;
+        const int defense = 13;
+        for (int hits = 2; hits <= 6; hits++)
+        {
+            int split = CombatStatCalculator.ApplyDefenseSplitAcrossHits(rawPerHit, defense, hits) * hits;
+            int perHit = CombatStatCalculator.ApplyDefense(rawPerHit, defense) * hits;
+            Assert.True(split >= perHit, $"hits={hits}: split={split}, perHit={perHit}");
+        }
+    }
 }

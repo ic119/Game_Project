@@ -17,7 +17,8 @@ namespace GameServer.Networking
         // 데미지 계산(공격력-방어력)과 사망/리스폰 판정, 브로드캐스트까지 전부 여기서 처리한다 -
         // 몬스터의 Defense/HP를 아는 유일한 주체가 GameRoom(서버)이기 때문에, 서버가 최종 결과(RemainingHp)를
         // 직접 만들어 중계한다(플레이어 간 전투도 ApplyPlayerAttack에서 같은 방식으로 처리한다).
-        public MonsterAttackResult ApplyMonsterAttack(long monsterId, long attackerId, int attackerAttackPower, long timestamp)
+        // hitsInCast는 다단 히트 스킬의 한 시전 총 타수다. 방어력을 타수로 나눠 차감한다(CombatStatCalculator.ApplyDefenseSplitAcrossHits).
+        public MonsterAttackResult ApplyMonsterAttack(long monsterId, long attackerId, int attackerAttackPower, long timestamp, int hitsInCast = 1)
         {
             if (!_monsters.TryGetValue(monsterId, out var runtime))
             {
@@ -41,7 +42,7 @@ namespace GameServer.Networking
                 }
 
                 hpRatioBeforeHit = runtime.Info.MaxHp > 0 ? (float)runtime.Info.CurrentHp / runtime.Info.MaxHp : 0f;
-                damage = Math.Max(1, attackerAttackPower - runtime.Info.Defense);
+                damage = CombatStatCalculator.ApplyDefenseSplitAcrossHits(attackerAttackPower, runtime.Info.Defense, hitsInCast);
                 runtime.Info.CurrentHp = Math.Max(0, runtime.Info.CurrentHp - damage);
                 remainingHp = runtime.Info.CurrentHp;
                 killedByThisAttack = remainingHp <= 0;

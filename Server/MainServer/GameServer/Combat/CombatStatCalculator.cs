@@ -66,6 +66,18 @@ namespace GameServer.Combat
             return Math.Max(1, rawDamage - defense);
         }
 
+        // 다단 히트 스킬의 한 타 피해. 방어력은 한 시전이 받는 총량을 타수로 나눠 타마다 차감한다(반올림) - 타수가 많은 스킬이
+        // 타마다 방어력을 전부 물어 불리해지지 않게 하려는 규칙이다. hitsInCast가 1이하이면 ApplyDefense와 같다.
+        public static int ApplyDefenseSplitAcrossHits(int rawDamage, int defense, int hitsInCast)
+        {
+            if (hitsInCast <= 1)
+            {
+                return ApplyDefense(rawDamage, defense);
+            }
+
+            return Math.Max(1, rawDamage - (int)Math.Round(defense / (double)hitsInCast, MidpointRounding.AwayFromZero));
+        }
+
         // level 인자의 의미는 CalculateMaxHp와 같다(생략하면 snapshot.Level).
         public static (int AttackPower, int Defense) Calculate(CharacterSnapshot snapshot, int? level = null)
         {

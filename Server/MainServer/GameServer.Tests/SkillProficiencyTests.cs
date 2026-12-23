@@ -398,6 +398,21 @@ public class SkillProficiencyTests : IDisposable
     }
 
     [Fact]
+    public void ApplyMonsterAttack_MultiHitCast_SplitsDefenseAcrossHits()
+    {
+        // TestMonster: 체력 100, 방어력 2. 2타짜리 시전이면 한 타 방어력 1이라 52 -> 51 피해, 단일이면 50 피해.
+        GameRoom multi = RoomWith("TestMonster", out long multiId, (1, 0f, new RecordingSender(), null));
+        multi.ApplyMonsterAttack(multiId, 1, 52, 0, hitsInCast: 2);
+        MonsterAttackResult afterMulti = multi.ApplyMonsterAttack(multiId, 1, 1, 0, hitsInCast: 2);
+        Assert.Equal(0.49f, afterMulti.HpRatioBeforeHit, 3);
+
+        GameRoom single = RoomWith("TestMonster", out long singleId, (1, 0f, new RecordingSender(), null));
+        single.ApplyMonsterAttack(singleId, 1, 52, 0);
+        MonsterAttackResult afterSingle = single.ApplyMonsterAttack(singleId, 1, 1, 0);
+        Assert.Equal(0.5f, afterSingle.HpRatioBeforeHit, 3);
+    }
+
+    [Fact]
     public void ApplyMonsterAttack_ZeroRewardMonster_DoesNotCountForProgress()
     {
         GameRoom room = RoomWith("TestBossSlam", out long monsterId, (1, 0f, new RecordingSender(), null));
