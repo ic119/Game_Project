@@ -60,6 +60,12 @@ namespace GameServer.Combat
             return Math.Max(1, (int)Math.Round(maxHp * healPercent / 100f));
         }
 
+        // 정수 능력치에 패시브 보정(%)을 곱한다(반올림). percent가 0이하면 그대로다.
+        public static int ApplyPercent(int value, float percent)
+        {
+            return percent <= 0f ? value : (int)MathF.Round(value * (1f + percent / 100f));
+        }
+
         // 방어력을 적용한 최종 피해량. 방어력이 아무리 높아도 최소 1은 들어간다(클라이언트 표시 공식과 동일).
         public static int ApplyDefense(int rawDamage, int defense)
         {

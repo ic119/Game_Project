@@ -58,6 +58,13 @@ namespace Shared.Networking.Packets
 
         // 서버 전용 마나 회복 상태(네트워크로 나가지 않는다). 매 틱 늘어나는 소수점 단위 회복량을 모아 두었다가 1 이상이 되면
         // CurrentMp에 더하고, 마지막으로 본인에게 마나를 알린 시각(UTC ticks)을 기억해 알림이 너무 자주 나가지 않게 한다.
+        // 서버 전용 패시브 능력치 보정(%, 네트워크로 나가지 않는다). PlayerSkillBook.GetCharacterBonuses 결과를 PlayerCombatStats가 넣고,
+        // 방어력/최대 체력/최대 마나/마나 회복을 처음부터 다시 계산할 때 곱한다.
+        public float PassiveMaxHpPercent { get; set; }
+        public float PassiveDefensePercent { get; set; }
+        public float PassiveMaxMpPercent { get; set; }
+        public float PassiveManaRegenPercent { get; set; }
+
         public float ManaRegenRemainder { get; set; }
         public long LastManaSentAtUtcTicks { get; set; }
 

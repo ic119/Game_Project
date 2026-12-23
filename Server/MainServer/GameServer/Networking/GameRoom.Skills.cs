@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using GameServer.Combat;
 using GameServer.Items;
 using GameServer.Skills;
 using Shared;
@@ -229,6 +230,42 @@ namespace GameServer.Networking
             return weapon != WeaponKind.None && SkillCatalog.TryGetRoot(build, out root);
         }
 
+        // 패시브 능력치 보정(최대 체력/방어력/최대 마나/마나 회복)이 바뀌었으면 PlayerInfo에 반영하고, 바뀐 최대 체력은 주변에(Game_PlayerHpBroadcast),
+        // 최대 마나는 본인에게 알린다. 패시브의 등급/레벨이 오르거나 새로 배울 때 부른다. 바뀐 게 없으면 아무것도 하지 않는다.
+        public void RefreshPassiveStats(long playerId, PlayerSkillBook book)
+        {
+            if (!_players.TryGetValue(playerId, out var entry))
+            {
+                return;
+            }
+
+            PlayerInfo player = entry.Info;
+            PassiveStatChange change = PlayerCombatStats.ApplyPassiveBonuses(player, book.GetCharacterBonuses(SkillProgression.Current));
+            if (!change.Changed)
+            {
+                return;
+            }
+
+            if (change.HpChanged)
+            {
+                int currentHp;
+                int maxHp;
+                lock (player)
+                {
+                    currentHp = player.CurrentHp;
+                    maxHp = player.MaxHp;
+                }
+
+                var broadcast = new S2CPlayerHpBroadcast { PlayerId = playerId, CurrentHp = currentHp, MaxHp = maxHp };
+                SendToViewersOfPlayer(playerId, OpCode.Game_PlayerHpBroadcast, broadcast.Encode());
+            }
+
+            if (change.MpChanged)
+            {
+                SendManaUpdate(player, force: true);
+            }
+        }
+
         // 숙련 적립 결과를 알린다: 바뀐 노드의 진행도는 본인에게만(Game_SkillProgressNotify), 승급은 본인과 보고 있는 사람에게
         // (Game_SkillGradeUpBroadcast). 시전/기본 공격(ClientSession)과 피격(몬스터 AI 틱)이 같이 쓴다.
         public void NotifySkillProgress(long playerId, PlayerSkillBook book, SkillProgressReport report)
@@ -237,6 +274,8 @@ namespace GameServer.Networking
             {
                 return;
             }
+
+            RefreshPassiveStats(playerId, book);
 
             var notify = new S2CSkillProgressNotify();
             foreach (string skillId in report.ChangedSkillIds.Distinct())

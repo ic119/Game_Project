@@ -63,7 +63,7 @@ namespace GameServer.Networking
                         continue;
                     }
 
-                    player.ManaRegenRemainder += CombatStatCalculator.CalculateManaRegenPerSecond(player.MaxMp, percentPerSecond) * deltaSeconds;
+                    player.ManaRegenRemainder += CombatStatCalculator.CalculateManaRegenPerSecond(player.MaxMp, percentPerSecond) * (1f + player.PassiveManaRegenPercent / 100f) * deltaSeconds;
                     int whole = (int)player.ManaRegenRemainder;
                     if (whole <= 0)
                     {

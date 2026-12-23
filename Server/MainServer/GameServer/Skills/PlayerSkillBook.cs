@@ -40,6 +40,12 @@ namespace GameServer.Skills
         public float ApplyCooldown(float baseCooldownSeconds) => baseCooldownSeconds * CooldownScale;
     }
 
+    // 패시브가 주는 캐릭터 능력치 보정(%). 최대 체력/방어력/최대 마나/마나 회복은 스킬이 아니라 캐릭터 값에 곱해진다.
+    public readonly record struct CharacterBonuses(float MaxHpPercent, float DefensePercent, float MaxMpPercent, float ManaRegenPercent)
+    {
+        public static readonly CharacterBonuses None = new(0f, 0f, 0f, 0f);
+    }
+
     // 숙련 적립 결과: 진행도(등급/레벨/숙련도/승급 카운터)가 바뀐 노드와, 등급이 오른 노드(오른 뒤의 등급).
     // 세션/방은 바뀐 노드만 본인에게 알리고(Game_SkillProgressNotify), 승급은 주변에도 알린다(Game_SkillGradeUpBroadcast).
     public sealed class SkillProgressReport
@@ -594,7 +600,7 @@ namespace GameServer.Skills
         // 이 스킬을 쓸 때의 최종 배율: 등급/레벨 배율(SkillProgression.json) x 습득한 패시브 효과.
         // 같은 값에 걸리는 패시브끼리는 더하고 등급 배율과는 곱한다. 공격력 %는 최종 피해 배율에 곱한다.
         // 최종 쿨다운/마나 배율은 하한(MinCooldownScale/MinManaCostScale) 아래로 내려가지 않는다.
-        // 최대 체력/방어력/최대 마나/마나 회복 같은 캐릭터 능력치 효과는 여기서 다루지 않는다(단계 4에서 능력치 계산에 붙인다).
+        // 최대 체력/방어력/최대 마나/마나 회복 같은 캐릭터 능력치 효과는 여기서 다루지 않는다(GetCharacterBonuses).
         public SkillModifiers GetModifiers(SkillDefinition skill, SkillProgressionConfig config)
         {
             lock (_lock)
@@ -643,6 +649,43 @@ namespace GameServer.Skills
                 float mana = MathF.Max(config.MinManaCostScale, config.ManaCostScale(grade) * (1f + manaPercent / 100f));
                 float length = 1f + lengthPercent / 100f;
                 return new SkillModifiers(damage, cooldown, mana, length);
+            }
+        }
+
+        // 배운 패시브 중 적용 범위가 캐릭터 전체인 능력치 효과(MaxHp/Defense/MaxMp/ManaRegen)를 등급/레벨 비율을 곱해 더한다.
+        // 같은 능력치끼리는 더하고, 최대치/회복은 PlayerCombatStats가 곱한다. 범위가 갈래/빌드인 효과는 스킬에만 의미가 있어 무시한다.
+        public CharacterBonuses GetCharacterBonuses(SkillProgressionConfig config)
+        {
+            lock (_lock)
+            {
+                float maxHp = 0f, defense = 0f, maxMp = 0f, manaRegen = 0f;
+
+                foreach (var (passiveId, passiveProgress) in _learned)
+                {
+                    if (!SkillCatalog.TryGet(passiveId, out SkillDefinition passive) || passive.KindValue != SkillKind.Passive)
+                    {
+                        continue;
+                    }
+
+                    foreach (PassiveEffectDefinition effect in passive.Effects)
+                    {
+                        if (effect.ScopeKind != PassiveScope.Character)
+                        {
+                            continue;
+                        }
+
+                        float percent = effect.Percent * config.PassiveEffectRatio(effect.UnlockGradeKind, passiveProgress.Grade, passiveProgress.Level);
+                        switch (effect.StatKind)
+                        {
+                            case PassiveStat.MaxHp: maxHp += percent; break;
+                            case PassiveStat.Defense: defense += percent; break;
+                            case PassiveStat.MaxMp: maxMp += percent; break;
+                            case PassiveStat.ManaRegen: manaRegen += percent; break;
+                        }
+                    }
+                }
+
+                return new CharacterBonuses(maxHp, defense, maxMp, manaRegen);
             }
         }
     }

@@ -191,6 +191,7 @@ namespace GameServer.Networking
 
             if (status == SkillLearnStatus.Learned)
             {
+                _room?.RefreshPassiveStats(playerId, book);
                 SendSkillBook();
                 SaveSkillBookIfChanged();
             }

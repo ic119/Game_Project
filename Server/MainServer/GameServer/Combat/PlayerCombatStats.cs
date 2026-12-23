@@ -1,3 +1,4 @@
+using GameServer.Skills;
 using Shared.Networking.Packets;
 
 namespace GameServer.Combat
@@ -9,6 +10,9 @@ namespace GameServer.Combat
     // 성장 보너스가 두 번 더해지거나 되돌아간다. 그래서 PlayerInfo에 서버 전용 기준값(BaseStr/BaseAgi/장비 보너스)을 두고,
     // 값이 바뀔 때마다 "현재 레벨 + 기준값"으로 절대값을 다시 계산한다. PlayerInfo.CurrentHp와 같은 이유로 PlayerInfo 인스턴스를
     // lock으로 보호한다(GameRoom.TryDamagePlayer와 같은 규칙) - 몬스터 AI 틱, 여러 세션이 동시에 만진다.
+    // ApplyPassiveBonuses 결과: 값이 바뀌었는지, 최대 체력/최대 마나가 바뀌었는지(호출측이 알림을 보낼지 정한다).
+    public readonly record struct PassiveStatChange(bool Changed, bool HpChanged, bool MpChanged);
+
     public static class PlayerCombatStats
     {
         // 입장(Game_EnterRequest)과 장비 변경(Game_StatUpdateRequest 재조회 결과) 때: DB 스냅샷의 기본 str/agi와 장비 보너스를
@@ -40,13 +44,65 @@ namespace GameServer.Combat
             lock (info)
             {
                 Recalculate(info);
-                info.MaxHp = CombatStatCalculator.CalculateMaxHp(info.BaseAgi, info.Level);
+                info.MaxHp = CombatStatCalculator.ApplyPercent(CombatStatCalculator.CalculateMaxHp(info.BaseAgi, info.Level), info.PassiveMaxHpPercent);
                 info.CurrentHp = info.MaxHp;
-                info.MaxMp = CombatStatCalculator.CalculateMaxMp(info.BaseIntel, info.Level);
+                info.MaxMp = CombatStatCalculator.ApplyPercent(CombatStatCalculator.CalculateMaxMp(info.BaseIntel, info.Level), info.PassiveMaxMpPercent);
                 info.CurrentMp = info.MaxMp;
                 info.ManaRegenRemainder = 0f;
                 return (info.CurrentHp, info.MaxHp);
             }
+        }
+
+        // 패시브 능력치 보정(PlayerSkillBook.GetCharacterBonuses)을 PlayerInfo에 넣고 방어력/최대 체력/최대 마나를 처음부터 다시 계산한다.
+        // 최대치가 바뀌면 현재 체력/마나는 비율을 유지한다(살아 있으면 최소 1) - 입장 직후(가득 찬 상태, 이어받은 상태)에도 같은 규칙이라
+        // 다시 접속하거나 패시브를 올려 공짜로 회복할 수 없다. 레벨업은 별도로 가득 채운다(ApplyLevelUp). 바뀐 값이 없으면 Changed=false.
+        public static PassiveStatChange ApplyPassiveBonuses(PlayerInfo info, CharacterBonuses bonuses)
+        {
+            lock (info)
+            {
+                bool changed = info.PassiveMaxHpPercent != bonuses.MaxHpPercent || info.PassiveDefensePercent != bonuses.DefensePercent
+                    || info.PassiveMaxMpPercent != bonuses.MaxMpPercent || info.PassiveManaRegenPercent != bonuses.ManaRegenPercent;
+                if (!changed)
+                {
+                    return default;
+                }
+
+                info.PassiveMaxHpPercent = bonuses.MaxHpPercent;
+                info.PassiveDefensePercent = bonuses.DefensePercent;
+                info.PassiveMaxMpPercent = bonuses.MaxMpPercent;
+                info.PassiveManaRegenPercent = bonuses.ManaRegenPercent;
+
+                Recalculate(info);
+
+                int newMaxHp = CombatStatCalculator.ApplyPercent(CombatStatCalculator.CalculateMaxHp(info.BaseAgi, info.Level), info.PassiveMaxHpPercent);
+                int newMaxMp = CombatStatCalculator.ApplyPercent(CombatStatCalculator.CalculateMaxMp(info.BaseIntel, info.Level), info.PassiveMaxMpPercent);
+                bool hpChanged = newMaxHp != info.MaxHp;
+                bool mpChanged = newMaxMp != info.MaxMp;
+
+                if (hpChanged)
+                {
+                    info.CurrentHp = ScaleCurrent(info.CurrentHp, info.MaxHp, newMaxHp);
+                    info.MaxHp = newMaxHp;
+                }
+
+                if (mpChanged)
+                {
+                    info.CurrentMp = ScaleCurrent(info.CurrentMp, info.MaxMp, newMaxMp);
+                    info.MaxMp = newMaxMp;
+                }
+
+                return new PassiveStatChange(true, hpChanged, mpChanged);
+            }
+        }
+
+        private static int ScaleCurrent(int current, int oldMax, int newMax)
+        {
+            if (current <= 0 || oldMax <= 0)
+            {
+                return Math.Max(0, Math.Min(current, newMax));
+            }
+
+            return Math.Clamp((int)MathF.Round((float)current * newMax / oldMax), 1, newMax);
         }
 
         // 현재 마나와 최대 마나를 한 번에(같은 시점 값으로) 읽는다. 마나는 몬스터 AI 틱/세션 스레드가 함께 만지므로 lock 안에서 읽는다.
@@ -63,6 +119,7 @@ namespace GameServer.Combat
         {
             (info.AttackPower, info.Defense) = CombatStatCalculator.Calculate(
                 info.BaseStr, info.BaseAgi, info.Level, info.EquipmentAttackBonus, info.EquipmentDefenseBonus);
+            info.Defense = CombatStatCalculator.ApplyPercent(info.Defense, info.PassiveDefensePercent);
         }
     }
 }

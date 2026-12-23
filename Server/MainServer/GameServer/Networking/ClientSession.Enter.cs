@@ -143,6 +143,9 @@ namespace GameServer.Networking
 
             _skillBook = skillBook;
 
+            // 패시브의 최대 체력/방어력/최대 마나/마나 회복 보정을 입장 전에 반영한다(이어받은 체력/마나는 비율을 유지한다).
+            PlayerCombatStats.ApplyPassiveBonuses(info, skillBook.GetCharacterBonuses(SkillProgression.Current));
+
             GameRoom room = _mapRooms.GetOrCreate(info.MapId);
             _room = room;
             _mapId = info.MapId;
