@@ -6,12 +6,9 @@ namespace GameServer.Tests;
 
 // 클라이언트 SkillTable(Utils/SkillTable.cs)과 PlayerSkillState가 서버 Skills/SkillDefinitions.json, SkillProgression.json과 같은 값을 갖는지 검사한다.
 // 클라이언트에 스킬이 있는데 서버에 없거나(서버가 거부할 요청), 값이 다르면(마나 부족 표시/모션 길이 어긋남) 여기서 실패한다.
-// 스킬은 id로 비교한다(스킬 트리 노드는 슬롯이 없다). 슬롯/해금 레벨은 예전 (무기, 슬롯) 경로의 16개만 갖고 단계 7에서 지운다.
+// 스킬은 id로 비교한다(액티브 112개 전부가 클라이언트 표에 있어야 한다).
 public class SkillTableParityTests
 {
-    // 클라이언트 SkillTable에 모든 액티브가 들어 있어야 하는 갈래. 나머지 갈래는 단계 6에서 데이터와 함께 채운다(기존 16개는 슬롯 경로로 이미 있다).
-    private static readonly SkillBranch[] ClientCompleteBranches = { SkillBranch.OneHanded };
-
     [Fact]
     public void EveryClientSkill_MatchesServerDefinition()
     {
@@ -24,8 +21,6 @@ public class SkillTableParityTests
 
             Assert.Equal(server.Name, client.Name);
             Assert.Equal((int)Enum.Parse<WeaponKind>(server.WeaponType, ignoreCase: true), client.WeaponIndex);
-            Assert.Equal(server.Slot, client.Slot);
-            Assert.Equal(server.UnlockLevel, client.UnlockLevel);
             Assert.Equal(server.ManaCost, client.ManaCost);
             Assert.Equal(server.CooldownSeconds, client.CooldownSeconds, 3);
             Assert.Equal(server.CastLockSeconds, client.CastLockSeconds, 3);
@@ -45,26 +40,11 @@ public class SkillTableParityTests
     }
 
     [Fact]
-    public void EveryServerSkill_InClientCompleteBranchesOrSlotPath_HasClientEntry()
+    public void EveryServerActive_HasClientEntry()
     {
         foreach (SkillDefinition server in SkillCatalog.All().Where(s => s.KindValue == SkillKind.Active))
         {
-            bool required = server.Slot > 0 || ClientCompleteBranches.Contains(server.BranchValue);
-            if (!required)
-            {
-                continue;
-            }
-
             Assert.True(SkillTable.TryGetById(server.Id, out _), $"클라이언트 SkillTable에 {server.Id}이 없음");
-        }
-    }
-
-    [Fact]
-    public void SlotUnlockLevels_MatchServerCatalog()
-    {
-        for (int slot = 1; slot <= SkillTable.SlotCount; slot++)
-        {
-            Assert.Equal(SkillCatalog.UnlockLevelBySlot[slot], SkillTable.SlotUnlockLevels[slot]);
         }
     }
 
@@ -75,13 +55,6 @@ public class SkillTableParityTests
         foreach (SkillTable.Entry entry in SkillTable.All)
         {
             Assert.InRange(entry.AnimatorSkillIndex, 1, 7);
-        }
-
-        // 예전 슬롯 경로의 16개는 무기 안에서 모션이 겹치지 않는다.
-        foreach (var group in SkillTable.All.Where(e => e.Slot > 0).GroupBy(e => e.WeaponIndex))
-        {
-            var indices = group.Select(e => e.AnimatorSkillIndex).ToList();
-            Assert.Equal(indices.Count, indices.Distinct().Count());
         }
     }
 

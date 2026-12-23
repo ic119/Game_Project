@@ -17,7 +17,7 @@ public class SkillCatalogTests
     };
 
     // 한손검 갈래의 유효한 액티브(쿨다운당 총 배율 1.5 / 5 = 0.3).
-    private static SkillDefinition Active(string id = "s1", int tier = 1, string parent = "root", int slot = 0, int unlockLevel = 0, string shape = "Line") => new()
+    private static SkillDefinition Active(string id = "s1", int tier = 1, string parent = "root", string shape = "Line") => new()
     {
         Id = id,
         Name = id,
@@ -29,8 +29,6 @@ public class SkillCatalogTests
         Parent = parent,
         ParentMinStep = 3,
         WeaponType = "OneHanded",
-        Slot = slot,
-        UnlockLevel = unlockLevel,
         ManaCost = 10,
         CooldownSeconds = 5,
         CastLockSeconds = 0.5f,
@@ -71,47 +69,6 @@ public class SkillCatalogTests
     }
 
     // --- 실제 데이터 ---
-
-    [Theory]
-    [InlineData(WeaponKind.OneHanded)]
-    [InlineData(WeaponKind.TwoHanded)]
-    [InlineData(WeaponKind.Wand)]
-    [InlineData(WeaponKind.Spear)]
-    public void RealCatalog_EveryWeaponHasFourSkillsUnlockingAtLevels3_6_9_12(WeaponKind weapon)
-    {
-        int[] expectedLevels = { 3, 6, 9, 12 };
-
-        for (int slot = 1; slot <= 4; slot++)
-        {
-            Assert.True(SkillCatalog.TryGet(weapon, slot, out SkillDefinition skill), $"{weapon} 슬롯 {slot} 없음");
-            Assert.Equal(expectedLevels[slot - 1], skill.UnlockLevel);
-        }
-    }
-
-    [Theory]
-    [InlineData(WeaponKind.OneHanded)]
-    [InlineData(WeaponKind.TwoHanded)]
-    [InlineData(WeaponKind.Wand)]
-    [InlineData(WeaponKind.Spear)]
-    public void RealCatalog_ManaCostAndCooldownGrowWithSlot(WeaponKind weapon)
-    {
-        var skills = Enumerable.Range(1, 4)
-            .Select(slot => { SkillCatalog.TryGet(weapon, slot, out SkillDefinition s); return s; })
-            .ToList();
-
-        for (int i = 1; i < skills.Count; i++)
-        {
-            Assert.True(skills[i].ManaCost > skills[i - 1].ManaCost, $"{weapon} 슬롯 {i + 1} 마나");
-            Assert.True(skills[i].CooldownSeconds > skills[i - 1].CooldownSeconds, $"{weapon} 슬롯 {i + 1} 쿨다운");
-        }
-    }
-
-    [Fact]
-    public void RealCatalog_SlotPathKeepsSixteenSkills_AndNoWeaponCanCast()
-    {
-        Assert.Equal(16, SkillCatalog.SlotSkills().Count());
-        Assert.False(SkillCatalog.TryGet(WeaponKind.None, 1, out _));
-    }
 
     [Fact]
     public void RealCatalog_HasBothRoots_AndIdLookupFindsEveryNode()
@@ -185,7 +142,7 @@ public class SkillCatalogTests
     [Fact]
     public void RealCatalog_SpearFlurryIsThreeHitsTotaling300Percent()
     {
-        Assert.True(SkillCatalog.TryGet(WeaponKind.Spear, 1, out SkillDefinition flurry));
+        Assert.True(SkillCatalog.TryGet("spear_flurry", out SkillDefinition flurry));
 
         Assert.Equal(3, flurry.Hits);
         Assert.True(flurry.HitIntervalSeconds > 0f);
@@ -603,27 +560,18 @@ public class SkillCatalogTests
         SkillCatalogData result = SkillCatalog.Build(new[]
         {
             Root(),
-            Active("a", 1, slot: 1, unlockLevel: 3),
+            Active("a", 1),
             Active("b", 2, "a", shape: "Circle"),
             Active("c", 3, "b", shape: "Cone"),
             Passive("p", "a", "OneHanded", "BranchHit", Effect("SkillCooldown", "Branch", -14, "Beginner"))
         });
 
         Assert.Equal(5, result.ById.Count);
-        Assert.Single(result.BySlot);
     }
 
     [Fact]
-    public void Build_RejectsWrongUnlockLevelForSlot()
+    public void Build_RejectsDuplicateId()
     {
-        AssertRejected("UnlockLevel", Root(), Active(slot: 2, unlockLevel: 3));
-        AssertRejected("UnlockLevel", Root(), Active(slot: 0, unlockLevel: 3));
-    }
-
-    [Fact]
-    public void Build_RejectsDuplicateWeaponSlotAndDuplicateId()
-    {
-        AssertRejected("중복", Root(), Active("a", slot: 1, unlockLevel: 3), Active("b", slot: 1, unlockLevel: 3));
         AssertRejected("중복", Root(), Active("a"), Active("a"));
     }
 

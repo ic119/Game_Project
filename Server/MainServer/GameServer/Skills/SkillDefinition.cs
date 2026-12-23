@@ -147,11 +147,6 @@ namespace GameServer.Skills
         // WeaponKind 이름("OneHanded" 등). 이 종류의 무기를 들고 있어야 쓸 수 있다. 마법 갈래는 Wand. 루트/패시브는 비운다.
         public string WeaponType { get; init; } = string.Empty;
 
-        // 예전 (무기, 슬롯) 경로용 숫자 키 1~4와 해금 레벨. 기존 16개만 갖고, 스킬 트리 전환이 끝나면(단계 7) 지운다.
-        // 값이 있으면 SkillCatalog.UnlockLevelBySlot과 반드시 같아야 한다(로드 시 검증).
-        public int Slot { get; init; }
-        public int UnlockLevel { get; init; }
-
         public int ManaCost { get; init; }
         public float CooldownSeconds { get; init; }
 

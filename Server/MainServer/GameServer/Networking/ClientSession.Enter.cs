@@ -141,8 +141,6 @@ namespace GameServer.Networking
                 }
             }
 
-            // 스킬 트리 화면(단계 5) 전까지는 레벨로 열리던 예전 스킬을 계속 지급한다(새 캐릭터도 예전처럼 레벨업으로 스킬을 얻는다).
-            skillBook.GrantLegacyUnlocks(info.Level);
             _skillBook = skillBook;
 
             GameRoom room = _mapRooms.GetOrCreate(info.MapId);

@@ -5,17 +5,15 @@ using System.Text.Json;
 
 namespace GameServer.Skills
 {
-    // 검증을 통과한 스킬 노드 목록. 키는 스킬 id이고, 예전 (무기 종류, 슬롯) 경로용 색인을 함께 갖는다(단계 7에서 제거).
+    // 검증을 통과한 스킬 노드 목록. 키는 스킬 id다.
     public sealed class SkillCatalogData
     {
-        public SkillCatalogData(IReadOnlyDictionary<string, SkillDefinition> byId, IReadOnlyDictionary<(WeaponKind Weapon, int Slot), SkillDefinition> bySlot)
+        public SkillCatalogData(IReadOnlyDictionary<string, SkillDefinition> byId)
         {
             ById = byId;
-            BySlot = bySlot;
         }
 
         public IReadOnlyDictionary<string, SkillDefinition> ById { get; }
-        public IReadOnlyDictionary<(WeaponKind Weapon, int Slot), SkillDefinition> BySlot { get; }
     }
 
     // Skills/SkillDefinitions.json(배열)을 부팅 시 한 번 로드하고 검증한다. 오타/범위를 벗어난 값/트리 구조 오류/밸런스 위반은
@@ -27,8 +25,6 @@ namespace GameServer.Skills
         private const string SkillsDirectoryName = "Skills";
         private const string SkillDefinitionsFileName = "SkillDefinitions.json";
 
-        public const int SlotCount = 4;
-
         // 갈래 안의 단계 범위와 노드 단계(초급 Lv1 = 1 ~ 고급 Lv10 = 30) 범위.
         public const int MaxTier = 4;
         public const int MaxStep = 30;
@@ -39,15 +35,6 @@ namespace GameServer.Skills
 
         // 부동소수 비교 여유.
         private const float Epsilon = 0.0001f;
-
-        // 슬롯 -> 해금 레벨. 예전 (무기, 슬롯) 경로 전용이며 스킬 트리 전환이 끝나면(단계 7) 지운다. 클라이언트 UI도 같은 값을 쓴다.
-        public static readonly IReadOnlyDictionary<int, int> UnlockLevelBySlot = new Dictionary<int, int>
-        {
-            [1] = 3,
-            [2] = 6,
-            [3] = 9,
-            [4] = 12
-        };
 
         private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
         private static readonly object InitLock = new();
@@ -73,7 +60,7 @@ namespace GameServer.Skills
                 if (!File.Exists(path))
                 {
                     Log.LogWarning("스킬 정의 파일이 없습니다({Path}) - 액티브 스킬을 쓸 수 없습니다.", path);
-                    _data = new SkillCatalogData(new Dictionary<string, SkillDefinition>(), new Dictionary<(WeaponKind Weapon, int Slot), SkillDefinition>());
+                    _data = new SkillCatalogData(new Dictionary<string, SkillDefinition>());
                     return;
                 }
 
@@ -97,7 +84,6 @@ namespace GameServer.Skills
         public static SkillCatalogData Build(IEnumerable<SkillDefinition> definitions)
         {
             var byId = new Dictionary<string, SkillDefinition>();
-            var bySlot = new Dictionary<(WeaponKind Weapon, int Slot), SkillDefinition>();
 
             foreach (SkillDefinition skill in definitions)
             {
@@ -125,11 +111,6 @@ namespace GameServer.Skills
                         break;
                     case SkillKind.Active:
                         ValidateActive(skill, Require);
-                        if (skill.Slot != 0)
-                        {
-                            WeaponKind weapon = Enum.Parse<WeaponKind>(skill.WeaponType, ignoreCase: true);
-                            Require(bySlot.TryAdd((weapon, skill.Slot), skill), $"{weapon} 슬롯 {skill.Slot}이 중복됩니다.");
-                        }
                         break;
                     case SkillKind.Passive:
                         ValidatePassive(skill, Require);
@@ -138,7 +119,7 @@ namespace GameServer.Skills
             }
 
             ValidateTree(byId);
-            return new SkillCatalogData(byId, bySlot);
+            return new SkillCatalogData(byId);
         }
 
         // 루트 노드: 기본 공격을 대체하는 배율만 갖는다(시전/판정 필드 없음).
@@ -148,8 +129,8 @@ namespace GameServer.Skills
             require(string.IsNullOrEmpty(skill.Parent), "루트는 선행 노드를 가질 수 없습니다.");
             require(string.IsNullOrEmpty(skill.WeaponType), "루트는 WeaponType을 갖지 않습니다(빌드로 무기를 정한다).");
             require(skill.DamageMultiplier > 0f, "DamageMultiplier는 0보다 커야 합니다.");
-            require(skill.Slot == 0 && skill.UnlockLevel == 0 && skill.ManaCost == 0 && skill.CooldownSeconds == 0f && string.IsNullOrEmpty(skill.Shape),
-                "루트는 슬롯/해금 레벨/마나/쿨다운/판정 형태를 갖지 않습니다.");
+            require(skill.ManaCost == 0 && skill.CooldownSeconds == 0f && string.IsNullOrEmpty(skill.Shape),
+                "루트는 마나/쿨다운/판정 형태를 갖지 않습니다.");
             require(string.IsNullOrEmpty(skill.ProgressEvent) && skill.Effects.Count == 0, "루트는 패시브 필드를 갖지 않습니다.");
         }
 
@@ -164,17 +145,6 @@ namespace GameServer.Skills
             bool weaponOk = TryParseEnum(skill.WeaponType, out WeaponKind weapon) && weapon != WeaponKind.None;
             require(weaponOk, $"WeaponType '{skill.WeaponType}'을(를) 알 수 없습니다.");
             require(weapon == WeaponOf(branch), $"{branch} 갈래 스킬의 WeaponType은 {WeaponOf(branch)}여야 합니다.");
-
-            if (skill.Slot != 0)
-            {
-                bool slotOk = UnlockLevelBySlot.TryGetValue(skill.Slot, out int unlockLevel);
-                require(slotOk, $"Slot은 1~{SlotCount}여야 합니다.");
-                require(skill.UnlockLevel == unlockLevel, $"UnlockLevel은 슬롯 {skill.Slot}의 해금 레벨 {unlockLevel}이어야 합니다.");
-            }
-            else
-            {
-                require(skill.UnlockLevel == 0, "슬롯이 없는 스킬은 UnlockLevel을 갖지 않습니다.");
-            }
 
             require(skill.ManaCost > 0, "ManaCost는 0보다 커야 합니다.");
             require(skill.CooldownSeconds > 0f, "CooldownSeconds는 0보다 커야 합니다.");
@@ -217,7 +187,7 @@ namespace GameServer.Skills
         {
             require(skill.Tier == 0 && skill.RoleValue == SkillRole.None, "패시브는 Tier가 0이고 Role이 비어 있어야 합니다.");
             require(!string.IsNullOrEmpty(skill.Parent), "패시브는 선행 노드가 필요합니다.");
-            require(string.IsNullOrEmpty(skill.WeaponType) && skill.Slot == 0 && skill.UnlockLevel == 0, "패시브는 WeaponType/슬롯/해금 레벨을 갖지 않습니다.");
+            require(string.IsNullOrEmpty(skill.WeaponType), "패시브는 WeaponType을 갖지 않습니다.");
             require(skill.ManaCost == 0 && skill.CooldownSeconds == 0f && skill.CastLockSeconds == 0f && string.IsNullOrEmpty(skill.Shape) && skill.DamageMultiplier == 0f,
                 "패시브는 마나/쿨다운/시전 잠금/판정 형태/배율을 갖지 않습니다.");
 
@@ -334,13 +304,6 @@ namespace GameServer.Skills
             }
         }
 
-        // 예전 (무기 종류, 슬롯) 경로. 스킬 트리 전환이 끝나면(단계 7) 지운다.
-        public static bool TryGet(WeaponKind weapon, int slot, out SkillDefinition skill)
-        {
-            EnsureLoaded();
-            return _data!.BySlot.TryGetValue((weapon, slot), out skill!);
-        }
-
         public static bool TryGet(string id, out SkillDefinition skill)
         {
             EnsureLoaded();
@@ -360,13 +323,6 @@ namespace GameServer.Skills
         {
             EnsureLoaded();
             return _data!.ById.Values;
-        }
-
-        // 예전 (무기, 슬롯) 경로로 시전되는 스킬(기존 16개).
-        public static IEnumerable<SkillDefinition> SlotSkills()
-        {
-            EnsureLoaded();
-            return _data!.BySlot.Values;
         }
     }
 }

@@ -59,7 +59,30 @@ namespace GameServer.Skills
     // MainServer는 저장된 Revision 이하의 요청을 무시한다. 쿨다운은 저장하지 않는다(서버 재시작 시 초기화).
     public sealed class PlayerSkillBook
     {
-        public const int HotbarSize = SkillCatalog.SlotCount;
+        // 핫바(숫자키 1~4) 칸 수.
+        public const int HotbarSize = 4;
+
+        // 스킬 트리 전환 전에 캐릭터 레벨(3/6/9/12)로 열리던 스킬 16개. 한 번도 저장하지 않은 캐릭터를 처음 접속시킬 때 한 번만 쓰는 이전 표다
+        // (CreateFromLegacyLevel). 이후 습득은 스킬 트리로만 한다.
+        private static readonly (WeaponKind Weapon, int Slot, int RequiredLevel, string SkillId)[] LegacySlotSkills =
+        {
+            (WeaponKind.OneHanded, 1, 3, "ohs_pierce"),
+            (WeaponKind.OneHanded, 2, 6, "ohs_whirlwind"),
+            (WeaponKind.OneHanded, 3, 9, "ohs_leap_slam"),
+            (WeaponKind.OneHanded, 4, 12, "ohs_sword_wave"),
+            (WeaponKind.TwoHanded, 1, 3, "ths_smash"),
+            (WeaponKind.TwoHanded, 2, 6, "ths_great_spin"),
+            (WeaponKind.TwoHanded, 3, 9, "ths_earth_cleave"),
+            (WeaponKind.TwoHanded, 4, 12, "ths_fury_strike"),
+            (WeaponKind.Wand, 1, 3, "wand_fireball"),
+            (WeaponKind.Wand, 2, 6, "wand_frost_nova"),
+            (WeaponKind.Wand, 3, 9, "wand_lightning"),
+            (WeaponKind.Wand, 4, 12, "wand_meteor"),
+            (WeaponKind.Spear, 1, 3, "spear_flurry"),
+            (WeaponKind.Spear, 2, 6, "spear_charge"),
+            (WeaponKind.Spear, 3, 9, "spear_throw"),
+            (WeaponKind.Spear, 4, 12, "spear_ascension"),
+        };
 
         private readonly object _lock = new();
         private readonly Dictionary<string, SkillProgress> _learned = new();
@@ -95,21 +118,31 @@ namespace GameServer.Skills
         }
 
         // 예전 레벨 해금(3/6/9/12)으로 쓰던 스킬을 습득한 것으로 만들고, 장착 무기의 스킬을 원래 슬롯 순서대로 핫바에 놓는다.
-        // 한 번도 저장하지 않은 캐릭터(기존 캐릭터 이전, 새 캐릭터)의 시작 상태다 - 기존 캐릭터가 진행을 잃지 않게 한다.
+        // 한 번도 저장하지 않은 캐릭터(Revision 0)가 처음 접속할 때 한 번만 쓰는 이전이다 - 기존 캐릭터가 진행을 잃지 않게 한다.
+        // 새 캐릭터(Lv1)는 아무것도 습득하지 않지만 Revision을 올려 바로 저장되게 한다. 그래서 다음 접속부터는 DB 상태를 쓰고 이전은 다시 일어나지 않는다
+        // (레벨업으로 스킬을 얻는 일은 없다).
         public static PlayerSkillBook CreateFromLegacyLevel(int level, WeaponKind equippedWeapon)
         {
             var book = new PlayerSkillBook();
-            book.GrantLegacyUnlocks(level);
 
             lock (book._lock)
             {
-                for (int slot = 1; slot <= HotbarSize; slot++)
+                foreach (var legacy in LegacySlotSkills.Where(s => s.RequiredLevel <= level))
                 {
-                    if (SkillCatalog.TryGet(equippedWeapon, slot, out SkillDefinition skill) && book._learned.ContainsKey(skill.Id))
+                    if (book._learned.TryAdd(legacy.SkillId, new SkillProgress(SkillGrade.Beginner, 1)))
                     {
-                        book._hotbar[slot - 1] = skill.Id;
                         book._revision++;
                     }
+
+                    if (legacy.Weapon == equippedWeapon)
+                    {
+                        book._hotbar[legacy.Slot - 1] = legacy.SkillId;
+                    }
+                }
+
+                if (book._revision == 0)
+                {
+                    book._revision = 1;
                 }
             }
 
@@ -163,22 +196,6 @@ namespace GameServer.Skills
                 }).ToList();
 
                 return new SkillSaveData(_revision, entries);
-            }
-        }
-
-        // 레벨로 열리던 예전 슬롯 스킬 중 아직 습득하지 않은 것을 초급 Lv1로 습득한다(이미 습득한 것은 그대로).
-        // 스킬 트리 화면(단계 5)이 들어오기 전까지 입장과 접속 중 레벨업에 호출해, 예전처럼 레벨업 즉시 새 스킬을 쓸 수 있게 한다.
-        public void GrantLegacyUnlocks(int level)
-        {
-            lock (_lock)
-            {
-                foreach (SkillDefinition skill in SkillCatalog.SlotSkills().Where(s => s.UnlockLevel <= level))
-                {
-                    if (_learned.TryAdd(skill.Id, new SkillProgress(SkillGrade.Beginner, 1)))
-                    {
-                        _revision++;
-                    }
-                }
             }
         }
 

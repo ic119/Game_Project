@@ -82,7 +82,7 @@ namespace Incheol.View.UI
                 // 무기가 맞지 않는 스킬은 잠금 대신 어둡게만 보인다(핫바 등록은 유지되고 맞는 무기를 들면 다시 쓸 수 있다).
                 bool isUsable = skill == null || skillController.CanUseWithCurrentWeapon(skill.Value);
 
-                slots[i].Refresh(skill, false, hasEnoughMana, skillController.GetCooldownRemaining(slot), skillController.GetCooldownDuration(slot), isUsable,
+                slots[i].Refresh(skill, hasEnoughMana, skillController.GetCooldownRemaining(slot), skillController.GetCooldownDuration(slot), isUsable,
                     skill != null ? skillController.GetManaCost(skill.Value) : 0);
             }
         }

@@ -176,8 +176,6 @@ namespace GameServer.Networking
             SendPlayerEffect(player.PlayerId, PlayerEffectType.LevelUp);
 
             SendManaUpdate(player, force: true);
-
-            GrantLegacySkillUnlocks(player);
         }
 
         // 사망 패널티: 현재 레벨에서 쌓인 경험치의 DeathExpPenaltyPercent%를 잃는다(소수점은 버림, 레벨은 내려가지 않음).

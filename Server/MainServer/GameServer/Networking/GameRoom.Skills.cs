@@ -164,15 +164,6 @@ namespace GameServer.Networking
             }
         }
 
-        // 접속 중 레벨업: 스킬 트리 습득(단계 3)이 들어오기 전까지 예전처럼 레벨로 열리던 스킬을 바로 습득시킨다.
-        private void GrantLegacySkillUnlocks(PlayerInfo player)
-        {
-            if (_skillBooks.TryGetValue(player.PlayerId, out PlayerSkillBook? book))
-            {
-                book.GrantLegacyUnlocks(player.Level);
-            }
-        }
-
         // 승인된 시전을 이 플레이어를 보고 있는 사람에게 알린다(본인은 이미 로컬에서 재생했으므로 제외).
         public void BroadcastSkillCast(long playerId, SkillCastResult cast)
         {

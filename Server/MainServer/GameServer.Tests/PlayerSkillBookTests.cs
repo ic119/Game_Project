@@ -7,6 +7,14 @@ namespace GameServer.Tests;
 // 캐릭터 스킬 상태: 예전 레벨 해금 이전 규칙(진행 손실 없음), 핫바 검증, 쿨다운.
 public class PlayerSkillBookTests
 {
+    private static readonly string[] LegacySkillIds =
+    {
+        "ohs_pierce", "ohs_whirlwind", "ohs_leap_slam", "ohs_sword_wave",
+        "ths_smash", "ths_great_spin", "ths_earth_cleave", "ths_fury_strike",
+        "wand_fireball", "wand_frost_nova", "wand_lightning", "wand_meteor",
+        "spear_flurry", "spear_charge", "spear_throw", "spear_ascension"
+    };
+
     [Fact]
     public void NewBook_HasBothRootsLearned_AndEmptyHotbar()
     {
@@ -44,20 +52,8 @@ public class PlayerSkillBookTests
     {
         PlayerSkillBook book = PlayerSkillBook.CreateFromLegacyLevel(level: 12, WeaponKind.None);
 
-        Assert.All(SkillCatalog.SlotSkills(), skill => Assert.True(book.IsLearned(skill.Id), skill.Id));
+        Assert.All(LegacySkillIds, id => Assert.True(book.IsLearned(id), id));
         Assert.All(book.GetHotbar(), id => Assert.Equal(string.Empty, id));
-    }
-
-    [Fact]
-    public void GrantLegacyUnlocks_OnLevelUp_AddsNewlyUnlockedSkills_WithoutTouchingHotbar()
-    {
-        PlayerSkillBook book = PlayerSkillBook.CreateFromLegacyLevel(level: 5, WeaponKind.OneHanded);
-        Assert.False(book.IsLearned("ohs_whirlwind"));
-
-        book.GrantLegacyUnlocks(6);
-
-        Assert.True(book.IsLearned("ohs_whirlwind"));
-        Assert.Equal(new[] { "ohs_pierce", "", "", "" }, book.GetHotbar());
     }
 
     [Fact]
@@ -117,7 +113,6 @@ public class PlayerSkillBookTests
         long revision = book.Revision;
 
         Assert.True(book.TrySetHotbar(book.GetHotbar()));     // 같은 배정
-        book.GrantLegacyUnlocks(12);                          // 이미 모두 습득
         book.StartCooldown("ohs_pierce", DateTime.UtcNow.Ticks, 5f); // 쿨다운은 저장하지 않는다
         Assert.Equal(revision, book.Revision);
 
@@ -125,13 +120,17 @@ public class PlayerSkillBookTests
         Assert.Equal(revision + 1, book.Revision);
     }
 
-    // 한 번도 저장하지 않은 캐릭터(Revision 0): 해금 스킬이 있으면 이전 상태가 만들어져 Revision이 0보다 커지고(저장 대상),
-    // 레벨 1처럼 바뀐 것이 없으면 0으로 남는다(저장할 것 없음).
+    // 한 번도 저장하지 않은 캐릭터(Revision 0)의 이전은 항상 저장 대상이 된다(Revision이 0보다 큼). 새 캐릭터(Lv1)도 저장되므로
+    // 이전은 첫 접속에서 한 번만 일어나고, 이후 레벨업만으로는 스킬이 지급되지 않는다.
     [Fact]
-    public void LegacySeed_IsSavedOnlyWhenItProducedSomething()
+    public void LegacySeed_IsAlwaysSaved_SoItRunsOnlyOnce()
     {
         Assert.True(PlayerSkillBook.CreateFromLegacyLevel(level: 3, WeaponKind.OneHanded).Revision > 0);
-        Assert.Equal(0, PlayerSkillBook.CreateFromLegacyLevel(level: 1, WeaponKind.OneHanded).Revision);
+
+        PlayerSkillBook newCharacter = PlayerSkillBook.CreateFromLegacyLevel(level: 1, WeaponKind.OneHanded);
+        Assert.True(newCharacter.Revision > 0);
+        Assert.False(newCharacter.IsLearned("ohs_pierce"));
+        Assert.All(newCharacter.GetHotbar(), id => Assert.Equal(string.Empty, id));
     }
 
     [Fact]

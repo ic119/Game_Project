@@ -11,48 +11,38 @@ namespace Incheol.Tests
         private static readonly int[] WeaponsWithSkills = { 1, 2, 4, 5 };
 
         [Test]
-        public void SlotUnlockLevels_AreThreeSixNineTwelve()
+        public void HotbarHasFourSlots()
         {
-            Assert.AreEqual(SkillTable.SlotCount + 1, SkillTable.SlotUnlockLevels.Length);
-            CollectionAssert.AreEqual(new[] { 0, 3, 6, 9, 12 }, SkillTable.SlotUnlockLevels);
+            Assert.AreEqual(4, SkillTable.SlotCount);
         }
 
         [Test]
-        public void EveryWeaponWithSkills_HasAllFourSlots()
+        public void EveryWeaponWithSkills_HasFourteenPhysicalOrSeventyMagicNodes()
         {
+            // 물리 갈래(한손검/양손검/창)는 무기마다 14개, 마법은 완드 하나가 5갈래 x 14개를 갖는다.
+            Assert.AreEqual(112, SkillTable.All.Count);
+
             foreach (int weapon in WeaponsWithSkills)
             {
-                for (int slot = 1; slot <= SkillTable.SlotCount; slot++)
-                {
-                    Assert.IsTrue(SkillTable.TryGet(weapon, slot, out _), $"weapon {weapon} slot {slot}");
-                }
-            }
-
-            // 슬롯이 있는 스킬은 예전 (무기, 슬롯) 경로의 16개뿐이다. 스킬 트리 노드는 슬롯 0이다.
-            Assert.AreEqual(WeaponsWithSkills.Length * SkillTable.SlotCount, SkillTable.All.Count(e => e.Slot > 0));
-        }
-
-        [Test]
-        public void EntryUnlockLevel_MatchesSlotUnlockLevels_AndTreeNodesHaveNone()
-        {
-            foreach (SkillTable.Entry entry in SkillTable.All)
-            {
-                int expected = entry.Slot > 0 ? SkillTable.SlotUnlockLevels[entry.Slot] : 0;
-                Assert.AreEqual(expected, entry.UnlockLevel, entry.Id);
+                int expected = weapon == 4 ? 70 : 14;
+                Assert.AreEqual(expected, SkillTable.All.Count(e => e.WeaponIndex == weapon), $"weapon {weapon}");
             }
         }
 
         [Test]
-        public void OneHandedBranch_HasFourteenSkills_AndNewOnesBorrowExistingEffects()
+        public void EveryNode_BorrowsExistingEffectOrHasItsOwn()
         {
-            var oneHanded = SkillTable.All.Where(e => e.WeaponIndex == 1).ToList();
-
-            Assert.AreEqual(14, oneHanded.Count);
-            foreach (SkillTable.Entry entry in oneHanded.Where(e => e.Slot == 0))
+            foreach (SkillTable.Entry entry in SkillTable.All.Where(e => !string.IsNullOrEmpty(e.VfxFallbackId)))
             {
                 Assert.IsTrue(SkillTable.TryGetById(entry.VfxFallbackId, out SkillTable.Entry fallback), entry.Id);
                 Assert.IsEmpty(fallback.VfxFallbackId, entry.Id);
             }
+        }
+
+        [Test]
+        public void OneHandedBranch_HasFourteenSkills()
+        {
+            Assert.AreEqual(14, SkillTable.All.Count(e => e.WeaponIndex == 1));
         }
 
         [Test]
@@ -88,47 +78,23 @@ namespace Incheol.Tests
         }
 
         [Test]
-        public void SlotLookup_IgnoresTreeNodesWithoutSlot()
+        public void TryGetById_KnownEntry_ReturnsExpectedValues()
         {
-            Assert.IsFalse(SkillTable.TryGet(1, 0, out _));
-        }
-
-        [Test]
-        public void HigherSlot_CostsMoreManaAndCooldown_WithinSameWeapon()
-        {
-            foreach (int weapon in WeaponsWithSkills)
-            {
-                for (int slot = 2; slot <= SkillTable.SlotCount; slot++)
-                {
-                    SkillTable.TryGet(weapon, slot - 1, out var lower);
-                    SkillTable.TryGet(weapon, slot, out var higher);
-
-                    Assert.Greater(higher.ManaCost, lower.ManaCost, $"weapon {weapon} slot {slot} mana");
-                    Assert.Greater(higher.CooldownSeconds, lower.CooldownSeconds, $"weapon {weapon} slot {slot} cooldown");
-                }
-            }
-        }
-
-        [Test]
-        public void TryGet_KnownEntry_ReturnsExpectedValues()
-        {
-            bool ok = SkillTable.TryGet(1, 1, out SkillTable.Entry entry);
+            bool ok = SkillTable.TryGetById("ohs_pierce", out SkillTable.Entry entry);
 
             Assert.IsTrue(ok);
-            Assert.AreEqual("ohs_pierce", entry.Id);
-            Assert.AreEqual(3, entry.UnlockLevel);
+            Assert.AreEqual("스위프트 피어스", entry.Name);
             Assert.AreEqual(8, entry.ManaCost);
             Assert.AreEqual(5f, entry.CooldownSeconds);
             Assert.AreEqual(SkillTable.AreaShape.Line, entry.Area.Shape);
         }
 
-        [TestCase(0, 1)]   // 맨손은 슬롯 스킬 없음
-        [TestCase(1, 0)]
-        [TestCase(1, 5)]
-        [TestCase(99, 1)]
-        public void TryGet_UnknownCombination_ReturnsFalse(int weapon, int slot)
+        [TestCase("")]
+        [TestCase("no_such_skill")]
+        [TestCase("knight_slash")]   // 루트는 액티브 표에 없다
+        public void TryGetById_UnknownId_ReturnsFalse(string id)
         {
-            Assert.IsFalse(SkillTable.TryGet(weapon, slot, out _));
+            Assert.IsFalse(SkillTable.TryGetById(id, out _));
         }
 
         [TestCase(1, true)]
@@ -145,8 +111,8 @@ namespace Incheol.Tests
         [Test]
         public void CenterForwardDistance_UsesOffsetForCircleAndHalfLengthOtherwise()
         {
-            SkillTable.TryGet(1, 3, out var circle); // 스카이폴 스트라이크: Circle(2.5, offset 3)
-            SkillTable.TryGet(1, 1, out var line);   // 스위프트 피어스: Line(3.5)
+            SkillTable.TryGetById("ohs_leap_slam", out var circle); // 스카이폴 스트라이크: Circle(2.5, offset 3)
+            SkillTable.TryGetById("ohs_pierce", out var line);      // 스위프트 피어스: Line(3.5)
 
             Assert.AreEqual(3f, circle.Area.CenterForwardDistance);
             Assert.AreEqual(1.75f, line.Area.CenterForwardDistance);

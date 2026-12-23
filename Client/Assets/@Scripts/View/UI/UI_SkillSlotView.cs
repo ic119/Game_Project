@@ -30,13 +30,8 @@ namespace Incheol.View.UI
 
         [SerializeField] private TextMeshProUGUI cooldownLabel;
 
-        [Tooltip("레벨 잠금/마나 부족일 때 슬롯을 어둡게 덮는 이미지.")]
+        [Tooltip("마나 부족/무기 불일치일 때 슬롯을 어둡게 덮는 이미지.")]
         [SerializeField] private Image dimOverlay;
-
-        [Tooltip("레벨 잠금 표시의 루트. 켜져 있는 동안 lockLevelLabel에 해금 레벨이 표시된다.")]
-        [SerializeField] private GameObject lockRoot;
-
-        [SerializeField] private TextMeshProUGUI lockLevelLabel;
 
         [Tooltip("시전 시작 때 잠깐 깜빡이는 이미지. 비워 두면 하이라이트를 건너뛴다.")]
         [SerializeField] private Image highlightImage;
@@ -49,7 +44,6 @@ namespace Incheol.View.UI
 
         // 마지막으로 그린 값. 같은 값이면 문자열을 다시 만들지 않는다(매 프레임 폴링되므로 GC를 피한다).
         private int shownManaCost = -1;
-        private int shownLockLevel = -1;
         private int shownCooldownSecondsTimes10 = -1;
         private float highlightEndTime;
         #endregion
@@ -100,16 +94,14 @@ namespace Incheol.View.UI
         /// <summary>
         /// 슬롯 상태를 그린다. skill이 null이면 이 무기에 이 슬롯 스킬이 없는 것이라 모든 표시를 끈다.
         /// </summary>
-        /// <param name="isLocked">플레이어 레벨이 해금 레벨보다 낮은지.</param>
         /// <param name="hasEnoughMana">현재 마나가 마나 비용 이상인지.</param>
         /// <param name="isUsable">지금 무기로 쓸 수 있는지. false면 어둡게만 표시한다.</param>
         /// <param name="manaCost">표시할 마나 소모(현재 등급 반영). 음수면 표 기준값을 쓴다.</param>
-        public void Refresh(SkillTable.Entry? skill, bool isLocked, bool hasEnoughMana, float cooldownRemaining, float cooldownDuration, bool isUsable = true, int manaCost = -1)
+        public void Refresh(SkillTable.Entry? skill, bool hasEnoughMana, float cooldownRemaining, float cooldownDuration, bool isUsable = true, int manaCost = -1)
         {
             if (skill == null)
             {
                 SetActive(manaCostLabel, false);
-                SetActive(lockRoot, false);
                 SetCooldown(0f, 0f);
                 SetDim(false);
                 return;
@@ -117,12 +109,9 @@ namespace Incheol.View.UI
 
             SkillTable.Entry entry = skill.Value;
 
-            RefreshLock(entry.UnlockLevel, isLocked);
-            RefreshManaCost(manaCost >= 0 ? manaCost : entry.ManaCost, hasEnoughMana, isLocked);
-            SetDim(isLocked || !hasEnoughMana || !isUsable);
-
-            // 잠긴 슬롯은 쿨다운이 흐르지 않는다(해금 전에는 쓸 수 없으므로 남아 있어도 표시하지 않는다).
-            SetCooldown(isLocked ? 0f : cooldownRemaining, cooldownDuration);
+            RefreshManaCost(manaCost >= 0 ? manaCost : entry.ManaCost, hasEnoughMana);
+            SetDim(!hasEnoughMana || !isUsable);
+            SetCooldown(cooldownRemaining, cooldownDuration);
         }
 
         /// <summary>시전이 시작될 때 슬롯을 잠깐 밝게 깜빡인다.</summary>
@@ -140,23 +129,11 @@ namespace Incheol.View.UI
             highlightImage.enabled = true;
         }
 
-        private void RefreshLock(int unlockLevel, bool isLocked)
+        private void RefreshManaCost(int manaCost, bool hasEnoughMana)
         {
-            SetActive(lockRoot, isLocked);
+            SetActive(manaCostLabel, true);
 
-            if (isLocked && lockLevelLabel != null && shownLockLevel != unlockLevel)
-            {
-                shownLockLevel = unlockLevel;
-                lockLevelLabel.text = $"Lv.{unlockLevel}";
-            }
-        }
-
-        private void RefreshManaCost(int manaCost, bool hasEnoughMana, bool isLocked)
-        {
-            // 잠긴 슬롯은 잠금 표시가 대신하므로 마나 비용은 숨긴다.
-            SetActive(manaCostLabel, !isLocked);
-
-            if (manaCostLabel == null || isLocked)
+            if (manaCostLabel == null)
             {
                 return;
             }
