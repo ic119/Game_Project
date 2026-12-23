@@ -1,0 +1,31 @@
+{
+    "asset": "35719277897f44d4c9a0cfa9767d3897",
+    "fileName": "01a2a146-c227-72b3-abe5-c6f1be887a02.png",
+    "prompt": "Top-down view of a sharp piercing sword thrust streak traveling vertically from bottom to top of the image, silver blade trail with dark purple shadow wisps, very narrow vertical streak in the center, game VFX sprite, transparent background, no text",
+    "negativePrompt": "",
+    "model": "gemini-nano-banana-3",
+    "modelName": "Nano Banana 3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

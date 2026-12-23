@@ -1,0 +1,31 @@
+{
+    "asset": "d6893bf5c6d13e14ead9d9db5b080d61",
+    "fileName": "01a2a140-9e82-74d0-a371-aa87bd0d547b.png",
+    "prompt": "Top-down view of a spinning steel wind vortex ring made of silver and pale blue slashing streaks with sparks and dust, swirling spiral, game VFX sprite, perfectly centered, transparent background, no text",
+    "negativePrompt": "",
+    "model": "gemini-nano-banana-3",
+    "modelName": "Nano Banana 3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

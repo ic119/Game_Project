@@ -1,0 +1,15 @@
+{
+    "asset": "f7ca98df1a739dc4f8d76b0e66f7b801",
+    "fileName": "01a2a192-87cd-7ca4-bedc-9503ae94c58a.wav",
+    "prompt": "Deep dark void implosion, sub bass rumble with a demonic reverberating boom, short game sound effect",
+    "negativePrompt": "",
+    "model": "elevenlabs-sound-effects-v3",
+    "modelName": "ElevenLabs Sound Effects V3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "duration": 1.5,
+    "autoTrim": false,
+    "hasReference": false,
+    "voice": ""
+}

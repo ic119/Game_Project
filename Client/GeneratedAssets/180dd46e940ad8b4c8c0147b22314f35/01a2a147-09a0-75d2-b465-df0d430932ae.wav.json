@@ -1,0 +1,15 @@
+{
+    "asset": "180dd46e940ad8b4c8c0147b22314f35",
+    "fileName": "01a2a147-09a0-75d2-b465-df0d430932ae.wav",
+    "prompt": "Quick light sword slash, sharp metallic shing with airy whoosh, short game sound effect",
+    "negativePrompt": "",
+    "model": "elevenlabs-sound-effects-v3",
+    "modelName": "ElevenLabs Sound Effects V3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "duration": 1.0,
+    "autoTrim": false,
+    "hasReference": false,
+    "voice": ""
+}

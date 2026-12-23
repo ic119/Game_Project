@@ -1,0 +1,31 @@
+{
+    "asset": "d4e56996ecc5e774fa8354ce7940b631",
+    "fileName": "01a2a199-3236-7c38-8cf4-1708886419f6.png",
+    "prompt": "Top-down view of a blazing fire streak with a flaming bird silhouette and trailing embers flying vertically from bottom to top of the image, orange red and yellow flames, narrow vertical streak in the center, game VFX sprite, transparent background, no text",
+    "negativePrompt": "",
+    "model": "gemini-nano-banana-3",
+    "modelName": "Nano Banana 3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

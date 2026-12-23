@@ -1,0 +1,15 @@
+{
+    "asset": "8ba139963829b6b408d8e1388fd471d8",
+    "fileName": "01a2a19b-0337-7629-a637-1136219230db.wav",
+    "prompt": "Big fiery explosion, deep boom with roaring flames and crackling debris, short game sound effect",
+    "negativePrompt": "",
+    "model": "elevenlabs-sound-effects-v3",
+    "modelName": "ElevenLabs Sound Effects V3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "duration": 1.5,
+    "autoTrim": false,
+    "hasReference": false,
+    "voice": ""
+}

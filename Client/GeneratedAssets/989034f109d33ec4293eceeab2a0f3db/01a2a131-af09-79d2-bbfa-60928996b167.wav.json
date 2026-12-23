@@ -1,0 +1,15 @@
+{
+    "asset": "989034f109d33ec4293eceeab2a0f3db",
+    "fileName": "01a2a131-af09-79d2-bbfa-60928996b167.wav",
+    "prompt": "Magical rank-up chime, rising sparkling bells with a bright shimmering swell, short game sound effect",
+    "negativePrompt": "",
+    "model": "elevenlabs-sound-effects-v3",
+    "modelName": "ElevenLabs Sound Effects V3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "duration": 2.0,
+    "autoTrim": false,
+    "hasReference": false,
+    "voice": ""
+}

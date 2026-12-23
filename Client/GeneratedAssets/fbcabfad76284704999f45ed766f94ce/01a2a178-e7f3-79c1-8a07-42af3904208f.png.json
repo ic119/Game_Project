@@ -1,0 +1,31 @@
+{
+    "asset": "fbcabfad76284704999f45ed766f94ce",
+    "fileName": "01a2a178-e7f3-79c1-8a07-42af3904208f.png",
+    "prompt": "Top-down view of a cone-shaped blast of icy frost breath and snow mist, narrow at the bottom and widening toward the top of the image in a fan of about 90 degrees, pale blue and white with ice crystals, game VFX sprite, transparent background, no text",
+    "negativePrompt": "",
+    "model": "gemini-nano-banana-3",
+    "modelName": "Nano Banana 3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

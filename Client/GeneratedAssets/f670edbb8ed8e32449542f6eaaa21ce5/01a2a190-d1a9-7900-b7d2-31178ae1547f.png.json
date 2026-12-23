@@ -1,0 +1,31 @@
+{
+    "asset": "f670edbb8ed8e32449542f6eaaa21ce5",
+    "fileName": "01a2a190-d1a9-7900-b7d2-31178ae1547f.png",
+    "prompt": "Top-down view of a fan of three dark shadow claw slash marks with purple glow and black wisps, narrow at the bottom and spreading toward the top of the image, game VFX sprite, transparent background, no text",
+    "negativePrompt": "",
+    "model": "gemini-nano-banana-3",
+    "modelName": "Nano Banana 3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

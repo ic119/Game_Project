@@ -1,0 +1,15 @@
+{
+    "asset": "1906f8c71f3615f408344e7307ff83ce",
+    "fileName": "01a2a192-59bf-7c9b-be39-fcf91e1f6a64.wav",
+    "prompt": "Dark magic cast, eerie ghostly whisper with a low shadowy whoosh, short game sound effect",
+    "negativePrompt": "",
+    "model": "elevenlabs-sound-effects-v3",
+    "modelName": "ElevenLabs Sound Effects V3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "duration": 1.2000000476837159,
+    "autoTrim": false,
+    "hasReference": false,
+    "voice": ""
+}

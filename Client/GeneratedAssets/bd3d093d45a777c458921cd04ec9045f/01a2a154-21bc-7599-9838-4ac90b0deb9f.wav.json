@@ -1,0 +1,15 @@
+{
+    "asset": "bd3d093d45a777c458921cd04ec9045f",
+    "fileName": "01a2a154-21bc-7599-9838-4ac90b0deb9f.wav",
+    "prompt": "Heavy spear and shield impact on the ground, metallic clang with a deep thud, short game sound effect",
+    "negativePrompt": "",
+    "model": "elevenlabs-sound-effects-v3",
+    "modelName": "ElevenLabs Sound Effects V3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "duration": 1.2999999523162842,
+    "autoTrim": false,
+    "hasReference": false,
+    "voice": ""
+}

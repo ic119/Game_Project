@@ -1,0 +1,31 @@
+{
+    "asset": "27fa9a6087aa8c44d9ad9969d96f3466",
+    "fileName": "01a2a146-4834-729c-8559-d9a2f52fe274.png",
+    "prompt": "Top-down view of a swirling storm of pink rose petals and thin sword slashes forming a circular vortex, whirling spiral, pink and white with silver blade streaks, game VFX sprite, perfectly centered, transparent background, no text",
+    "negativePrompt": "",
+    "model": "gemini-nano-banana-3",
+    "modelName": "Nano Banana 3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

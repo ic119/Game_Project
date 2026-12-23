@@ -1,0 +1,31 @@
+{
+    "asset": "0076106d61c9a7145a5c50e7278d7b44",
+    "fileName": "01a2a152-6f32-7e52-9299-767b5f063e3c.png",
+    "prompt": "Top-down view of a diving spear dragon strike streak with red and orange flames and cyan wind swirls, running vertically from bottom to top of the image, narrow vertical streak in the center, game VFX sprite, transparent background, no text",
+    "negativePrompt": "",
+    "model": "gemini-nano-banana-3",
+    "modelName": "Nano Banana 3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

@@ -1,0 +1,31 @@
+{
+    "asset": "07a3a7ef1e34e2c42bd6627f529977ae",
+    "fileName": "01a2a191-bb9d-7677-a9b8-252cf7ccb946.png",
+    "prompt": "Top-down view of a dark rift on the ground, a cursed magic circle with a glowing purple crack opening into darkness and black smoke rising, perfectly centered, game VFX sprite, transparent background, no text",
+    "negativePrompt": "",
+    "model": "gemini-nano-banana-3",
+    "modelName": "Nano Banana 3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

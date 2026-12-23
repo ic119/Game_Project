@@ -1,0 +1,31 @@
+{
+    "asset": "ae31ba52eda42c34ba6aaac41afc55a9",
+    "fileName": "01a2a192-2067-7739-979a-64c4c02f6708.png",
+    "prompt": "Top-down view of a black hole void collapse on the ground with writhing dark tentacles reaching out and a swirling abyss in the center, purple and black with violet light, perfectly centered, game VFX sprite, transparent background, no text",
+    "negativePrompt": "",
+    "model": "gemini-nano-banana-3",
+    "modelName": "Nano Banana 3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

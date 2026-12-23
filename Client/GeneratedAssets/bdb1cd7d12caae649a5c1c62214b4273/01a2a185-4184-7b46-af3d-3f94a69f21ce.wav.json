@@ -1,0 +1,15 @@
+{
+    "asset": "bdb1cd7d12caae649a5c1c62214b4273",
+    "fileName": "01a2a185-4184-7b46-af3d-3f94a69f21ce.wav",
+    "prompt": "Powerful air blast and roaring tornado burst, deep wind boom with howling gale, short game sound effect",
+    "negativePrompt": "",
+    "model": "elevenlabs-sound-effects-v3",
+    "modelName": "ElevenLabs Sound Effects V3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "duration": 1.5,
+    "autoTrim": false,
+    "hasReference": false,
+    "voice": ""
+}

@@ -1,0 +1,31 @@
+{
+    "asset": "fcd901d6f3b6782439defa9e8c0a8bff",
+    "fileName": "01a2a199-f0c4-7a7e-87ae-625f46dda00b.png",
+    "prompt": "Top-down view of a fiery explosion on the ground, circular fireball blast with bright yellow core, orange flames and flying embers and scorch marks, perfectly centered, game VFX sprite, transparent background, no text",
+    "negativePrompt": "",
+    "model": "gemini-nano-banana-3",
+    "modelName": "Nano Banana 3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

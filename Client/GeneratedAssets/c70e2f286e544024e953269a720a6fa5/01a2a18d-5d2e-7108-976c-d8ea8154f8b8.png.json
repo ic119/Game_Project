@@ -1,0 +1,31 @@
+{
+    "asset": "c70e2f286e544024e953269a720a6fa5",
+    "fileName": "01a2a18d-5d2e-7108-976c-d8ea8154f8b8.png",
+    "prompt": "Top-down view of a fan-shaped burst of branching electric arcs spreading outward, narrow at the bottom and widening toward the top of the image, yellow white and blue electricity with sparks, game VFX sprite, transparent background, no text",
+    "negativePrompt": "",
+    "model": "gemini-nano-banana-3",
+    "modelName": "Nano Banana 3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

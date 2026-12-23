@@ -1,0 +1,15 @@
+{
+    "asset": "b7567204c2bd677478657caaec542807",
+    "fileName": "01a2a19a-d78f-74f1-b4ad-794bb21ff4d0.wav",
+    "prompt": "Fire magic whoosh, roaring flames rushing forward with crackling embers, short game sound effect",
+    "negativePrompt": "",
+    "model": "elevenlabs-sound-effects-v3",
+    "modelName": "ElevenLabs Sound Effects V3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "duration": 1.2000000476837159,
+    "autoTrim": false,
+    "hasReference": false,
+    "voice": ""
+}

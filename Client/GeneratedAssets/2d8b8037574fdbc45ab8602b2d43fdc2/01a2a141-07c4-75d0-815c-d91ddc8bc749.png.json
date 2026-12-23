@@ -1,0 +1,31 @@
+{
+    "asset": "2d8b8037574fdbc45ab8602b2d43fdc2",
+    "fileName": "01a2a141-07c4-75d0-815c-d91ddc8bc749.png",
+    "prompt": "Wide heavy greatsword slash crescent arc in silver steel and white with orange sparks and dust, thick powerful trail, game VFX sprite, centered, transparent background, no text",
+    "negativePrompt": "",
+    "model": "gemini-nano-banana-3",
+    "modelName": "Nano Banana 3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

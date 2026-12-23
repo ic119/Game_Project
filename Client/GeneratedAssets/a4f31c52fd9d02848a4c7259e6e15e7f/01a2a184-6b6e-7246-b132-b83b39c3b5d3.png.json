@@ -1,0 +1,31 @@
+{
+    "asset": "a4f31c52fd9d02848a4c7259e6e15e7f",
+    "fileName": "01a2a184-6b6e-7246-b132-b83b39c3b5d3.png",
+    "prompt": "Top-down view of a powerful tornado vortex with debris and lightning-like air streaks spiraling into a dark center, green gray and white, perfectly centered, game VFX sprite, transparent background, no text",
+    "negativePrompt": "",
+    "model": "gemini-nano-banana-3",
+    "modelName": "Nano Banana 3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

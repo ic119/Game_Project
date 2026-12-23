@@ -1,0 +1,31 @@
+{
+    "asset": "4828f29fa1b02cf44a1036337c5fd01b",
+    "fileName": "01a2a199-9e40-798d-90ab-fe9e84046419.png",
+    "prompt": "Top-down view of a fan-shaped wave of flames sweeping outward, narrow at the bottom and widening toward the top of the image, orange red and yellow fire with embers, game VFX sprite, transparent background, no text",
+    "negativePrompt": "",
+    "model": "gemini-nano-banana-3",
+    "modelName": "Nano Banana 3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

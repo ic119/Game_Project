@@ -1,0 +1,31 @@
+{
+    "asset": "67219a0beea97604e973fe4cb1e2f2b7",
+    "fileName": "01a2a183-0284-706c-b4fc-9c933bc4213f.png",
+    "prompt": "Top-down view of a thin sharp crescent wind blade slash with green and white air streaks flying vertically from bottom to top of the image, very narrow vertical streak in the center, game VFX sprite, transparent background, no text",
+    "negativePrompt": "",
+    "model": "gemini-nano-banana-3",
+    "modelName": "Nano Banana 3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "asset": "58308c0249d48624ca104c956c7ac4c9",
+    "fileName": "01a2a141-73ef-7848-bb71-eb7598e12170.wav",
+    "prompt": "Heavy greatsword swing, deep powerful metallic whoosh through the air, short game sound effect",
+    "negativePrompt": "",
+    "model": "elevenlabs-sound-effects-v3",
+    "modelName": "ElevenLabs Sound Effects V3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "duration": 1.0,
+    "autoTrim": false,
+    "hasReference": false,
+    "voice": ""
+}

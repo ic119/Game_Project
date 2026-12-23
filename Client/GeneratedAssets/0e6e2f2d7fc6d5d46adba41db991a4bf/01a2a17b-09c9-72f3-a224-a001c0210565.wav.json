@@ -1,0 +1,15 @@
+{
+    "asset": "0e6e2f2d7fc6d5d46adba41db991a4bf",
+    "fileName": "01a2a17b-09c9-72f3-a224-a001c0210565.wav",
+    "prompt": "Cold icy magic cast, crystalline chime with a frosty wind whoosh, short game sound effect",
+    "negativePrompt": "",
+    "model": "elevenlabs-sound-effects-v3",
+    "modelName": "ElevenLabs Sound Effects V3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "duration": 1.2000000476837159,
+    "autoTrim": false,
+    "hasReference": false,
+    "voice": ""
+}

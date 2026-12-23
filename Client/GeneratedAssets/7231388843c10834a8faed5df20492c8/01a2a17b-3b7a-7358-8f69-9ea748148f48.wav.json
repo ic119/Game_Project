@@ -1,0 +1,15 @@
+{
+    "asset": "7231388843c10834a8faed5df20492c8",
+    "fileName": "01a2a17b-3b7a-7358-8f69-9ea748148f48.wav",
+    "prompt": "Large ice shattering and crystals cracking out of the ground, deep freezing crack then glassy shards, short game sound effect",
+    "negativePrompt": "",
+    "model": "elevenlabs-sound-effects-v3",
+    "modelName": "ElevenLabs Sound Effects V3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "duration": 1.5,
+    "autoTrim": false,
+    "hasReference": false,
+    "voice": ""
+}

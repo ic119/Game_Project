@@ -1,0 +1,31 @@
+{
+    "asset": "ad13a53b9129902498a5f325c1017e9d",
+    "fileName": "01a2a153-ba00-70e4-b0a2-b31d9a07869e.png",
+    "prompt": "Top-down view of a rain of many silver spears with light trails falling and sticking into the ground over a rectangular area, covering most of the image, scattered spear impacts with sparks, game VFX sprite, transparent background, no text",
+    "negativePrompt": "",
+    "model": "gemini-nano-banana-3",
+    "modelName": "Nano Banana 3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

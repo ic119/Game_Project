@@ -1,0 +1,12 @@
+{
+    "asset": "be09884a7d9e93446afe0278664c4418",
+    "fileName": "01a2a131-83b9-7681-8b55-bdb8700ee536.fbx",
+    "prompt": "A fantasy knight swings a one-handed sword in a single powerful horizontal slash from right to left, quick wind-up, fast strike, short recovery, then returns to a ready stance, standing in place",
+    "negativePrompt": "",
+    "model": "uthana-text-to-motion-3",
+    "modelName": "Uthana Text to Motion 3.0",
+    "customSeed": 795570693,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "isTrimmed": false
+}

@@ -1,0 +1,31 @@
+{
+    "asset": "7624fd6d9101f604c8b422d75c2362ec",
+    "fileName": "01a2a18e-3520-7b65-b55a-c5a17de860c3.png",
+    "prompt": "Top-down view of a thunderstorm area on the ground, many lightning bolts striking down across a wide circular area with crackling electric arcs and dark storm smoke, purple blue and yellow, perfectly centered, game VFX sprite, transparent background, no text",
+    "negativePrompt": "",
+    "model": "gemini-nano-banana-3",
+    "modelName": "Nano Banana 3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 1024
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

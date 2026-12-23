@@ -1,0 +1,31 @@
+{
+    "asset": "07ba9f7b1b4bfc14590dda25f09b0878",
+    "fileName": "01a2a130-cc0f-7d2a-b0ba-ec0aafc3e0a8.png",
+    "prompt": "Stylized fantasy fire slash visual effect, a bright orange and yellow crescent flame arc with glowing embers, game VFX sprite, centered, transparent background, no text",
+    "negativePrompt": "",
+    "model": "gemini-nano-banana-3",
+    "modelName": "Nano Banana 3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "refinementMode": "Generation",
+    "pixelateTargetSize": 0,
+    "pixelateKeepImageSize": false,
+    "pixelatePixelBlockSize": 0,
+    "pixelatePixelGridSize": 0,
+    "pixelateMode": 0,
+    "pixelateOutlineThickness": 0,
+    "doodles": {
+        "m_Items": []
+    },
+    "upscaleFactor": 0,
+    "dimensions": {
+        "width": 1024,
+        "height": 576
+    },
+    "spriteSheet": false,
+    "duration": 0.0,
+    "dynamicParams": {
+        "serializedData": []
+    }
+}

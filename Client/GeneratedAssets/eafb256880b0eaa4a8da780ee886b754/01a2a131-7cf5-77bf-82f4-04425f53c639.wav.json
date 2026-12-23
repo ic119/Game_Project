@@ -1,0 +1,15 @@
+{
+    "asset": "eafb256880b0eaa4a8da780ee886b754",
+    "fileName": "01a2a131-7cf5-77bf-82f4-04425f53c639.wav",
+    "prompt": "Fire magic sword slash, quick whoosh with crackling flames, short game sound effect",
+    "negativePrompt": "",
+    "model": "elevenlabs-sound-effects-v3",
+    "modelName": "ElevenLabs Sound Effects V3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "duration": 1.5,
+    "autoTrim": false,
+    "hasReference": false,
+    "voice": ""
+}

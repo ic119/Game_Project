@@ -1,0 +1,15 @@
+{
+    "asset": "f829927305e4542409991bea46c97506",
+    "fileName": "01a2a185-1284-7717-ab4a-c7c07a684822.wav",
+    "prompt": "Sharp rushing gust of wind, airy whoosh slicing through the air, short game sound effect",
+    "negativePrompt": "",
+    "model": "elevenlabs-sound-effects-v3",
+    "modelName": "ElevenLabs Sound Effects V3",
+    "customSeed": -1,
+    "w3CTraceId": "",
+    "feedback": 0,
+    "duration": 1.2000000476837159,
+    "autoTrim": false,
+    "hasReference": false,
+    "voice": ""
+}
