@@ -119,7 +119,10 @@ namespace Incheol.Models.Define
         FireFan = 85,
         FireBurst = 86,
         FireStorm = 87,
-        FireRing = 88
+        FireRing = 88,
+
+        // 스킬 트리 창(K키). 처음 열 때 불러온다.
+        UI_SkillPopup = 89
     }
 
     /// <summary>

@@ -30,6 +30,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 270114b4b28275f4ba279f5a240c2f5a
+    m_Address: UI_SkillPopup
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3de5b27cc8c438a4395ac287a26d794b
     m_Address: UI_LobbyScene
     m_ReadOnly: 0

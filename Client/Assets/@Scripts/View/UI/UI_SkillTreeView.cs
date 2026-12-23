@@ -11,7 +11,8 @@ namespace Incheol.View.UI
     /// <summary>
     /// 스킬 트리 창(K키). 상단의 물리/마법 탭과 갈래 탭, 좌측의 노드 트리(연결선 + 잠김/해금/습득/최대 상태와 등급·레벨 뱃지),
     /// 우측의 상세 패널(이름, 등급/단계, 효과, 등급별 수치, 습득 버튼, 핫바 등록), 하단의 핫바 4칸으로 이루어진다.
-    /// 화면은 코드가 직접 만든다(1920x1080 기준 CanvasScaler). 색과 폰트는 UI_Inventory와 같다(패널 남색 반투명, 청록 #33A6FF/#59D9FF, 골드 #FFD94C).
+    /// 화면 배치와 색/폰트는 UI_SkillPopup 프리팹(AddressableAssets/Prefabs/UI/Popup)에 있다. 데이터에 따라 개수가 달라지는
+    /// 갈래 탭/노드/연결선/단계 라벨은 프리팹의 Templates 아래 템플릿을 복제해 만든다.
     /// 습득/핫바 배정은 요청 이벤트로만 알리고(LearnRequested, HotbarChangeRequested), 서버가 판정한 결과가 PlayerSkillState로 돌아오면 다시 그린다.
     /// </summary>
     public class UI_SkillTreeView : MonoBehaviour
@@ -19,12 +20,9 @@ namespace Incheol.View.UI
         #region Variable
         private enum NodeState { Locked, Available, Learned, Max }
 
-        // UI_Inventory와 같은 색.
-        private static readonly Color DimColor = new Color(0.03f, 0.04f, 0.07f, 0.6f);
-        private static readonly Color WindowColor = new Color(0.08f, 0.11f, 0.16f, 0.95f);
+        // 상태에 따라 코드가 바꾸는 색(UI_Inventory와 같은 계열).
         private static readonly Color WindowBorderColor = new Color(0.2f, 0.35f, 0.5f, 0.5f);
-        private static readonly Color TreePanelColor = new Color(0.04f, 0.06f, 0.1f, 0.95f);
-        private static readonly Color DetailPanelColor = new Color(0.06f, 0.1f, 0.18f, 0.85f);
+        private static readonly Color SelectedNodeColor = new Color(0.85f, 0.93f, 1f, 1f);
         private static readonly Color NodeLockedColor = new Color(0.08f, 0.11f, 0.16f, 0.9f);
         private static readonly Color NodeAvailableColor = new Color(0.18f, 0.22f, 0.3f, 0.95f);
         private static readonly Color NodeLearnedColor = new Color(0.18f, 0.24f, 0.35f, 0.95f);
@@ -35,12 +33,7 @@ namespace Incheol.View.UI
         private static readonly Color MutedText = new Color(0.55f, 0.62f, 0.7f, 1f);
         private static readonly Color WarnText = new Color(1f, 0.6f, 0.3f, 1f);
 
-        private const float ReferenceWidth = 1920f;
-        private const float ReferenceHeight = 1080f;
-        private const float ActiveNodeSize = 92f;
-        private const float PassiveNodeSize = 76f;
-        private const float TreeWidth = 1090f;
-        private const float TreeHeight = 690f;
+        // 트리 노드 배치(TreePanel 좌상단 기준).
         private const float RowSpacing = 125f;
         private const float FirstRowY = 75f;
         private const float ActiveCenterX = 480f;
@@ -51,38 +44,46 @@ namespace Incheol.View.UI
 
         private static readonly string[] GradeNames = { string.Empty, "초급", "중급", "고급" };
 
-        private TMP_FontAsset boldFont;
-        private TMP_FontAsset semiBoldFont;
+        [Header("창")]
+        [SerializeField] private GameObject windowRoot;
+        [SerializeField] private Button physicalTabButton;
+        [SerializeField] private Button magicTabButton;
+        [SerializeField] private Button closeButton;
+
+        [Header("트리")]
+        [SerializeField] private RectTransform branchTabRoot;
+        [SerializeField] private RectTransform linesRoot;
+        [SerializeField] private RectTransform nodesRoot;
+
+        [Header("템플릿(비활성으로 두고 복제해서 쓴다)")]
+        [SerializeField] private Button branchTabTemplate;
+        [SerializeField] private TextMeshProUGUI tierLabelTemplate;
+        [SerializeField] private Image lineTemplate;
+        [SerializeField] private Button activeNodeTemplate;
+        [SerializeField] private Button passiveNodeTemplate;
+
+        [Header("상세 패널")]
+        [SerializeField] private TextMeshProUGUI detailTitle;
+        [SerializeField] private TextMeshProUGUI detailSubtitle;
+        [SerializeField] private TextMeshProUGUI detailState;
+        [SerializeField] private TextMeshProUGUI detailBody;
+        [SerializeField] private TextMeshProUGUI detailLock;
+        [SerializeField] private TextMeshProUGUI detailMessage;
+        [SerializeField] private Button learnButton;
+        [SerializeField] private TextMeshProUGUI learnButtonLabel;
+        [SerializeField] private GameObject hotbarAssignRoot;
+        [SerializeField] private Button[] assignButtons = new Button[PlayerSkillState.HotbarSize];
+        [SerializeField] private Button unassignButton;
+
+        [Header("하단 핫바")]
+        [SerializeField] private Button[] hotbarSlotButtons = new Button[PlayerSkillState.HotbarSize];
+        [SerializeField] private TextMeshProUGUI[] hotbarSlotLabels = new TextMeshProUGUI[PlayerSkillState.HotbarSize];
 
         private PlayerSkillState skillState;
-        private bool built;
-
-        private GameObject windowRoot;
-        private RectTransform branchTabRoot;
-        private RectTransform linesRoot;
-        private RectTransform nodesRoot;
         private readonly Dictionary<string, Button> buildTabs = new Dictionary<string, Button>();
         private readonly Dictionary<string, Button> branchTabs = new Dictionary<string, Button>();
         private readonly Dictionary<string, NodeView> nodeViews = new Dictionary<string, NodeView>();
         private readonly List<GameObject> dynamicObjects = new List<GameObject>();
-
-        // 상세 패널.
-        private TextMeshProUGUI detailTitle;
-        private TextMeshProUGUI detailSubtitle;
-        private TextMeshProUGUI detailState;
-        private TextMeshProUGUI detailBody;
-        private TextMeshProUGUI detailLock;
-        private TextMeshProUGUI detailMessage;
-        private Button learnButton;
-        private TextMeshProUGUI learnButtonLabel;
-        private GameObject hotbarAssignRoot;
-        private readonly Button[] assignButtons = new Button[PlayerSkillState.HotbarSize];
-        private Button unassignButton;
-
-        // 하단 핫바.
-        private readonly Button[] hotbarSlotButtons = new Button[PlayerSkillState.HotbarSize];
-        private readonly TextMeshProUGUI[] hotbarSlotLabels = new TextMeshProUGUI[PlayerSkillState.HotbarSize];
-
         private string currentBuild = SkillTreeTable.BuildPhysical;
         private string currentBranch = string.Empty;
         private string selectedId = string.Empty;
@@ -113,6 +114,12 @@ namespace Incheol.View.UI
         #endregion
 
         #region LifeCycle
+        private void Awake()
+        {
+            BindButtons();
+            windowRoot.SetActive(false);
+        }
+
         private void OnDestroy()
         {
             if (skillState != null)
@@ -172,7 +179,6 @@ namespace Incheol.View.UI
 
         public void Show()
         {
-            EnsureBuilt();
             windowRoot.SetActive(true);
 
             // 처음 열 때는 습득한 노드가 있는 빌드/갈래를 먼저 보여 준다.
@@ -251,137 +257,32 @@ namespace Incheol.View.UI
         }
         #endregion
 
-        #region Build window
-        private void EnsureBuilt()
+        #region Buttons
+        // 프리팹의 버튼에 동작을 연결한다(프리팹에는 OnClick을 저장하지 않는다).
+        private void BindButtons()
         {
-            if (built)
-            {
-                return;
-            }
+            buildTabs[SkillTreeTable.BuildPhysical] = physicalTabButton;
+            buildTabs[SkillTreeTable.BuildMagic] = magicTabButton;
+            physicalTabButton.onClick.AddListener(() => SelectBuild(SkillTreeTable.BuildPhysical));
+            magicTabButton.onClick.AddListener(() => SelectBuild(SkillTreeTable.BuildMagic));
+            closeButton.onClick.AddListener(Hide);
 
-            built = true;
-            boldFont = Resources.Load<TMP_FontAsset>("Fonts/Pretendard-Bold SDF");
-            semiBoldFont = Resources.Load<TMP_FontAsset>("Fonts/Pretendard-SemiBold SDF");
-
-            var canvas = gameObject.AddComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 40;
-
-            var scaler = gameObject.AddComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(ReferenceWidth, ReferenceHeight);
-            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
-            scaler.matchWidthOrHeight = 0.5f;
-            gameObject.AddComponent<GraphicRaycaster>();
-
-            windowRoot = CreateRect("SkillTreeWindow", transform, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero).gameObject;
-
-            // 뒤쪽을 어둡게 하고 클릭을 막는 마스크.
-            AddImage(windowRoot.transform, "DimMask", DimColor, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-
-            RectTransform window = CreateRect("MainWindow", windowRoot.transform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1560f, 920f));
-            AddImage(window, WindowColor).gameObject.AddComponent<Outline>().effectColor = WindowBorderColor;
-
-            BuildHeader(window);
-            branchTabRoot = CreateRect("BranchTabs", window, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(40f, -86f), new Vector2(1100f, 44f), new Vector2(0f, 1f));
-            BuildTreePanel(window);
-            BuildDetailPanel(window);
-            BuildHotbarStrip(window);
-
-            windowRoot.SetActive(false);
-        }
-
-        private void BuildHeader(RectTransform window)
-        {
-            CreateText(window, "Title", "스킬 트리", 30, Color.white, TextAlignmentOptions.MidlineLeft, bold: true,
-                anchor: new Vector2(0f, 1f), position: new Vector2(40f, -36f), size: new Vector2(240f, 50f), pivot: new Vector2(0f, 0.5f));
-
-            float x = 300f;
-            foreach ((string build, string label) in new[] { (SkillTreeTable.BuildPhysical, "물리"), (SkillTreeTable.BuildMagic, "마법") })
-            {
-                string captured = build;
-                Button tab = CreateButton(window, $"BuildTab_{build}", label, new Vector2(150f, 46f), () => SelectBuild(captured), 24,
-                    anchor: new Vector2(0f, 1f), position: new Vector2(x, -36f), pivot: new Vector2(0f, 0.5f));
-                buildTabs[build] = tab;
-                x += 160f;
-            }
-
-            CreateButton(window, "CloseButton", "X", new Vector2(46f, 46f), Hide, 24,
-                anchor: new Vector2(1f, 1f), position: new Vector2(-30f, -36f), pivot: new Vector2(1f, 0.5f));
-
-            CreateText(window, "Hint", "K 또는 ESC로 닫기", 18, MutedText, TextAlignmentOptions.MidlineRight, bold: false,
-                anchor: new Vector2(1f, 1f), position: new Vector2(-96f, -36f), size: new Vector2(260f, 40f), pivot: new Vector2(1f, 0.5f));
-        }
-
-        private void BuildTreePanel(RectTransform window)
-        {
-            RectTransform panel = CreateRect("TreePanel", window, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(40f, -140f), new Vector2(TreeWidth, TreeHeight), new Vector2(0f, 1f));
-            AddImage(panel, TreePanelColor).gameObject.AddComponent<Outline>().effectColor = WindowBorderColor;
-
-            linesRoot = CreateRect("Lines", panel, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-            nodesRoot = CreateRect("Nodes", panel, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
-        }
-
-        private void BuildDetailPanel(RectTransform window)
-        {
-            RectTransform panel = CreateRect("DetailPanel", window, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-40f, -140f), new Vector2(380f, TreeHeight), new Vector2(1f, 1f));
-            AddImage(panel, DetailPanelColor).gameObject.AddComponent<Outline>().effectColor = WindowBorderColor;
-
-            detailTitle = CreateText(panel, "Name", string.Empty, 28, Color.white, TextAlignmentOptions.TopLeft, bold: true,
-                anchor: new Vector2(0f, 1f), position: new Vector2(24f, -20f), size: new Vector2(332f, 40f), pivot: new Vector2(0f, 1f));
-            detailSubtitle = CreateText(panel, "Subtitle", string.Empty, 18, LightCyan, TextAlignmentOptions.TopLeft, bold: false,
-                anchor: new Vector2(0f, 1f), position: new Vector2(24f, -62f), size: new Vector2(332f, 28f), pivot: new Vector2(0f, 1f));
-            detailState = CreateText(panel, "State", string.Empty, 20, Gold, TextAlignmentOptions.TopLeft, bold: true,
-                anchor: new Vector2(0f, 1f), position: new Vector2(24f, -98f), size: new Vector2(332f, 52f), pivot: new Vector2(0f, 1f));
-            detailBody = CreateText(panel, "Body", string.Empty, 18, Color.white, TextAlignmentOptions.TopLeft, bold: false,
-                anchor: new Vector2(0f, 1f), position: new Vector2(24f, -160f), size: new Vector2(332f, 300f), pivot: new Vector2(0f, 1f));
-            detailLock = CreateText(panel, "LockReason", string.Empty, 18, WarnText, TextAlignmentOptions.TopLeft, bold: false,
-                anchor: new Vector2(0f, 1f), position: new Vector2(24f, -468f), size: new Vector2(332f, 48f), pivot: new Vector2(0f, 1f));
-
-            learnButton = CreateButton(panel, "LearnButton", "습득", new Vector2(332f, 48f), () =>
+            learnButton.onClick.AddListener(() =>
             {
                 if (!string.IsNullOrEmpty(selectedId))
                 {
                     LearnRequested?.Invoke(selectedId);
                 }
-            }, 22, anchor: new Vector2(0f, 0f), position: new Vector2(24f, 150f), pivot: new Vector2(0f, 0f));
-            learnButtonLabel = learnButton.GetComponentInChildren<TextMeshProUGUI>();
-
-            hotbarAssignRoot = CreateRect("HotbarAssign", panel, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(24f, 60f), new Vector2(332f, 80f), new Vector2(0f, 0f)).gameObject;
-            CreateText(hotbarAssignRoot.transform, "Label", "단축키에 등록", 16, MutedText, TextAlignmentOptions.TopLeft, bold: false,
-                anchor: new Vector2(0f, 1f), position: new Vector2(0f, 0f), size: new Vector2(332f, 24f), pivot: new Vector2(0f, 1f));
+            });
 
             for (int i = 0; i < PlayerSkillState.HotbarSize; i++)
             {
                 int slot = i + 1;
-                assignButtons[i] = CreateButton(hotbarAssignRoot.transform, $"Assign{slot}", slot.ToString(), new Vector2(56f, 44f), () => AssignSelectedToSlot(slot), 22,
-                    anchor: new Vector2(0f, 0f), position: new Vector2(i * 62f, 0f), pivot: new Vector2(0f, 0f));
+                assignButtons[i].onClick.AddListener(() => AssignSelectedToSlot(slot));
+                hotbarSlotButtons[i].onClick.AddListener(() => ClearHotbarSlot(slot));
             }
 
-            unassignButton = CreateButton(hotbarAssignRoot.transform, "Unassign", "해제", new Vector2(80f, 44f), UnassignSelected, 20,
-                anchor: new Vector2(0f, 0f), position: new Vector2(252f, 0f), pivot: new Vector2(0f, 0f));
-
-            detailMessage = CreateText(panel, "Message", string.Empty, 18, LightCyan, TextAlignmentOptions.Center, bold: true,
-                anchor: new Vector2(0f, 0f), position: new Vector2(24f, 14f), size: new Vector2(332f, 36f), pivot: new Vector2(0f, 0f));
-            detailMessage.gameObject.SetActive(false);
-        }
-
-        private void BuildHotbarStrip(RectTransform window)
-        {
-            RectTransform strip = CreateRect("HotbarStrip", window, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(40f, 24f), new Vector2(1480f, 70f), new Vector2(0f, 0f));
-            AddImage(strip, DetailPanelColor).gameObject.AddComponent<Outline>().effectColor = WindowBorderColor;
-
-            CreateText(strip, "Label", "단축키", 20, LightCyan, TextAlignmentOptions.MidlineLeft, bold: true,
-                anchor: new Vector2(0f, 0.5f), position: new Vector2(24f, 0f), size: new Vector2(100f, 40f), pivot: new Vector2(0f, 0.5f));
-
-            for (int i = 0; i < PlayerSkillState.HotbarSize; i++)
-            {
-                int slot = i + 1;
-                Button button = CreateButton(strip, $"HotbarSlot{slot}", string.Empty, new Vector2(320f, 50f), () => ClearHotbarSlot(slot), 18,
-                    anchor: new Vector2(0f, 0.5f), position: new Vector2(140f + i * 330f, 0f), pivot: new Vector2(0f, 0.5f));
-                hotbarSlotButtons[i] = button;
-                hotbarSlotLabels[i] = button.GetComponentInChildren<TextMeshProUGUI>();
-            }
+            unassignButton.onClick.AddListener(UnassignSelected);
         }
         #endregion
 
@@ -402,8 +303,11 @@ namespace Incheol.View.UI
             foreach (string branch in SkillTreeTable.BranchesOf(currentBuild))
             {
                 string captured = branch;
-                Button tab = CreateButton(branchTabRoot, $"BranchTab_{branch}", BranchName(branch), new Vector2(130f, 40f), () => SelectBranch(captured), 20,
-                    anchor: new Vector2(0f, 0.5f), position: new Vector2(x, 0f), pivot: new Vector2(0f, 0.5f));
+                Button tab = Instantiate(branchTabTemplate, branchTabRoot);
+                tab.name = $"BranchTab_{branch}";
+                ((RectTransform)tab.transform).anchoredPosition = new Vector2(x, 0f);
+                tab.GetComponentInChildren<TextMeshProUGUI>().text = BranchName(branch);
+                tab.onClick.AddListener(() => SelectBranch(captured));
                 branchTabs[branch] = tab;
                 x += 138f;
             }
@@ -553,56 +457,42 @@ namespace Incheol.View.UI
 
         private void CreateRowLabel(int tier)
         {
-            TextMeshProUGUI label = CreateText(nodesRoot, $"TierLabel{tier}", $"{tier}단계", 16, MutedText, TextAlignmentOptions.MidlineLeft, bold: false,
-                anchor: new Vector2(0f, 1f), position: new Vector2(18f, -RowY(tier)), size: new Vector2(70f, 30f), pivot: new Vector2(0f, 0.5f));
+            TextMeshProUGUI label = Instantiate(tierLabelTemplate, nodesRoot);
+            label.name = $"TierLabel{tier}";
+            label.text = $"{tier}단계";
+            label.rectTransform.anchoredPosition = new Vector2(label.rectTransform.anchoredPosition.x, -RowY(tier));
             dynamicObjects.Add(label.gameObject);
         }
 
         private Image CreateLine(Vector2 from, Vector2 to)
         {
             Vector2 delta = new Vector2(to.x - from.x, -(to.y - from.y));
-            RectTransform line = CreateRect("Line", linesRoot, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(from.x, -from.y), new Vector2(delta.magnitude, 5f), new Vector2(0f, 0.5f));
+            Image image = Instantiate(lineTemplate, linesRoot);
+            RectTransform line = image.rectTransform;
+            line.anchoredPosition = new Vector2(from.x, -from.y);
+            line.sizeDelta = new Vector2(delta.magnitude, line.sizeDelta.y);
             line.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
-            Image image = line.gameObject.AddComponent<Image>();
-            image.raycastTarget = false;
             dynamicObjects.Add(line.gameObject);
             return image;
         }
 
         private void CreateNodeButton(NodeView view, Vector2 center)
         {
-            float size = view.Node.IsPassive ? PassiveNodeSize : ActiveNodeSize;
-            RectTransform rect = CreateRect($"Node_{view.Node.Id}", nodesRoot, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(center.x, -center.y), new Vector2(size, size), new Vector2(0.5f, 0.5f));
-            dynamicObjects.Add(rect.gameObject);
+            Button button = Instantiate(view.Node.IsPassive ? passiveNodeTemplate : activeNodeTemplate, nodesRoot);
+            button.name = $"Node_{view.Node.Id}";
+            ((RectTransform)button.transform).anchoredPosition = new Vector2(center.x, -center.y);
+            dynamicObjects.Add(button.gameObject);
 
-            view.Background = rect.gameObject.AddComponent<Image>();
-            view.Border = rect.gameObject.AddComponent<Outline>();
-            view.Border.effectDistance = new Vector2(2f, -2f);
-            view.Button = rect.gameObject.AddComponent<Button>();
-            view.Button.targetGraphic = view.Background;
+            view.Button = button;
+            view.Background = button.GetComponent<Image>();
+            view.Border = button.GetComponent<Outline>();
+            view.Selection = button.transform.Find("Selection").gameObject;
+            view.Name = button.transform.Find("Name").GetComponent<TextMeshProUGUI>();
+            view.Badge = button.transform.Find("Badge").GetComponent<TextMeshProUGUI>();
+            view.Name.text = view.Node.Name;
+
             string id = view.Node.Id;
-            view.Button.onClick.AddListener(() => SelectNode(id));
-
-            // 선택 표시(골드 테두리).
-            RectTransform selection = CreateRect("Selection", rect, Vector2.zero, Vector2.one, Vector2.zero, new Vector2(10f, 10f));
-            Image selectionImage = selection.gameObject.AddComponent<Image>();
-            selectionImage.color = new Color(1f, 1f, 1f, 0f);
-            selectionImage.raycastTarget = false;
-            Outline selectionOutline = selection.gameObject.AddComponent<Outline>();
-            selectionOutline.effectColor = Gold;
-            selectionOutline.effectDistance = new Vector2(3f, -3f);
-
-            // 안쪽 이미지는 투명이라, 그래픽 알파를 따르면 테두리도 같이 사라진다.
-            selectionOutline.useGraphicAlpha = false;
-            view.Selection = selection.gameObject;
-
-            string tag = view.Node.IsPassive ? "패시브" : view.Node.IsRoot ? "기본" : string.Empty;
-            view.Name = CreateText(rect, "Name", view.Node.Name, view.Node.IsPassive ? 15 : 17, Color.white, TextAlignmentOptions.Center, bold: true,
-                anchor: new Vector2(0.5f, 0.5f), position: new Vector2(0f, 8f), size: new Vector2(size - 8f, size - 30f), pivot: new Vector2(0.5f, 0.5f));
-            view.Badge = CreateText(rect, "Badge", tag, 15, LightCyan, TextAlignmentOptions.Center, bold: true,
-                anchor: new Vector2(0.5f, 0f), position: new Vector2(0f, 4f), size: new Vector2(size - 6f, 22f), pivot: new Vector2(0.5f, 0f));
-            view.Name.raycastTarget = false;
-            view.Badge.raycastTarget = false;
+            button.onClick.AddListener(() => SelectNode(id));
         }
 
         private void RefreshNodes()
@@ -646,9 +536,16 @@ namespace Incheol.View.UI
                 view.Badge.text = BadgeText(view.Node, state);
                 view.Badge.color = state == NodeState.Max ? Gold : state == NodeState.Locked ? MutedText : LightCyan;
 
-                Image selectionImage = view.Selection.GetComponent<Image>();
-                view.Selection.GetComponent<Outline>().enabled = view.Node.Id == selectedId;
-                selectionImage.enabled = view.Node.Id == selectedId;
+                bool selected = view.Node.Id == selectedId;
+                view.Selection.SetActive(selected);
+
+                // 선택한 노드는 밝은 배경에 검정 글자로 보여 준다. 선택이 풀리면 위에서 다시 칠한 상태별 색이 그대로 남는다.
+                if (selected)
+                {
+                    view.Background.color = SelectedNodeColor;
+                    view.Name.color = Color.black;
+                    view.Badge.color = Color.black;
+                }
             }
         }
 
@@ -955,82 +852,6 @@ namespace Incheol.View.UI
             List<string> hotbar = CurrentHotbar();
             hotbar[slot - 1] = string.Empty;
             HotbarChangeRequested?.Invoke(hotbar);
-        }
-        #endregion
-
-        #region UI factory
-        private static RectTransform CreateRect(string objectName, Transform parent, Vector2 anchorMin, Vector2 anchorMax, Vector2 anchoredPosition, Vector2 sizeDelta)
-            => CreateRect(objectName, parent, anchorMin, anchorMax, anchoredPosition, sizeDelta, new Vector2(0.5f, 0.5f));
-
-        private static RectTransform CreateRect(string objectName, Transform parent, Vector2 anchorMin, Vector2 anchorMax, Vector2 anchoredPosition, Vector2 sizeDelta, Vector2 pivot)
-        {
-            var go = new GameObject(objectName, typeof(RectTransform));
-            go.layer = parent.gameObject.layer;
-            var rect = (RectTransform)go.transform;
-            rect.SetParent(parent, false);
-            rect.anchorMin = anchorMin;
-            rect.anchorMax = anchorMax;
-            rect.pivot = pivot;
-            rect.anchoredPosition = anchoredPosition;
-            rect.sizeDelta = sizeDelta;
-            return rect;
-        }
-
-        private static Image AddImage(Transform parent, string objectName, Color color, Vector2 anchorMin, Vector2 anchorMax, Vector2 position, Vector2 size)
-        {
-            RectTransform rect = CreateRect(objectName, parent, anchorMin, anchorMax, position, size);
-            return AddImage(rect, color);
-        }
-
-        private static Image AddImage(RectTransform rect, Color color)
-        {
-            Image image = rect.gameObject.AddComponent<Image>();
-            image.color = color;
-            return image;
-        }
-
-        private TextMeshProUGUI CreateText(Transform parent, string objectName, string text, float fontSize, Color color, TextAlignmentOptions alignment, bool bold,
-            Vector2 anchor, Vector2 position, Vector2 size, Vector2 pivot)
-        {
-            RectTransform rect = CreateRect(objectName, parent, anchor, anchor, position, size, pivot);
-            TextMeshProUGUI label = rect.gameObject.AddComponent<TextMeshProUGUI>();
-            TMP_FontAsset font = bold ? boldFont : semiBoldFont;
-            if (font != null)
-            {
-                label.font = font;
-            }
-
-            label.text = text;
-            label.fontSize = fontSize;
-            label.color = color;
-            label.alignment = alignment;
-            label.textWrappingMode = TextWrappingModes.Normal;
-            label.overflowMode = TextOverflowModes.Ellipsis;
-            label.richText = true;
-            label.raycastTarget = false;
-            return label;
-        }
-
-        private Button CreateButton(Transform parent, string objectName, string label, Vector2 size, Action onClick, float fontSize, Vector2 anchor, Vector2 position, Vector2 pivot)
-        {
-            RectTransform rect = CreateRect(objectName, parent, anchor, anchor, position, size, pivot);
-            Image image = AddImage(rect, new Color(0.18f, 0.24f, 0.35f, 0.95f));
-            Outline outline = rect.gameObject.AddComponent<Outline>();
-            outline.effectColor = WindowBorderColor;
-
-            Button button = rect.gameObject.AddComponent<Button>();
-            button.targetGraphic = image;
-            button.onClick.AddListener(() => onClick());
-
-            ColorBlock colors = button.colors;
-            colors.highlightedColor = new Color(0.85f, 0.95f, 1f, 1f);
-            colors.pressedColor = new Color(0.65f, 0.8f, 0.95f, 1f);
-            colors.disabledColor = new Color(0.55f, 0.55f, 0.6f, 0.7f);
-            button.colors = colors;
-
-            CreateText(rect, "Label", label, fontSize, Color.white, TextAlignmentOptions.Center, bold: true,
-                anchor: new Vector2(0.5f, 0.5f), position: Vector2.zero, size: new Vector2(size.x - 8f, size.y), pivot: new Vector2(0.5f, 0.5f));
-            return button;
         }
         #endregion
     }

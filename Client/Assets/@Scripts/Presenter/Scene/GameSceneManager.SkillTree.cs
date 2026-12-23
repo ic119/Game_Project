@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Incheol.Controller;
+using Incheol.Models.Define;
 using Incheol.Modules;
 using Incheol.Modules.Networking;
 using Incheol.Utils;
@@ -14,12 +15,13 @@ namespace Incheol.Presenter.Scene
     {
         #region Variable
         private UI_SkillTreeView skillTreeView;
+        private bool isSkillTreeLoading;
         private UI_SkillGradeUpPopupView skillGradeUpPopupView;
         #endregion
 
         #region Method
         /// <summary>
-        /// K키로 스킬 트리를 열고 닫는다. 창은 처음 열 때 만든다.
+        /// K키로 스킬 트리를 열고 닫는다. 창(UI_SkillPopup 프리팹)은 처음 열 때 불러와 만든다.
         /// </summary>
         private void ToggleSkillTree()
         {
@@ -28,23 +30,62 @@ namespace Incheol.Presenter.Scene
                 return;
             }
 
-            EnsureSkillTreeView();
-            skillTreeView.Toggle();
+            if (skillTreeView != null)
+            {
+                skillTreeView.Toggle();
+                return;
+            }
+
+            SpawnSkillTreeView();
         }
 
-        private void EnsureSkillTreeView()
+        // 불러오는 중에 K키를 다시 눌러도 창이 두 개 생기지 않게 한다.
+        private void SpawnSkillTreeView()
         {
-            if (skillTreeView != null)
+            if (isSkillTreeLoading)
             {
                 return;
             }
 
-            var go = new GameObject("UI_SkillTree", typeof(RectTransform));
-            go.transform.SetParent(transform, false);
-            skillTreeView = go.AddComponent<UI_SkillTreeView>();
-            skillTreeView.Bind(GameServerConnectManager.Instance.Skills);
-            skillTreeView.LearnRequested += HandleSkillLearnRequested;
-            skillTreeView.HotbarChangeRequested += HandleHotbarChangeRequested;
+            if (AddressableAssetManager.Instance == null)
+            {
+                DebugLogManager.GenerateErrorMessage<GameSceneManager>("AddressableAssetManager.Instance가 null입니다.");
+                return;
+            }
+
+            isSkillTreeLoading = true;
+            string key = AddressableAssetKey.UI_SkillPopup.ToString();
+            AddressableAssetManager.Instance.LoadPrefabAddress<GameObject>(key, prefab =>
+            {
+                if (this == null)
+                {
+                    return;
+                }
+
+                isSkillTreeLoading = false;
+                if (prefab == null || GameServerConnectManager.Instance == null)
+                {
+                    DebugLogManager.GenerateErrorMessage<GameSceneManager>($"스킬창 로드 실패 Key : {key}");
+                    return;
+                }
+
+                GameObject instance = AddressableAssetManager.Instance.InstantiatePrefab(prefab, transform);
+                if (!instance.TryGetComponent(out skillTreeView))
+                {
+                    DebugLogManager.GenerateErrorMessage<GameSceneManager>($"{key} 프리팹에 UI_SkillTreeView가 없습니다.");
+                    Destroy(instance);
+                    return;
+                }
+
+                skillTreeView.Bind(GameServerConnectManager.Instance.Skills);
+                skillTreeView.LearnRequested += HandleSkillLearnRequested;
+                skillTreeView.HotbarChangeRequested += HandleHotbarChangeRequested;
+                skillTreeView.Show();
+            }, () =>
+            {
+                isSkillTreeLoading = false;
+                DebugLogManager.GenerateErrorMessage<GameSceneManager>($"스킬창 로드 실패 Key : {key}");
+            });
         }
 
         private void EnsureSkillGradeUpPopup()
