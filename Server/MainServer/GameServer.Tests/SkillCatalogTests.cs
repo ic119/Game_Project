@@ -292,6 +292,50 @@ public class SkillCatalogTests
         Assert.Equal("ths_smash", passive.Parent);
     }
 
+    // 창 갈래 14개(기획서 "물리 갈래별 스킬"): id, 이름, 단계, 선행, 총 배율, 쿨다운, 마나, 최대 대상.
+    [Theory]
+    [InlineData("spear_flurry", "랜서 플러리", 1, "knight_slash", 3.0f, 5f, 8, 8)]
+    [InlineData("spear_quick_jab", "퀵 재브", 1, "knight_slash", 1.75f, 3.5f, 6, 1)]
+    [InlineData("spear_shaft_bash", "섀프트 배시", 1, "knight_slash", 1.35f, 5f, 8, 5)]
+    [InlineData("spear_charge", "크루세이더 차지", 2, "spear_flurry", 2.8f, 8f, 13, 8)]
+    [InlineData("spear_viper_sting", "바이퍼 스팅", 2, "spear_quick_jab", 3.2f, 7f, 11, 1)]
+    [InlineData("spear_trident_fang", "트라이던트 팽", 2, "spear_shaft_bash", 3.4f, 8f, 13, 5)]
+    [InlineData("spear_sky_piercer", "스카이피어서", 2, "spear_flurry", 2.9f, 9f, 14, 8)]
+    [InlineData("spear_throw", "썬더 재블린", 3, "spear_charge", 4.2f, 12f, 18, 8)]
+    [InlineData("spear_wyvern_dive", "와이번 다이브", 3, "spear_viper_sting", 3.95f, 12f, 18, 4)]
+    [InlineData("spear_constellation_lance", "컨스텔레이션 랜스", 3, "spear_sky_piercer", 5.55f, 12f, 18, 2)]
+    [InlineData("spear_phalanx_wall", "팔랑크스 월", 3, "spear_trident_fang", 3.85f, 13f, 20, 10)]
+    [InlineData("spear_ascension", "드래곤 어센트", 4, "spear_throw", 5.9f, 20f, 25, 8)]
+    [InlineData("spear_rain", "스피어 레인", 4, "spear_constellation_lance", 6.5f, 20f, 25, 6)]
+    [InlineData("spear_holy_lance", "홀리 랜스", 4, "spear_wyvern_dive", 11.25f, 20f, 25, 1)]
+    public void RealCatalog_SpearBranchMatchesDesignTable(string id, string name, int tier, string parent, float totalMultiplier, float cooldown, int mana, int maxTargets)
+    {
+        Assert.True(SkillCatalog.TryGet(id, out SkillDefinition skill), id);
+        Assert.Equal(name, skill.Name);
+        Assert.Equal(SkillBranch.Spear, skill.BranchValue);
+        Assert.Equal(tier, skill.Tier);
+        Assert.Equal(parent, skill.Parent);
+        Assert.Equal(totalMultiplier, skill.TotalMultiplier, 2);
+        Assert.Equal(cooldown, skill.CooldownSeconds, 2);
+        Assert.Equal(mana, skill.ManaCost);
+        Assert.Equal(maxTargets, skill.MaxTargets);
+    }
+
+    [Fact]
+    public void RealCatalog_SpearBranchHasFourteenActivesInTiers3_4_4_3_AndItsPassive()
+    {
+        List<SkillDefinition> actives = SkillCatalog.All()
+            .Where(s => s.KindValue == SkillKind.Active && s.BranchValue == SkillBranch.Spear)
+            .ToList();
+
+        Assert.Equal(14, actives.Count);
+        Assert.Equal(new[] { 3, 4, 4, 3 }, Enumerable.Range(1, 4).Select(t => actives.Count(s => s.Tier == t)).ToArray());
+        Assert.All(actives, s => Assert.Equal("Line", s.Shape));
+
+        Assert.True(SkillCatalog.TryGet("passive_dragonlance_mastery", out SkillDefinition passive));
+        Assert.Equal("spear_flurry", passive.Parent);
+    }
+
     // 마나 ÷ 쿨다운: T1/T2 1.6, T3 1.5, T4 1.25. 마나가 정수라서 목표값(비율 x 쿨다운)에서 0.5 이내면 맞는 것으로 본다.
     [Fact]
     public void RealCatalog_ManaPerCooldownFollowsTierRatio()

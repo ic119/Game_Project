@@ -266,6 +266,86 @@
     "shape": "Line", "length": 7, "width": 2,
     "damageMultiplier": 5.9, "hitDelaySeconds": 0.45
   },
+  {
+    "id": "spear_quick_jab", "name": "퀵 재브", "kind": "Active", "build": "Physical", "branch": "Spear", "tier": 1, "role": "Poke",
+    "parent": "knight_slash", "parentMinStep": 3,
+    "weaponType": "Spear",
+    "manaCost": 6, "cooldownSeconds": 3.5, "castLockSeconds": 0.45,
+    "shape": "Line", "length": 4, "width": 0.9,
+    "damageMultiplier": 1.75, "hitDelaySeconds": 0.3, "maxTargets": 1
+  },
+  {
+    "id": "spear_shaft_bash", "name": "섀프트 배시", "kind": "Active", "build": "Physical", "branch": "Spear", "tier": 1, "role": "Area",
+    "parent": "knight_slash", "parentMinStep": 3,
+    "weaponType": "Spear",
+    "manaCost": 8, "cooldownSeconds": 5, "castLockSeconds": 0.4,
+    "shape": "Line", "length": 2.4, "width": 2.2,
+    "damageMultiplier": 1.35, "hitDelaySeconds": 0.25, "maxTargets": 5
+  },
+  {
+    "id": "spear_viper_sting", "name": "바이퍼 스팅", "kind": "Active", "build": "Physical", "branch": "Spear", "tier": 2, "role": "Focus",
+    "parent": "spear_quick_jab", "parentMinStep": 3,
+    "weaponType": "Spear",
+    "manaCost": 11, "cooldownSeconds": 7, "castLockSeconds": 0.55,
+    "shape": "Line", "length": 6, "width": 0.8,
+    "damageMultiplier": 3.2, "hitDelaySeconds": 0.25, "maxTargets": 1
+  },
+  {
+    "id": "spear_trident_fang", "name": "트라이던트 팽", "kind": "Active", "build": "Physical", "branch": "Spear", "tier": 2, "role": "Combo",
+    "parent": "spear_shaft_bash", "parentMinStep": 3,
+    "weaponType": "Spear",
+    "manaCost": 13, "cooldownSeconds": 8, "castLockSeconds": 0.55,
+    "shape": "Line", "length": 4.5, "width": 1.8,
+    "damageMultiplier": 1.7, "hits": 2, "hitIntervalSeconds": 0.2, "hitDelaySeconds": 0.2, "maxTargets": 5
+  },
+  {
+    "id": "spear_sky_piercer", "name": "스카이피어서", "kind": "Active", "build": "Physical", "branch": "Spear", "tier": 2, "role": "Pierce",
+    "parent": "spear_flurry", "parentMinStep": 3,
+    "weaponType": "Spear",
+    "manaCost": 14, "cooldownSeconds": 9, "castLockSeconds": 0.5,
+    "shape": "Line", "length": 9, "width": 0.8,
+    "damageMultiplier": 2.9, "hitDelaySeconds": 0.3
+  },
+  {
+    "id": "spear_wyvern_dive", "name": "와이번 다이브", "kind": "Active", "build": "Physical", "branch": "Spear", "tier": 3, "role": "Burst",
+    "parent": "spear_viper_sting", "parentMinStep": 3,
+    "weaponType": "Spear",
+    "manaCost": 18, "cooldownSeconds": 12, "castLockSeconds": 1.15,
+    "shape": "Line", "length": 5, "width": 1.6,
+    "damageMultiplier": 3.95, "hitDelaySeconds": 1.0, "maxTargets": 4
+  },
+  {
+    "id": "spear_constellation_lance", "name": "컨스텔레이션 랜스", "kind": "Active", "build": "Physical", "branch": "Spear", "tier": 3, "role": "Combo",
+    "parent": "spear_sky_piercer", "parentMinStep": 3,
+    "weaponType": "Spear",
+    "manaCost": 18, "cooldownSeconds": 12, "castLockSeconds": 0.75,
+    "shape": "Line", "length": 8, "width": 0.8,
+    "damageMultiplier": 1.85, "hits": 3, "hitIntervalSeconds": 0.2, "hitDelaySeconds": 0.2, "maxTargets": 2
+  },
+  {
+    "id": "spear_phalanx_wall", "name": "팔랑크스 월", "kind": "Active", "build": "Physical", "branch": "Spear", "tier": 3, "role": "Area",
+    "parent": "spear_trident_fang", "parentMinStep": 3,
+    "weaponType": "Spear",
+    "manaCost": 20, "cooldownSeconds": 13, "castLockSeconds": 0.7,
+    "shape": "Line", "length": 3.5, "width": 4,
+    "damageMultiplier": 3.85, "hitDelaySeconds": 0.25, "maxTargets": 10
+  },
+  {
+    "id": "spear_rain", "name": "스피어 레인", "kind": "Active", "build": "Physical", "branch": "Spear", "tier": 4, "role": "Channel",
+    "parent": "spear_constellation_lance", "parentMinStep": 3,
+    "weaponType": "Spear",
+    "manaCost": 25, "cooldownSeconds": 20, "castLockSeconds": 1.55,
+    "shape": "Line", "length": 7, "width": 2.6,
+    "damageMultiplier": 1.3, "hits": 5, "hitIntervalSeconds": 0.3, "hitDelaySeconds": 0.35, "maxTargets": 6
+  },
+  {
+    "id": "spear_holy_lance", "name": "홀리 랜스", "kind": "Active", "build": "Physical", "branch": "Spear", "tier": 4, "role": "Focus",
+    "parent": "spear_wyvern_dive", "parentMinStep": 3,
+    "weaponType": "Spear",
+    "manaCost": 25, "cooldownSeconds": 20, "castLockSeconds": 1.15,
+    "shape": "Line", "length": 10, "width": 0.8,
+    "damageMultiplier": 11.25, "hitDelaySeconds": 1.0, "maxTargets": 1
+  },
 
   {
     "id": "wand_fireball", "name": "파이어볼", "kind": "Active", "build": "Magic", "branch": "Fire", "tier": 1, "role": "Poke",
