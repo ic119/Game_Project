@@ -380,6 +380,50 @@ public class SkillCatalogTests
         Assert.Equal("wand_fireball", passive.Parent);
     }
 
+    // 얼음 갈래 14개(기획서 "마법 갈래별 스킬"): id, 이름, 단계, 선행, 총 배율, 쿨다운, 마나, 최대 대상.
+    [Theory]
+    [InlineData("wand_frost_dagger", "프로스트 대거", 1, "arcane_bolt", 2.0f, 4f, 6, 1)]
+    [InlineData("wand_frost_flake", "프로스트 플레이크", 1, "arcane_bolt", 1.7f, 4f, 6, 5)]
+    [InlineData("wand_chilling_wave", "칠링 웨이브", 1, "arcane_bolt", 1.35f, 5f, 8, 6)]
+    [InlineData("wand_frost_nova", "프로스트 노바", 2, "wand_frost_dagger", 2.2f, 8f, 13, 8)]
+    [InlineData("wand_winter_breath", "윈터 브레스", 2, "wand_frost_flake", 2.91f, 8f, 13, 6)]
+    [InlineData("wand_glacial_lance", "글레이셜 랜스", 2, "wand_frost_dagger", 3.6f, 8f, 13, 1)]
+    [InlineData("wand_frost_burst", "프로스트 버스트", 2, "wand_chilling_wave", 2.7f, 9f, 14, 6)]
+    [InlineData("wand_eternal_pillar", "이터널 필라", 3, "wand_frost_nova", 3.95f, 12f, 18, 6)]
+    [InlineData("wand_icicle_rain", "아이시클 레인", 3, "wand_frost_burst", 4.0f, 14f, 21, 8)]
+    [InlineData("wand_glacial_barrage", "글레이셜 배라지", 3, "wand_glacial_lance", 5.1f, 11f, 16, 2)]
+    [InlineData("wand_frostorm", "프로스트스톰", 3, "wand_winter_breath", 3.55f, 12f, 18, 10)]
+    [InlineData("wand_blizzard", "블리자드", 4, "wand_eternal_pillar", 7.8f, 24f, 30, 10)]
+    [InlineData("wand_absolute_zero", "앱솔루트 제로", 4, "wand_frostorm", 6.6f, 24f, 30, 12)]
+    [InlineData("wand_frost_dragon_breath", "프로스트 드래곤 브레스", 4, "wand_glacial_barrage", 8.0f, 20f, 25, 8)]
+    public void RealCatalog_IceBranchMatchesDesignTable(string id, string name, int tier, string parent, float totalMultiplier, float cooldown, int mana, int maxTargets)
+    {
+        Assert.True(SkillCatalog.TryGet(id, out SkillDefinition skill), id);
+        Assert.Equal(name, skill.Name);
+        Assert.Equal(SkillBranch.Ice, skill.BranchValue);
+        Assert.Equal(tier, skill.Tier);
+        Assert.Equal(parent, skill.Parent);
+        Assert.Equal(totalMultiplier, skill.TotalMultiplier, 2);
+        Assert.Equal(cooldown, skill.CooldownSeconds, 2);
+        Assert.Equal(mana, skill.ManaCost);
+        Assert.Equal(maxTargets, skill.MaxTargets);
+    }
+
+    [Fact]
+    public void RealCatalog_IceBranchHasFourteenActivesInTiers3_4_4_3_AndItsPassive()
+    {
+        List<SkillDefinition> actives = SkillCatalog.All()
+            .Where(s => s.KindValue == SkillKind.Active && s.BranchValue == SkillBranch.Ice)
+            .ToList();
+
+        Assert.Equal(14, actives.Count);
+        Assert.Equal(new[] { 3, 4, 4, 3 }, Enumerable.Range(1, 4).Select(t => actives.Count(s => s.Tier == t)).ToArray());
+        Assert.All(actives, s => Assert.Equal(SkillBuild.Magic, s.BuildValue));
+
+        Assert.True(SkillCatalog.TryGet("passive_frost_oath", out SkillDefinition passive));
+        Assert.Equal("wand_frost_dagger", passive.Parent);
+    }
+
     // 마나 ÷ 쿨다운: T1/T2 1.6, T3 1.5, T4 1.25. 마나가 정수라서 목표값(비율 x 쿨다운)에서 0.5 이내면 맞는 것으로 본다.
     [Fact]
     public void RealCatalog_ManaPerCooldownFollowsTierRatio()

@@ -168,6 +168,20 @@ namespace Incheol.Utils
             new Entry(4, 0, "wand_firestorm", "파이어스톰", 0, 27, 22f, 2.1f, 5, Circle(3f, 3f, 0.3f, hits: 6, hitInterval: 0.35f), "wand_meteor"),
             new Entry(4, 0, "wand_phoenix_rising", "피닉스 라이징", 0, 25, 20f, 0.9f, 6, Line(9f, 2.4f, 0.3f), "wand_fireball"),
 
+            // 얼음 갈래 신규 12개(스킬 트리 노드, 슬롯/해금 레벨 없음 = 0). 이펙트는 전용 이펙트가 생길 때까지 같은 범위 형태의 기존 스킬 것을 쓴다(vfxFallbackId).
+            new Entry(4, 0, "wand_frost_flake", "프로스트 플레이크", 0, 6, 4f, 0.5f, 1, Cone(4f, 60f, 0.2f, hits: 2, hitInterval: 0.12f), "ths_smash"),
+            new Entry(4, 0, "wand_chilling_wave", "칠링 웨이브", 0, 8, 5f, 0.4f, 4, Circle(2.2f, 0f, 0.25f), "wand_frost_nova"),
+            new Entry(4, 0, "wand_winter_breath", "윈터 브레스", 0, 13, 8f, 0.65f, 1, Cone(5f, 70f, 0.25f, hits: 3, hitInterval: 0.12f), "ths_smash"),
+            new Entry(4, 0, "wand_glacial_lance", "글레이셜 랜스", 0, 13, 8f, 0.75f, 1, Line(6f, 0.9f, 0.6f), "wand_fireball"),
+            new Entry(4, 0, "wand_frost_burst", "프로스트 버스트", 0, 14, 9f, 0.95f, 5, Circle(2f, 3.5f, 0.8f), "wand_lightning"),
+            new Entry(4, 0, "wand_eternal_pillar", "이터널 필라", 0, 18, 12f, 1.15f, 5, Circle(2.2f, 4f, 1f), "wand_lightning"),
+            new Entry(4, 0, "wand_icicle_rain", "아이시클 레인", 0, 21, 14f, 1.85f, 5, Circle(2.6f, 5f, 0.3f, hits: 5, hitInterval: 0.35f), "wand_lightning"),
+            new Entry(4, 0, "wand_glacial_barrage", "글레이셜 배라지", 0, 16, 11f, 0.7f, 1, Line(7f, 0.9f, 0.2f, hits: 3, hitInterval: 0.15f), "wand_fireball"),
+            new Entry(4, 0, "wand_frostorm", "프로스트스톰", 0, 18, 12f, 0.7f, 1, Cone(5f, 150f, 0.25f), "ths_smash"),
+            new Entry(4, 0, "wand_blizzard", "블리자드", 0, 30, 24f, 2.45f, 5, Circle(3.4f, 5f, 0.3f, hits: 6, hitInterval: 0.4f), "wand_meteor"),
+            new Entry(4, 0, "wand_absolute_zero", "앱솔루트 제로", 0, 30, 24f, 1.3f, 4, Circle(5f, 0f, 1.1f), "wand_frost_nova"),
+            new Entry(4, 0, "wand_frost_dragon_breath", "프로스트 드래곤 브레스", 0, 25, 20f, 0.9f, 6, Line(10f, 2f, 0.3f), "wand_fireball"),
+
             // 창.
             new Entry(5, 1, "spear_flurry", "랜서 플러리", 3, 8, 5f, 0.6f, 1, Line(3.5f, 1f, 0.25f, hits: 3, hitInterval: 0.1f)),
             new Entry(5, 2, "spear_charge", "크루세이더 차지", 6, 13, 8f, 0.7f, 4, Line(5f, 1.2f, 0.25f)),

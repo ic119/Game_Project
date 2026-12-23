@@ -476,6 +476,102 @@
     "shape": "Circle", "radius": 3, "forwardOffset": 0,
     "damageMultiplier": 2.2, "hitDelaySeconds": 0.2
   },
+  {
+    "id": "wand_frost_flake", "name": "프로스트 플레이크", "kind": "Active", "build": "Magic", "branch": "Ice", "tier": 1, "role": "Combo",
+    "parent": "arcane_bolt", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 6, "cooldownSeconds": 4, "castLockSeconds": 0.5,
+    "shape": "Cone", "length": 4, "angle": 60,
+    "damageMultiplier": 0.85, "hits": 2, "hitIntervalSeconds": 0.12, "hitDelaySeconds": 0.2, "maxTargets": 5
+  },
+  {
+    "id": "wand_chilling_wave", "name": "칠링 웨이브", "kind": "Active", "build": "Magic", "branch": "Ice", "tier": 1, "role": "Area",
+    "parent": "arcane_bolt", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 8, "cooldownSeconds": 5, "castLockSeconds": 0.4,
+    "shape": "Circle", "radius": 2.2, "forwardOffset": 0,
+    "damageMultiplier": 1.35, "hitDelaySeconds": 0.25, "maxTargets": 6
+  },
+  {
+    "id": "wand_winter_breath", "name": "윈터 브레스", "kind": "Active", "build": "Magic", "branch": "Ice", "tier": 2, "role": "Combo",
+    "parent": "wand_frost_flake", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 13, "cooldownSeconds": 8, "castLockSeconds": 0.65,
+    "shape": "Cone", "length": 5, "angle": 70,
+    "damageMultiplier": 0.97, "hits": 3, "hitIntervalSeconds": 0.12, "hitDelaySeconds": 0.25, "maxTargets": 6
+  },
+  {
+    "id": "wand_glacial_lance", "name": "글레이셜 랜스", "kind": "Active", "build": "Magic", "branch": "Ice", "tier": 2, "role": "Focus",
+    "parent": "wand_frost_dagger", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 13, "cooldownSeconds": 8, "castLockSeconds": 0.75,
+    "shape": "Line", "length": 6, "width": 0.9,
+    "damageMultiplier": 3.6, "hitDelaySeconds": 0.6, "maxTargets": 1
+  },
+  {
+    "id": "wand_frost_burst", "name": "프로스트 버스트", "kind": "Active", "build": "Magic", "branch": "Ice", "tier": 2, "role": "Burst",
+    "parent": "wand_chilling_wave", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 14, "cooldownSeconds": 9, "castLockSeconds": 0.95,
+    "shape": "Circle", "radius": 2, "forwardOffset": 3.5,
+    "damageMultiplier": 2.7, "hitDelaySeconds": 0.8, "maxTargets": 6
+  },
+  {
+    "id": "wand_eternal_pillar", "name": "이터널 필라", "kind": "Active", "build": "Magic", "branch": "Ice", "tier": 3, "role": "Burst",
+    "parent": "wand_frost_nova", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 18, "cooldownSeconds": 12, "castLockSeconds": 1.15,
+    "shape": "Circle", "radius": 2.2, "forwardOffset": 4,
+    "damageMultiplier": 3.95, "hitDelaySeconds": 1.0, "maxTargets": 6
+  },
+  {
+    "id": "wand_icicle_rain", "name": "아이시클 레인", "kind": "Active", "build": "Magic", "branch": "Ice", "tier": 3, "role": "Channel",
+    "parent": "wand_frost_burst", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 21, "cooldownSeconds": 14, "castLockSeconds": 1.85,
+    "shape": "Circle", "radius": 2.6, "forwardOffset": 5,
+    "damageMultiplier": 0.8, "hits": 5, "hitIntervalSeconds": 0.35, "hitDelaySeconds": 0.3, "maxTargets": 8
+  },
+  {
+    "id": "wand_glacial_barrage", "name": "글레이셜 배라지", "kind": "Active", "build": "Magic", "branch": "Ice", "tier": 3, "role": "Combo",
+    "parent": "wand_glacial_lance", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 16, "cooldownSeconds": 11, "castLockSeconds": 0.7,
+    "shape": "Line", "length": 7, "width": 0.9,
+    "damageMultiplier": 1.7, "hits": 3, "hitIntervalSeconds": 0.15, "hitDelaySeconds": 0.2, "maxTargets": 2
+  },
+  {
+    "id": "wand_frostorm", "name": "프로스트스톰", "kind": "Active", "build": "Magic", "branch": "Ice", "tier": 3, "role": "Area",
+    "parent": "wand_winter_breath", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 18, "cooldownSeconds": 12, "castLockSeconds": 0.7,
+    "shape": "Cone", "length": 5, "angle": 150,
+    "damageMultiplier": 3.55, "hitDelaySeconds": 0.25, "maxTargets": 10
+  },
+  {
+    "id": "wand_blizzard", "name": "블리자드", "kind": "Active", "build": "Magic", "branch": "Ice", "tier": 4, "role": "Channel",
+    "parent": "wand_eternal_pillar", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 30, "cooldownSeconds": 24, "castLockSeconds": 2.45,
+    "shape": "Circle", "radius": 3.4, "forwardOffset": 5,
+    "damageMultiplier": 1.3, "hits": 6, "hitIntervalSeconds": 0.4, "hitDelaySeconds": 0.3, "maxTargets": 10
+  },
+  {
+    "id": "wand_absolute_zero", "name": "앱솔루트 제로", "kind": "Active", "build": "Magic", "branch": "Ice", "tier": 4, "role": "Burst",
+    "parent": "wand_frostorm", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 30, "cooldownSeconds": 24, "castLockSeconds": 1.3,
+    "shape": "Circle", "radius": 5, "forwardOffset": 0,
+    "damageMultiplier": 6.6, "hitDelaySeconds": 1.1, "maxTargets": 12
+  },
+  {
+    "id": "wand_frost_dragon_breath", "name": "프로스트 드래곤 브레스", "kind": "Active", "build": "Magic", "branch": "Ice", "tier": 4, "role": "Pierce",
+    "parent": "wand_glacial_barrage", "parentMinStep": 3,
+    "weaponType": "Wand",
+    "manaCost": 25, "cooldownSeconds": 20, "castLockSeconds": 0.9,
+    "shape": "Line", "length": 10, "width": 2,
+    "damageMultiplier": 8.0, "hitDelaySeconds": 0.3
+  },
 
   {
     "id": "wand_static_field", "name": "스태틱 필드", "kind": "Active", "build": "Magic", "branch": "Lightning", "tier": 1, "role": "Area",
