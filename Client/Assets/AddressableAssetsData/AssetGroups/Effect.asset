@@ -25,6 +25,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 085756c24eee2cd4cb7f9f50182c140b
+    m_Address: ThunderStorm
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 0adc3d5d36c822942bd7c12cc9cf2d17
     m_Address: WindRing
     m_ReadOnly: 0
@@ -170,6 +175,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 76f7653ab5922e4459d763b81662f00d
+    m_Address: ThunderFan
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 77bcc5f01db60374a9bcb3ffe28bc06b
     m_Address: WindBurst
     m_ReadOnly: 0
@@ -182,6 +192,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 7f44b7ab50bfe2d4abba4f3fce05622d
     m_Address: FrostCrystal
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 91488d978af54674aaca315152382e30
+    m_Address: ThunderStrike
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -232,6 +247,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: bf1566b88f75587459ebbfaa4aa9ceda
     m_Address: ChestDespawn01
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c04ca36597483b54fa046a7c398cc6e0
+    m_Address: ThunderBolt
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

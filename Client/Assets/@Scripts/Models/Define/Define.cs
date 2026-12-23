@@ -99,7 +99,13 @@ namespace Incheol.Models.Define
         WindRing = 71,
         WindFan = 72,
         WindBurst = 73,
-        WindTornado = 74
+        WindTornado = 74,
+
+        // 완드 번개 갈래 전용 이펙트(생성 스프라이트). 모두 바닥에 눕는 이펙트.
+        ThunderBolt = 75,
+        ThunderFan = 76,
+        ThunderStrike = 77,
+        ThunderStorm = 78
     }
 
     /// <summary>
