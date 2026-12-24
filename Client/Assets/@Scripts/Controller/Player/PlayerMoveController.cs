@@ -41,7 +41,19 @@ namespace Incheol.Controller
         [Tooltip("Dash01 이펙트 프리팹에 이미 적용된 크기 위에 추가로 곱해지는 배율. 1이면 프리팹 크기 그대로.")]
         [SerializeField, Min(0.01f)] private float dashEffectScale = 0.45f;
 
+        // 내리막에서 발밑 지면이 이 거리(m) 안에 있으면 바로 붙인다. 이보다 깊으면 절벽으로 보고 중력으로 떨어뜨린다.
+        private const float GroundSnapDistance = 0.5f;
+
+        // 이보다 빠르게(m/s) 떨어지는 중이면 절벽에서 낙하하는 것이므로 붙이지 않는다(착지 직전에 아래로 끌려가듯 튀는 것을 막는다).
+        private const float MaxSnapFallSpeed = 2f;
+
+        // 이보다 가파른 면은 설 수 있는 지면으로 보지 않는다(벽 옆면에 붙는 것을 막는다).
+        private const float MaxGroundAngle = 50f;
+
+        private static readonly RaycastHit[] GroundHits = new RaycastHit[8];
+
         private Rigidbody rigidBody;
+        private CapsuleCollider body;
         private Animator animator;
         private Transform cameraTransform;
 
@@ -80,6 +92,7 @@ namespace Incheol.Controller
             rigidBody.interpolation = RigidbodyInterpolation.Interpolate;
 
             CapsuleCollider capsuleCollider = GetComponent<CapsuleCollider>();
+            body = capsuleCollider;
             capsuleCollider.height = 1.8f;
             capsuleCollider.radius = 0.4f;
             capsuleCollider.center = new Vector3(0f, 0.9f, 0f);
@@ -136,7 +149,7 @@ namespace Incheol.Controller
             if (isDashing)
             {
                 Vector3 dashDelta = dashDirection * (currentDashSpeed * Time.fixedDeltaTime);
-                rigidBody.MovePosition(rigidBody.position + dashDelta);
+                MoveAlongGround(dashDelta);
                 return;
             }
 
@@ -154,11 +167,71 @@ namespace Incheol.Controller
                 rigidBody.MoveRotation(Quaternion.RotateTowards(rigidBody.rotation, targetRotation, rotateSpeed * Time.fixedDeltaTime));
             }
 
-            rigidBody.MovePosition(rigidBody.position + moveDirection * (moveSpeed * Time.fixedDeltaTime));
+            MoveAlongGround(moveDirection * (moveSpeed * Time.fixedDeltaTime));
         }
         #endregion
 
         #region Method
+        /// <summary>
+        /// 수평으로 delta만큼 옮기면서, 지면이 낮아졌으면 그 높이까지 함께 내린다. 수평 이동만 하면 내리막에서는 중력이 뒤늦게 따라와
+        /// 캐릭터가 떠서 천천히 내려간다. 오르막과 평지는 물리 충돌에 그대로 맡긴다.
+        /// </summary>
+        private void MoveAlongGround(Vector3 delta)
+        {
+            Vector3 target = rigidBody.position + delta;
+            if (rigidBody.linearVelocity.y > -MaxSnapFallSpeed && TryFindGroundBelow(target, out float groundY))
+            {
+                target.y = groundY;
+                Vector3 velocity = rigidBody.linearVelocity;
+                velocity.y = 0f;
+                rigidBody.linearVelocity = velocity;
+            }
+
+            rigidBody.MovePosition(target);
+        }
+
+        // position에서 캡슐이 내려앉을 높이를 찾는다. 지금 높이보다 낮고 GroundSnapDistance 안일 때만 true.
+        // 캡슐 바닥이 둥글어 경사면에서는 중심 바로 아래 점보다 조금 높게 얹히므로, 레이가 아니라 구를 내려 보낸다.
+        private bool TryFindGroundBelow(Vector3 position, out float groundY)
+        {
+            groundY = position.y;
+            float radius = body.radius * 0.95f;
+            float startHeight = radius + GroundSnapDistance;
+            Vector3 origin = position + Vector3.up * startHeight;
+
+            int count = Physics.SphereCastNonAlloc(origin, radius, Vector3.down, GroundHits, startHeight - radius + GroundSnapDistance,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+
+            float nearest = float.MaxValue;
+            float minNormalY = Mathf.Cos(MaxGroundAngle * Mathf.Deg2Rad);
+            for (int i = 0; i < count; i++)
+            {
+                RaycastHit hit = GroundHits[i];
+
+                // 거리 0은 시작부터 겹친 콜라이더다. Rigidbody가 있는 것(나, 몬스터, 다른 플레이어)은 지면이 아니다.
+                if (hit.distance <= 0f || hit.distance >= nearest || hit.collider.attachedRigidbody != null || hit.normal.y < minNormalY)
+                {
+                    continue;
+                }
+
+                nearest = hit.distance;
+            }
+
+            if (nearest == float.MaxValue)
+            {
+                return false;
+            }
+
+            float restingY = origin.y - nearest - radius;
+            if (restingY >= position.y)
+            {
+                return false;
+            }
+
+            groundY = restingY;
+            return true;
+        }
+
         /// <summary>대쉬가 시작될 때 발생한다. 스킬 시전 중이면 PlayerSkillController가 시전을 끊는다.</summary>
         public event System.Action Dashed;
 
