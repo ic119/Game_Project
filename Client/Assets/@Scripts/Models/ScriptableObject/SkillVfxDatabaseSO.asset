@@ -181,7 +181,7 @@ MonoBehaviour:
       offset: {x: 0, y: 1, z: 1.1}
       scale: 0.9
       referenceSize: 0
-      yawOffset: 0
+      yawOffset: -180
       sound: {fileID: 0}
       soundVolume: 0.9
       soundEveryHit: 0
@@ -501,7 +501,7 @@ MonoBehaviour:
       offset: {x: 0, y: 1, z: 1.2}
       scale: 0.7
       referenceSize: 0
-      yawOffset: 0
+      yawOffset: -180
       sound: {fileID: 0}
       soundVolume: 0.9
       soundEveryHit: 0
@@ -581,7 +581,7 @@ MonoBehaviour:
       offset: {x: 0, y: 1, z: 1}
       scale: 0.8
       referenceSize: 0
-      yawOffset: 0
+      yawOffset: -180
       sound: {fileID: 0}
       soundVolume: 0.9
       soundEveryHit: 0
