@@ -90,7 +90,7 @@ namespace Incheol.Controller
             playerTransform = _playerTransform;
 
             CreateMiniMapCamera();
-            CreatePlayerIcon(_playerIconSprite);
+            playerIconRect = MapPlayerIcon.Create(miniMapView, "PlayerMiniMapIcon", _playerIconSprite, playerIconSize);
             UpdateCameraTransform();
             UpdatePlayerIconPosition();
         }
@@ -116,21 +116,6 @@ namespace Incheol.Controller
             miniMapView.texture = renderTexture;
         }
 
-        private void CreatePlayerIcon(Sprite _playerIconSprite)
-        {
-            GameObject iconObject = new GameObject("PlayerMiniMapIcon", typeof(RectTransform));
-            iconObject.transform.SetParent(miniMapView.rectTransform, false);
-
-            Image iconImage = iconObject.AddComponent<Image>();
-            iconImage.sprite = _playerIconSprite;
-            iconImage.raycastTarget = false;
-
-            playerIconRect = iconObject.GetComponent<RectTransform>();
-            playerIconRect.anchorMin = playerIconRect.anchorMax = new Vector2(0.5f, 0.5f);
-            playerIconRect.pivot = new Vector2(0.5f, 0.5f);
-            playerIconRect.sizeDelta = playerIconSize;
-        }
-
         /// <summary>
         /// 카메라의 XZ 위치만 플레이어를 따라가고, 회전은 TopDownRotation으로 고정한다.
         /// </summary>
@@ -152,12 +137,7 @@ namespace Incheol.Controller
                 return;
             }
 
-            Vector3 viewportPoint = miniMapCamera.WorldToViewportPoint(playerTransform.position);
-            Rect rect = miniMapView.rectTransform.rect;
-
-            playerIconRect.anchoredPosition = new Vector2(
-                (viewportPoint.x - 0.5f) * rect.width,
-                (viewportPoint.y - 0.5f) * rect.height);
+            MapPlayerIcon.Place(playerIconRect, miniMapView, miniMapCamera, playerTransform.position);
         }
         #endregion
     }

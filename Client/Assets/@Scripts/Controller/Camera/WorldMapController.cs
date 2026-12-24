@@ -81,7 +81,7 @@ namespace Incheol.Controller
             worldMapCamera.backgroundColor = Color.black;
             worldMapCamera.enabled = false;
 
-            CreatePlayerIcon(_playerIconSprite);
+            playerIconRect = MapPlayerIcon.Create(mapView, "PlayerWorldMapIcon", _playerIconSprite, playerIconSize);
         }
 
         /// <summary>
@@ -208,21 +208,6 @@ namespace Incheol.Controller
             renderTexture = null;
         }
 
-        private void CreatePlayerIcon(Sprite _playerIconSprite)
-        {
-            GameObject iconObject = new GameObject("PlayerWorldMapIcon", typeof(RectTransform));
-            iconObject.transform.SetParent(mapView.rectTransform, false);
-
-            Image iconImage = iconObject.AddComponent<Image>();
-            iconImage.sprite = _playerIconSprite;
-            iconImage.raycastTarget = false;
-
-            playerIconRect = iconObject.GetComponent<RectTransform>();
-            playerIconRect.anchorMin = playerIconRect.anchorMax = new Vector2(0.5f, 0.5f);
-            playerIconRect.pivot = new Vector2(0.5f, 0.5f);
-            playerIconRect.sizeDelta = playerIconSize;
-        }
-
         private void UpdatePlayerIconPosition()
         {
             if (playerIconRect == null || playerTransform == null)
@@ -230,12 +215,7 @@ namespace Incheol.Controller
                 return;
             }
 
-            Vector3 viewportPoint = worldMapCamera.WorldToViewportPoint(playerTransform.position);
-            Rect rect = mapView.rectTransform.rect;
-
-            playerIconRect.anchoredPosition = new Vector2(
-                (viewportPoint.x - 0.5f) * rect.width,
-                (viewportPoint.y - 0.5f) * rect.height);
+            MapPlayerIcon.Place(playerIconRect, mapView, worldMapCamera, playerTransform.position);
         }
         #endregion
     }
