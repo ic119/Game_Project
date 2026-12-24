@@ -1029,6 +1029,7 @@ MonoBehaviour:
   cancelButton: {fileID: 4832286371637986577}
   miniMapView: {fileID: 3893902289025026372}
   playerMiniMapIcon: {fileID: 21300000, guid: 59b5741e10092c449be164968b692565, type: 3}
+  remotePlayerMiniMapIcon: {fileID: 21300000, guid: caac0143e3676b04589700834f8dde9b, type: 3}
   sessionKickedPopup: {fileID: 0}
 --- !u!114 &8706798955425025388
 MonoBehaviour:

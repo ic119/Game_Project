@@ -88,7 +88,7 @@ namespace Incheol.Presenter.Scene
             miniMapObject.transform.SetParent(parent, false);
 
             miniMapController = miniMapObject.AddComponent<MiniMapController>();
-            miniMapController.Initialize(gameSceneView.MiniMapView, gameSceneView.PlayerMiniMapIcon, playerTransform);
+            miniMapController.Initialize(gameSceneView.MiniMapView, gameSceneView.PlayerMiniMapIcon, gameSceneView.RemotePlayerMiniMapIcon, playerTransform);
         }
 
         private void SetupWorldMap(Transform playerTransform)

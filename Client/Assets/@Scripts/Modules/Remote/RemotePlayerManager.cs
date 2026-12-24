@@ -234,6 +234,9 @@ namespace Incheol.Modules
         /// playerId에 해당하는 원격 플레이어를 조회한다. PlayerAttackController가 자신의 공격이 명중한
         /// 대상의 위치에 임팩트 이펙트를 재생할 때 사용한다.
         /// </summary>
+        /// <summary>지금 스폰되어 있는 원격 플레이어(미니맵 아이콘용). 내 캐릭터는 없다.</summary>
+        public Dictionary<long, RemoteCharacterController>.ValueCollection RemotePlayers => remotePlayers.Values;
+
         public bool TryGetRemotePlayer(long playerId, out RemoteCharacterController controller)
         {
             return remotePlayers.TryGetValue(playerId, out controller) && controller != null;

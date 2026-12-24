@@ -38,6 +38,7 @@ public class UI_GameSceneView : MonoBehaviour
     [Header("Mini Map")]
     [SerializeField] private RawImage miniMapView;
     [SerializeField] private Sprite playerMiniMapIcon;
+    [SerializeField] private Sprite remotePlayerMiniMapIcon;
 
     [Header("Session Kicked Popup")]
     [Tooltip("같은 캐릭터로 다른 곳에서 접속해 이 접속이 끊겼을 때 띄울 팝업(UI_SessionKickedPopupView). 비워두면 공용 알림 팝업으로 대신한다.")]
@@ -186,6 +187,7 @@ public class UI_GameSceneView : MonoBehaviour
     /// MiniMapController가 플레이어 위치 아이콘을 만들 때 사용할 스프라이트.
     /// </summary>
     public Sprite PlayerMiniMapIcon => playerMiniMapIcon;
+    public Sprite RemotePlayerMiniMapIcon => remotePlayerMiniMapIcon;
 
     /// <summary>
     /// 스킬 슬롯 4개를 묶은 스킬 바. 인스펙터에 연결하지 않았으면 null.

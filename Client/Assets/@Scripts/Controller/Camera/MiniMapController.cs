@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using Incheol.Modules;
 using Incheol.Utils;
 using UnityEngine;
 using UnityEngine.UI;
@@ -34,6 +36,11 @@ namespace Incheol.Controller
         private RawImage miniMapView;
         private RectTransform playerIconRect;
         private Transform playerTransform;
+        private Sprite remotePlayerIconSprite;
+
+        // 다른 플레이어별 아이콘. 원격 캐릭터가 파괴되면(퇴장/시야 이탈/맵 이동) 다음 프레임에 함께 지운다.
+        private readonly Dictionary<RemoteCharacterController, RectTransform> remoteIcons = new();
+        private readonly List<RemoteCharacterController> removedPlayers = new();
         #endregion
 
         #region LifeCycle
@@ -46,6 +53,7 @@ namespace Incheol.Controller
 
             UpdateCameraTransform();
             UpdatePlayerIconPosition();
+            UpdateRemotePlayerIcons();
         }
 
         private void OnDestroy()
@@ -70,6 +78,16 @@ namespace Incheol.Controller
             {
                 Destroy(playerIconRect.gameObject);
             }
+
+            foreach (RectTransform icon in remoteIcons.Values)
+            {
+                if (icon != null)
+                {
+                    Destroy(icon.gameObject);
+                }
+            }
+
+            remoteIcons.Clear();
         }
         #endregion
 
@@ -77,7 +95,7 @@ namespace Incheol.Controller
         /// <summary>
         /// GameSceneManager가 UI_GameScene과 로컬 플레이어가 모두 준비된 시점에 한 번 호출한다.
         /// </summary>
-        public void Initialize(RawImage _miniMapView, Sprite _playerIconSprite, Transform _playerTransform)
+        public void Initialize(RawImage _miniMapView, Sprite _playerIconSprite, Sprite _remotePlayerIconSprite, Transform _playerTransform)
         {
             if (_miniMapView == null || _playerTransform == null)
             {
@@ -87,6 +105,7 @@ namespace Incheol.Controller
 
             miniMapView = _miniMapView;
             playerTransform = _playerTransform;
+            remotePlayerIconSprite = _remotePlayerIconSprite;
 
             CreateMiniMapCamera();
             playerIconRect = MapPlayerIcon.Create(miniMapView, "PlayerMiniMapIcon", _playerIconSprite, playerIconSize);
@@ -138,6 +157,69 @@ namespace Incheol.Controller
             }
 
             MapPlayerIcon.Place(playerIconRect, miniMapView, miniMapCamera, playerTransform.position);
+        }
+
+        /// <summary>
+        /// 원격 플레이어마다 아이콘을 만들어 위치를 맞춘다. 미니맵 범위 밖에 있으면 RawImage 바깥에 그려지지 않도록 숨긴다.
+        /// </summary>
+        private void UpdateRemotePlayerIcons()
+        {
+            RemovePlayerIconsOfDespawned();
+
+            RemotePlayerManager manager = RemotePlayerManager.Instance;
+            if (manager == null)
+            {
+                return;
+            }
+
+            foreach (RemoteCharacterController player in manager.RemotePlayers)
+            {
+                if (player == null)
+                {
+                    continue;
+                }
+
+                if (!remoteIcons.TryGetValue(player, out RectTransform icon))
+                {
+                    icon = MapPlayerIcon.Create(miniMapView, "RemotePlayerMiniMapIcon", remotePlayerIconSprite, playerIconSize);
+                    // 겹치면 내 아이콘이 위에 보이게 한다.
+                    icon.SetAsFirstSibling();
+                    remoteIcons.Add(player, icon);
+                }
+
+                Vector3 position = player.transform.position;
+                Vector3 viewportPoint = miniMapCamera.WorldToViewportPoint(position);
+                bool inView = viewportPoint.x >= 0f && viewportPoint.x <= 1f && viewportPoint.y >= 0f && viewportPoint.y <= 1f;
+
+                icon.gameObject.SetActive(inView);
+                if (inView)
+                {
+                    MapPlayerIcon.Place(icon, miniMapView, miniMapCamera, position);
+                }
+            }
+        }
+
+        private void RemovePlayerIconsOfDespawned()
+        {
+            foreach (KeyValuePair<RemoteCharacterController, RectTransform> pair in remoteIcons)
+            {
+                if (pair.Key == null)
+                {
+                    removedPlayers.Add(pair.Key);
+                }
+            }
+
+            foreach (RemoteCharacterController player in removedPlayers)
+            {
+                if (remoteIcons[player] != null)
+                {
+                    Destroy(remoteIcons[player].gameObject);
+                }
+
+                remoteIcons.Remove(player);
+            }
+
+            removedPlayers.Clear();
         }
         #endregion
     }
