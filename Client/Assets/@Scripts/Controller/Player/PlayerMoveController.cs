@@ -44,6 +44,10 @@ namespace Incheol.Controller
         // 내리막에서 발밑 지면이 이 거리(m) 안에 있으면 바로 붙인다. 이보다 깊으면 절벽으로 보고 중력으로 떨어뜨린다.
         private const float GroundSnapDistance = 0.5f;
 
+        // 발밑 지면과의 높이 차가 이 범위(m) 안이면 땅에 서 있는 것으로 본다. 위쪽 여유는 캡슐이 지면에 살짝 파고든 경우다.
+        private const float GroundedAbove = 0.1f;
+        private const float GroundedBelow = 0.05f;
+
         // 이보다 빠르게(m/s) 떨어지는 중이면 절벽에서 낙하하는 것이므로 붙이지 않는다(착지 직전에 아래로 끌려가듯 튀는 것을 막는다).
         private const float MaxSnapFallSpeed = 2f;
 
@@ -146,6 +150,8 @@ namespace Incheol.Controller
 
         private void FixedUpdate()
         {
+            HoldOnGround();
+
             if (isDashing)
             {
                 Vector3 dashDelta = dashDirection * (currentDashSpeed * Time.fixedDeltaTime);
@@ -173,36 +179,52 @@ namespace Incheol.Controller
 
         #region Method
         /// <summary>
-        /// 수평으로 delta만큼 옮기면서, 지면이 낮아졌으면 그 높이까지 함께 내린다. 수평 이동만 하면 내리막에서는 중력이 뒤늦게 따라와
-        /// 캐릭터가 떠서 천천히 내려간다. 오르막과 평지는 물리 충돌에 그대로 맡긴다.
+        /// 땅에 서 있는 동안에는 중력을 끄고 남은 속도를 없앤다. 중력이 경사면을 따라 캐릭터를 끌어내리거나, 비탈을 걷다가 멈춘 뒤에도
+        /// 계속 미끄러지는 것을 막는다. 이동은 MovePosition으로 직접 옮기므로 속도가 없어도 된다. 발이 땅에서 떨어지면 다시 중력을 받는다.
+        /// </summary>
+        private void HoldOnGround()
+        {
+            bool grounded = rigidBody.linearVelocity.y > -MaxSnapFallSpeed
+                && TryFindGround(rigidBody.position, GroundedAbove, GroundedBelow, out _);
+
+            rigidBody.useGravity = !grounded;
+            if (grounded)
+            {
+                rigidBody.linearVelocity = Vector3.zero;
+            }
+        }
+
+        /// <summary>
+        /// 수평으로 delta만큼 옮기면서 높이를 지면에 맞춘다. 수평 이동만 하면 내리막에서는 중력이 뒤늦게 따라와 캐릭터가 떠서 천천히 내려가고,
+        /// 오르막에서는 지면에 파고든 만큼 뒤로 밀려나 평지보다 느려진다. 경사각(MaxGroundAngle)으로 설명되지 않는 높은 턱은 올려 주지 않는다.
         /// </summary>
         private void MoveAlongGround(Vector3 delta)
         {
             Vector3 target = rigidBody.position + delta;
-            if (rigidBody.linearVelocity.y > -MaxSnapFallSpeed && TryFindGroundBelow(target, out float groundY))
+            float maxRise = new Vector2(delta.x, delta.z).magnitude * Mathf.Tan(MaxGroundAngle * Mathf.Deg2Rad);
+            if (rigidBody.linearVelocity.y > -MaxSnapFallSpeed
+                && TryFindGround(target, GroundSnapDistance, GroundSnapDistance, out float groundY)
+                && groundY - target.y <= maxRise)
             {
                 target.y = groundY;
-                Vector3 velocity = rigidBody.linearVelocity;
-                velocity.y = 0f;
-                rigidBody.linearVelocity = velocity;
             }
 
             rigidBody.MovePosition(target);
         }
 
-        // position에서 캡슐이 내려앉을 높이를 찾는다. 지금 높이보다 낮고 GroundSnapDistance 안일 때만 true.
+        // position의 위 above(m)부터 아래 below(m)까지에서 가장 높은 지면을 찾아, 캡슐이 얹힐 높이를 돌려준다.
         // 캡슐 바닥이 둥글어 경사면에서는 중심 바로 아래 점보다 조금 높게 얹히므로, 레이가 아니라 구를 내려 보낸다.
-        private bool TryFindGroundBelow(Vector3 position, out float groundY)
+        private bool TryFindGround(Vector3 position, float above, float below, out float restingY)
         {
-            groundY = position.y;
+            restingY = position.y;
             float radius = body.radius * 0.95f;
-            float startHeight = radius + GroundSnapDistance;
-            Vector3 origin = position + Vector3.up * startHeight;
+            Vector3 origin = position + Vector3.up * (radius + above);
 
-            int count = Physics.SphereCastNonAlloc(origin, radius, Vector3.down, GroundHits, startHeight - radius + GroundSnapDistance,
+            int count = Physics.SphereCastNonAlloc(origin, radius, Vector3.down, GroundHits, above + below,
                 Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
 
             float nearest = float.MaxValue;
+            float nearestNormalY = 1f;
             float minNormalY = Mathf.Cos(MaxGroundAngle * Mathf.Deg2Rad);
             for (int i = 0; i < count; i++)
             {
@@ -215,6 +237,7 @@ namespace Incheol.Controller
                 }
 
                 nearest = hit.distance;
+                nearestNormalY = hit.normal.y;
             }
 
             if (nearest == float.MaxValue)
@@ -222,13 +245,8 @@ namespace Incheol.Controller
                 return false;
             }
 
-            float restingY = origin.y - nearest - radius;
-            if (restingY >= position.y)
-            {
-                return false;
-            }
-
-            groundY = restingY;
+            // 캡슐보다 작은 구로 찾았으므로, 경사면에서 캡슐이 파고들지 않게 반지름 차이만큼 높이를 더한다.
+            restingY = origin.y - nearest - radius + (body.radius - radius) * (1f / nearestNormalY - 1f);
             return true;
         }
 
