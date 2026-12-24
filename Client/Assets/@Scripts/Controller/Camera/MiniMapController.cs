@@ -20,7 +20,6 @@ namespace Incheol.Controller
         [Header("Camera")]
         [SerializeField, Min(1f)] private float cameraHeight = 30f;
         [SerializeField, Min(1f)] private float orthographicSize = 15f;
-        [SerializeField] private LayerMask cullingMask = ~0;
         [SerializeField, Min(32)] private int renderTextureSize = 256;
 
         [Header("Player Icon")]
@@ -108,7 +107,8 @@ namespace Incheol.Controller
             miniMapCamera = cameraObject.AddComponent<Camera>();
             miniMapCamera.orthographic = true;
             miniMapCamera.orthographicSize = orthographicSize;
-            miniMapCamera.cullingMask = cullingMask;
+            // 지형만 그린다. 플레이어 위치는 UI 아이콘으로 따로 표시한다.
+            miniMapCamera.cullingMask = MapLayer.Mask;
             miniMapCamera.targetTexture = renderTexture;
             miniMapCamera.clearFlags = CameraClearFlags.SolidColor;
             miniMapCamera.backgroundColor = Color.black;

@@ -110,6 +110,12 @@ namespace Incheol.Controller
             cinemachineCamera = GetComponent<CinemachineCamera>();
             baseOffset = follow.FollowOffset;
 
+            // 맵은 생성 직후 Map 레이어로 옮겨지므로(MapLayer) 가림 처리 대상에도 넣는다.
+            if (deoccluder != null)
+            {
+                deoccluder.CollideAgainst |= MapLayer.Mask;
+            }
+
             ApplyQuarterViewLens();
             ApplyOffset();
         }

@@ -339,6 +339,7 @@ namespace Incheol.Presenter.Scene
                     if (key == AddressableAssetKey.Floor001)
                     {
                         currentMapInstance = instance;
+                        MapLayer.Assign(instance);
                         currentMapId = keyString;
                         SpawnPlayerAtRespawnPoint(instance);
                     }

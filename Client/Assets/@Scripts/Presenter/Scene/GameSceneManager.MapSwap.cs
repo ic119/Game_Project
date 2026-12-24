@@ -293,6 +293,7 @@ namespace Incheol.Presenter.Scene
             }
 
             currentMapInstance = AddressableAssetManager.Instance.InstantiatePrefab(swap.Prefab, transform);
+            MapLayer.Assign(currentMapInstance);
             currentMapId = swap.MapKey;
 
             if (ack != null)
