@@ -6,8 +6,6 @@ using Incheol.Models.SO;
 using Incheol.Modules.Networking;
 using Incheol.Utils;
 using UnityEngine;
-using UnityEngine.AddressableAssets;
-using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace Incheol.Modules
 {
@@ -93,39 +91,16 @@ namespace Incheol.Modules
         #region Method
         private void LoadDatabase()
         {
-            AsyncOperationHandle<MonsterDatabaseSO> handle;
-
-            try
+            AddressableDatabaseLoader.Load(this, DatabaseAddressableName, (MonsterDatabaseSO loaded) =>
             {
-                handle = Addressables.LoadAssetAsync<MonsterDatabaseSO>(DatabaseAddressableName);
-            }
-            catch (Exception exception)
-            {
-                DebugLogManager.GenerateErrorMessage<RemoteMonsterManager>($"MonsterDatabaseSO 로드 실패(잘못된 Key) : {exception}");
-                return;
-            }
-
-            handle.Completed += result =>
-            {
-                if (this == null)
-                {
-                    return;
-                }
-
-                if (result.Status != AsyncOperationStatus.Succeeded || result.Result == null)
-                {
-                    DebugLogManager.GenerateErrorMessage<RemoteMonsterManager>($"MonsterDatabaseSO 로드 실패(Status : {result.Status})");
-                    return;
-                }
-
-                database = result.Result;
+                database = loaded;
 
                 // DB 로드가 끝나기 전에 도착해 대기 중이던 스폰 요청(주로 Game_EnterAck의 ExistingMonsters)을 그제서야 처리한다.
                 while (pendingSpawnQueue.Count > 0)
                 {
                     SpawnMonster(pendingSpawnQueue.Dequeue());
                 }
-            };
+            });
         }
 
         /// <summary>

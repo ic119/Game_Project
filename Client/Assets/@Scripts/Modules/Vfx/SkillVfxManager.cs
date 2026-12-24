@@ -6,8 +6,6 @@ using Incheol.Models.Define;
 using Incheol.Models.SO;
 using Incheol.Utils;
 using UnityEngine;
-using UnityEngine.AddressableAssets;
-using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace Incheol.Modules
 {
@@ -344,28 +342,7 @@ namespace Incheol.Modules
 
         private void LoadDatabase()
         {
-            AsyncOperationHandle<SkillVfxDatabaseSO> handle;
-
-            try
-            {
-                handle = Addressables.LoadAssetAsync<SkillVfxDatabaseSO>(DatabaseAddressableName);
-            }
-            catch (Exception exception)
-            {
-                DebugLogManager.GenerateErrorMessage<SkillVfxManager>($"SkillVfxDatabaseSO 로드 실패(잘못된 Key) : {exception}");
-                return;
-            }
-
-            handle.Completed += result =>
-            {
-                if (result.Status != AsyncOperationStatus.Succeeded || result.Result == null)
-                {
-                    DebugLogManager.GenerateErrorMessage<SkillVfxManager>($"SkillVfxDatabaseSO 로드 실패(Status : {result.Status})");
-                    return;
-                }
-
-                database = result.Result;
-            };
+            AddressableDatabaseLoader.Load(this, DatabaseAddressableName, (SkillVfxDatabaseSO loaded) => database = loaded);
         }
     }
 }

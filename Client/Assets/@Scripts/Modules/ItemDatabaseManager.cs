@@ -1,8 +1,6 @@
 using System;
 using Incheol.Models.SO;
 using Incheol.Utils;
-using UnityEngine.AddressableAssets;
-using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace Incheol.Modules
 {
@@ -50,30 +48,12 @@ namespace Incheol.Modules
 
         private void LoadDatabase()
         {
-            AsyncOperationHandle<ItemDatabaseSO> handle;
-
-            try
+            AddressableDatabaseLoader.Load(this, DatabaseAddressableName, (ItemDatabaseSO loaded) =>
             {
-                handle = Addressables.LoadAssetAsync<ItemDatabaseSO>(DatabaseAddressableName);
-            }
-            catch (Exception exception)
-            {
-                DebugLogManager.GenerateErrorMessage<ItemDatabaseManager>($"ItemDatabaseSO 로드 실패(잘못된 Key) : {exception}");
-                return;
-            }
-
-            handle.Completed += result =>
-            {
-                if (result.Status != AsyncOperationStatus.Succeeded || result.Result == null)
-                {
-                    DebugLogManager.GenerateErrorMessage<ItemDatabaseManager>($"ItemDatabaseSO 로드 실패(Status : {result.Status})");
-                    return;
-                }
-
-                database = result.Result;
+                database = loaded;
                 IsLoaded = true;
                 OnDatabaseLoaded?.Invoke();
-            };
+            });
         }
     }
 }

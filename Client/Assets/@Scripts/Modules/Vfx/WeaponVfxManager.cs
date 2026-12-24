@@ -3,8 +3,6 @@ using Incheol.Models.Define;
 using Incheol.Models.SO;
 using Incheol.Utils;
 using UnityEngine;
-using UnityEngine.AddressableAssets;
-using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace Incheol.Modules
 {
@@ -12,7 +10,7 @@ namespace Incheol.Modules
     /// WeaponType별 공격(스윙)/피격(임팩트) 이펙트를 재생하는 진입점.
     /// WeaponVfxDatabaseSO(Addressable, 고정 이름으로 로드)를 내부에서 관리하며, 호출측(PlayerAttackController 등)은
     /// 무기 타입과 월드 위치/회전만 넘기면 된다. 실제 스폰/재사용은 ObjectPoolManager + PooledEffect가 담당한다.
-    /// SceneLoadManager.LoadSceneDataModelSO와 같은 패턴으로 Addressables.LoadAssetAsync를 직접 사용한다 -
+    /// 데이터베이스는 AddressableDatabaseLoader로 직접 로드한다 -
     /// AddressableAssetModelSO.preloadAddressableKeys 목록에 넣는 대상은 개별 이펙트 프리팹이지, 이 SO 자체는 아니다.
     /// </summary>
     public class WeaponVfxManager : SingletonObject<WeaponVfxManager>
@@ -65,28 +63,7 @@ namespace Incheol.Modules
 
         private void LoadDatabase()
         {
-            AsyncOperationHandle<WeaponVfxDatabaseSO> handle;
-
-            try
-            {
-                handle = Addressables.LoadAssetAsync<WeaponVfxDatabaseSO>(DatabaseAddressableName);
-            }
-            catch (Exception exception)
-            {
-                DebugLogManager.GenerateErrorMessage<WeaponVfxManager>($"WeaponVfxDatabaseSO 로드 실패(잘못된 Key) : {exception}");
-                return;
-            }
-
-            handle.Completed += result =>
-            {
-                if (result.Status != AsyncOperationStatus.Succeeded || result.Result == null)
-                {
-                    DebugLogManager.GenerateErrorMessage<WeaponVfxManager>($"WeaponVfxDatabaseSO 로드 실패(Status : {result.Status})");
-                    return;
-                }
-
-                database = result.Result;
-            };
+            AddressableDatabaseLoader.Load(this, DatabaseAddressableName, (WeaponVfxDatabaseSO loaded) => database = loaded);
         }
 
         private void PlayEffect(WeaponType weaponType, Vector3 position, Quaternion rotation, float scale, bool useImpactEffect)
