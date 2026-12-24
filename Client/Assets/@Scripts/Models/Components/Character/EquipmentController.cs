@@ -184,6 +184,14 @@ public class EquipmentController : MonoBehaviour
     }
 
     /// <summary>
+    /// slot에 지금 켜져 있는 장비 시각 오브젝트를 돌려준다. 없으면 null.
+    /// </summary>
+    public GameObject GetActiveVisual(EquipmentSlotType slot)
+    {
+        return activeVisualBySlot.TryGetValue(slot, out GameObject visual) ? visual : null;
+    }
+
+    /// <summary>
     /// slot에 현재 활성화된 장비 시각 오브젝트가 있다면 비활성화만 한다(빈 손/맨몸 상태로 되돌림).
     /// </summary>
     public void Unequip(EquipmentSlotType slot)

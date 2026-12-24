@@ -68,6 +68,7 @@ namespace Incheol.Controller
         private PlayerMoveController moveController;
         private AttackTargetFinder targetFinder;
         private AttackHitStop hitStop;
+        private WeaponTrailPlayer weaponTrailPlayer;
 
         /// <summary>
         /// 공격 판정(RequestAttack)이 몬스터를 대상으로 찾을 때마다 발생한다. UI_GameSceneView가
@@ -121,6 +122,7 @@ namespace Incheol.Controller
             moveController = GetComponent<PlayerMoveController>();
             targetFinder = new AttackTargetFinder(transform);
             hitStop = new AttackHitStop(this, animator);
+            weaponTrailPlayer = GetComponent<WeaponTrailPlayer>();
         }
 
         private void OnEnable()
@@ -451,7 +453,18 @@ namespace Incheol.Controller
         /// </summary>
         private void PlaySwingEffect()
         {
-            if (playerCharacterModel == null || WeaponVfxManager.Instance == null)
+            if (playerCharacterModel == null)
+            {
+                return;
+            }
+
+            // 칼날 궤적을 그리는 무기(한손검/양손검)는 궤적이 스윙 이펙트를 대신한다.
+            if (weaponTrailPlayer != null && weaponTrailPlayer.TryPlay(playerCharacterModel.CurrentWeaponType))
+            {
+                return;
+            }
+
+            if (WeaponVfxManager.Instance == null)
             {
                 return;
             }

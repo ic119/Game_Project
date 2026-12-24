@@ -7,6 +7,7 @@
         "Unity.Cinemachine",
         "Unity.InputSystem",
         "Unity.TextMeshPro",
+        "Hovl.SwordTrail",
         "UnityEngine.UI"
     ],
     "includePlatforms": [],

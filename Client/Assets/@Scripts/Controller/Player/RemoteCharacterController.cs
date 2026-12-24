@@ -40,6 +40,7 @@ namespace Incheol.Controller
         private readonly SnapshotInterpolationBuffer interpolation = new();
         private Animator animator;
         private PlayerCharacterModel playerCharacterModel;
+        private WeaponTrailPlayer weaponTrailPlayer;
         private readonly RemoteLocomotion locomotion = new();
         private int attackLayerIndex = -1;
         private float attackAnimationEndTime = float.NegativeInfinity;
@@ -71,6 +72,7 @@ namespace Incheol.Controller
             interpolation.Reset(transform.position, transform.eulerAngles.y);
             animator = GetComponent<Animator>();
             playerCharacterModel = GetComponent<PlayerCharacterModel>();
+            weaponTrailPlayer = GetComponent<WeaponTrailPlayer>();
             if (animator != null)
             {
                 attackLayerIndex = animator.GetLayerIndex(AttackLayerName);
@@ -173,9 +175,9 @@ namespace Incheol.Controller
                 Transform target = ProjectileVfxManager.ResolveTarget(targetKind, targetId);
                 ProjectileVfxManager.Instance?.FireRanged(weaponType, transform.TransformPoint(ProjectileVfxManager.DefaultMuzzleOffset), transform.forward, target);
             }
-            else
+            else if (weaponTrailPlayer == null || !weaponTrailPlayer.TryPlay(weaponType))
             {
-                // 근접 무기: 로컬(PlayerAttackController.PlaySwingEffect)과 같은 위치/높이/크기로 휘두르는 이펙트를 재생한다. 허공에 휘둘러도 항상 나온다.
+                // 칼날 궤적이 없는 근접 무기: 로컬(PlayerAttackController.PlaySwingEffect)과 같은 위치/높이/크기로 휘두르는 이펙트를 재생한다. 허공에 휘둘러도 항상 나온다.
                 Vector3 swingPosition = transform.position + transform.forward * swingEffectDistance + Vector3.up * attackEffectHeight;
                 WeaponVfxManager.Instance?.PlaySwingEffect(weaponType, swingPosition, transform.rotation, attackEffectScale);
             }
