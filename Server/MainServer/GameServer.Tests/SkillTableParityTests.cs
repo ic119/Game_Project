@@ -51,10 +51,10 @@ public class SkillTableParityTests
     [Fact]
     public void AnimatorSkillIndices_AreNonZeroAndKnownMotionStates()
     {
-        // 한 모션 상태를 여러 스킬이 재사용할 수 있다(애니메이터의 SkillIndex 1~7). 0은 "스킬 없음"이라 쓸 수 없다.
+        // 한 모션 상태를 여러 스킬이 재사용할 수 있다(애니메이터의 SkillIndex 1~8). 0은 "스킬 없음"이라 쓸 수 없다.
         foreach (SkillTable.Entry entry in SkillTable.All)
         {
-            Assert.InRange(entry.AnimatorSkillIndex, 1, 7);
+            Assert.InRange(entry.AnimatorSkillIndex, 1, 8);
         }
     }
 
