@@ -170,9 +170,10 @@ namespace Incheol.Controller.Interaction
             interactionPrompt.Hide();
             interactionPrompt.enabled = false; // 사라지는 도중 근접/키 입력으로 다시 개봉을 요청하지 않게 한다.
 
-            if (TryGetComponent(out Collider triggerCollider))
+            // 상호작용 트리거와 몸체 콜라이더(BodyCollider)를 모두 끈다. 가라앉는 상자에 캐릭터가 걸리지 않게 한다.
+            foreach (Collider chestCollider in GetComponentsInChildren<Collider>())
             {
-                triggerCollider.enabled = false;
+                chestCollider.enabled = false;
             }
 
             // 개봉 연출이 아직 진행 중이었다면 멈춘다(내가 연 상자라면 보류된 보상 팝업은 GameSceneManager의 안전 타이머가 띄운다).
