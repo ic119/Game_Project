@@ -5,6 +5,7 @@ using Incheol.Modules.Networking;
 using Incheol.Utils;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Incheol.View.UI
 {
@@ -30,6 +31,11 @@ namespace Incheol.View.UI
         private PlayerSkillController skillController;
         private bool slotsVisible = true;
         private float messageHideTime;
+
+        // 마우스를 올린 슬롯의 스킬 정보 상자. 처음 올렸을 때 코드로 만든다.
+        private UI_SkillSlotView hoveredSlot;
+        private RectTransform tooltip;
+        private TextMeshProUGUI tooltipLabel;
         #endregion
 
         #region LifeCycle
@@ -39,10 +45,26 @@ namespace Incheol.View.UI
             {
                 messageLabel.gameObject.SetActive(false);
             }
+
+            foreach (UI_SkillSlotView slotView in slots)
+            {
+                if (slotView != null)
+                {
+                    slotView.HoverChanged += HandleSlotHover;
+                }
+            }
         }
 
         private void OnDestroy()
         {
+            foreach (UI_SkillSlotView slotView in slots)
+            {
+                if (slotView != null)
+                {
+                    slotView.HoverChanged -= HandleSlotHover;
+                }
+            }
+
             Unbind();
         }
 
@@ -85,6 +107,9 @@ namespace Incheol.View.UI
                 slots[i].Refresh(skill, hasEnoughMana, skillController.GetCooldownRemaining(slot), skillController.GetCooldownDuration(slot), isUsable,
                     skill != null ? skillController.GetManaCost(skill.Value) : 0);
             }
+
+            // 올려 둔 채로 핫바나 숙련 단계가 바뀔 수 있어 매 프레임 다시 확인한다.
+            RefreshTooltip();
         }
         #endregion
 
@@ -157,6 +182,87 @@ namespace Incheol.View.UI
             {
                 messageLabel.gameObject.SetActive(false);
             }
+        }
+
+        private void HandleSlotHover(UI_SkillSlotView slotView, bool isHovered)
+        {
+            if (isHovered)
+            {
+                hoveredSlot = slotView;
+            }
+            else if (hoveredSlot == slotView)
+            {
+                hoveredSlot = null;
+            }
+
+            RefreshTooltip();
+        }
+
+        /// <summary>마우스를 올린 슬롯의 스킬 이름/등급/레벨을 슬롯 위에 띄운다. 빈 슬롯이면 숨긴다.</summary>
+        private void RefreshTooltip()
+        {
+            int slot = hoveredSlot != null ? System.Array.IndexOf(slots, hoveredSlot) + 1 : 0;
+            if (slot == 0 || skillController == null || !skillController.TryGetSlotSkill(slot, out SkillTable.Entry skill))
+            {
+                if (tooltip != null)
+                {
+                    tooltip.gameObject.SetActive(false);
+                }
+                return;
+            }
+
+            if (tooltip == null)
+            {
+                CreateTooltip();
+            }
+
+            PlayerSkillState skills = GameServerConnectManager.Instance != null ? GameServerConnectManager.Instance.Skills : null;
+            string progressText = skills != null && skills.TryGetProgress(skill.Id, out PlayerSkillState.Progress progress)
+                ? $"{UI_SkillTreeView.GradeNames[progress.Grade]} Lv{progress.Level}"
+                : "미습득";
+
+            // TMP는 같은 문자열을 다시 넣으면 아무것도 하지 않는다.
+            tooltipLabel.text = $"{skill.Name}\n<color=#FFD94C>{progressText}</color>";
+            tooltip.gameObject.SetActive(true);
+
+            // 슬롯 위쪽 가운데에 붙인다.
+            RectTransform slotRect = (RectTransform)hoveredSlot.transform;
+            Vector3 top = slotRect.TransformPoint(new Vector3(slotRect.rect.center.x, slotRect.rect.yMax + 12f, 0f));
+            tooltip.position = top;
+        }
+
+        private void CreateTooltip()
+        {
+            GameObject box = new("SkillTooltip", typeof(RectTransform), typeof(Image), typeof(HorizontalLayoutGroup), typeof(ContentSizeFitter));
+            tooltip = (RectTransform)box.transform;
+            tooltip.SetParent(transform, false);
+            tooltip.pivot = new Vector2(0.5f, 0f);
+
+            // 상자가 마우스를 가로채면 슬롯에서 벗어난 것으로 판정되어 깜빡이므로 레이캐스트를 끈다.
+            Image background = box.GetComponent<Image>();
+            background.color = new Color(0.08f, 0.11f, 0.16f, 0.95f);
+            background.raycastTarget = false;
+
+            HorizontalLayoutGroup layout = box.GetComponent<HorizontalLayoutGroup>();
+            layout.padding = new RectOffset(16, 16, 10, 10);
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+
+            ContentSizeFitter fitter = box.GetComponent<ContentSizeFitter>();
+            fitter.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            GameObject labelObject = new("Label", typeof(RectTransform));
+            labelObject.transform.SetParent(tooltip, false);
+            tooltipLabel = labelObject.AddComponent<TextMeshProUGUI>();
+            if (messageLabel != null)
+            {
+                tooltipLabel.font = messageLabel.font;
+            }
+            tooltipLabel.fontSize = 24f;
+            tooltipLabel.alignment = TextAlignmentOptions.Center;
+            tooltipLabel.textWrappingMode = TextWrappingModes.NoWrap;
+            tooltipLabel.raycastTarget = false;
         }
 
         private void SetSlotsVisible(bool visible)

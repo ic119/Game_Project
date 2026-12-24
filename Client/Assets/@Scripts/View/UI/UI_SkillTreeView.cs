@@ -42,7 +42,7 @@ namespace Incheol.View.UI
         private const float CommonPassiveX = 1000f;
         private const int MaxStep = PlayerSkillState.LevelsPerGrade * 3;
 
-        private static readonly string[] GradeNames = { string.Empty, "초급", "중급", "고급" };
+        internal static readonly string[] GradeNames = { string.Empty, "초급", "중급", "고급" };
 
         [Header("창")]
         [SerializeField] private GameObject windowRoot;

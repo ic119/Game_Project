@@ -1,6 +1,7 @@
 using Incheol.Utils;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Incheol.View.UI
@@ -11,7 +12,7 @@ namespace Incheol.View.UI
     /// 상태 표시: 레벨 잠금(어둡게 + 해금 레벨), 마나 부족(어둡게 + 마나 비용 빨간색), 쿨다운 중(채움 오버레이 + 남은 초), 사용 가능.
     /// 아이콘은 아직 에셋이 없어 비워 두고, 스프라이트가 정해지면 SetIcon으로 넣는다.
     /// </summary>
-    public class UI_SkillSlotView : MonoBehaviour
+    public class UI_SkillSlotView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         #region Variable
         [Header("기본 표시")]
@@ -48,7 +49,26 @@ namespace Incheol.View.UI
         private float highlightEndTime;
         #endregion
 
+        /// <summary>마우스가 슬롯에 올라오면 true, 벗어나면 false로 발생한다. UI_SkillBarView가 스킬 정보를 띄우는 데 쓴다.</summary>
+        public event System.Action<UI_SkillSlotView, bool> HoverChanged;
+
         #region LifeCycle
+        // 마우스를 올려 둔 채 슬롯이 꺼지면 OnPointerExit이 오지 않으므로 여기서도 알린다.
+        private void OnDisable()
+        {
+            HoverChanged?.Invoke(this, false);
+        }
+
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            HoverChanged?.Invoke(this, true);
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            HoverChanged?.Invoke(this, false);
+        }
+
         private void Update()
         {
             if (highlightImage == null || !highlightImage.enabled)
