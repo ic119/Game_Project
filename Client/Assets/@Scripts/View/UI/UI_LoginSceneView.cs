@@ -1,7 +1,6 @@
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 using Incheol.Modules;
@@ -75,8 +74,8 @@ private void Awake()
             CacheLoginEffectTargets();
 
             accountInputField.onValidateInput += InputFieldValidator.AllowEnglishAndDigitsOnly;
-            accountInputField.onSubmit.AddListener(_ => FocusNextInputField(accountInputField));
-            passwordInputField.onSubmit.AddListener(_ => FocusNextInputField(passwordInputField));
+            accountInputField.onSubmit.AddListener(_ => InputFieldNavigator.FocusNext(inputFieldOrder, accountInputField));
+            passwordInputField.onSubmit.AddListener(_ => InputFieldNavigator.FocusNext(inputFieldOrder, passwordInputField));
             registButton.onClick.AddListener(OnClickRegistButton);
             loginButton.onClick.AddListener(OnClickLoginButton);
             checkButton.onClick.AddListener(CloseAlarmPopup);
@@ -96,7 +95,10 @@ private void Awake()
 
         private void Update()
         {
-            HandleTabNavigation();
+            if (!isRegistPopupActive)
+            {
+                InputFieldNavigator.HandleTabKey(inputFieldOrder);
+            }
         }
 
         private void OnDestroy()
@@ -114,55 +116,6 @@ private void Awake()
 
         public event Action LoginSucceeded;
 
-        private void HandleTabNavigation()
-        {
-            if (isRegistPopupActive)
-            {
-                return;
-            }
-
-            if (Keyboard.current == null || !Keyboard.current.tabKey.wasPressedThisFrame)
-            {
-                return;
-            }
-
-            for (int i = 0; i < inputFieldOrder.Length; i++)
-            {
-                if (inputFieldOrder[i] != null && inputFieldOrder[i].isFocused)
-                {
-                    FocusNextInputField(inputFieldOrder[i]);
-                    return;
-                }
-            }
-        }
-
-        private void FocusNextInputField(TMP_InputField _current)
-        {
-            int currentIndex = -1;
-            for (int i = 0; i < inputFieldOrder.Length; i++)
-            {
-                if (inputFieldOrder[i] == _current)
-                {
-                    currentIndex = i;
-                    break;
-                }
-            }
-
-            if (currentIndex < 0)
-            {
-                return;
-            }
-
-            TMP_InputField next = inputFieldOrder[(currentIndex + 1) % inputFieldOrder.Length];
-            if (next == null)
-            {
-                return;
-            }
-
-            next.Select();
-
-            next.ActivateInputField();
-        }
         private void OnClickRegistButton()
         {
             if (registContainer != null)
@@ -175,7 +128,6 @@ private void Awake()
         {
             isRegistPopupActive = _isActive;
         }
-
 
         private void OnClickLoginButton()
         {

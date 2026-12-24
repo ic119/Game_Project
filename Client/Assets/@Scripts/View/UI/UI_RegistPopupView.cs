@@ -1,6 +1,5 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 using Incheol.Modules;
@@ -34,10 +33,10 @@ namespace Incheol.View.UI
             passwordInputField.onValueChanged.AddListener(OnPasswordValueChanged);
             passwordCheckInputField.onValueChanged.AddListener(OnPasswordValueChanged);
 
-            accountInputField.onSubmit.AddListener(_ => FocusNextInputField(accountInputField));
-            nickNameInputField.onSubmit.AddListener(_ => FocusNextInputField(nickNameInputField));
-            passwordInputField.onSubmit.AddListener(_ => FocusNextInputField(passwordInputField));
-            passwordCheckInputField.onSubmit.AddListener(_ => FocusNextInputField(passwordCheckInputField));
+            accountInputField.onSubmit.AddListener(_ => InputFieldNavigator.FocusNext(inputFieldOrder, accountInputField));
+            nickNameInputField.onSubmit.AddListener(_ => InputFieldNavigator.FocusNext(inputFieldOrder, nickNameInputField));
+            passwordInputField.onSubmit.AddListener(_ => InputFieldNavigator.FocusNext(inputFieldOrder, passwordInputField));
+            passwordCheckInputField.onSubmit.AddListener(_ => InputFieldNavigator.FocusNext(inputFieldOrder, passwordCheckInputField));
 
             createButton.gameObject.SetActive(false);
         }
@@ -49,7 +48,7 @@ namespace Incheol.View.UI
 
         private void Update()
         {
-            HandleTabNavigation();
+            InputFieldNavigator.HandleTabKey(inputFieldOrder);
         }
 
         #endregion
@@ -81,51 +80,6 @@ namespace Incheol.View.UI
             accountInputField.ActivateInputField();
         }
 
-        private void HandleTabNavigation()
-        {
-            if (Keyboard.current == null || !Keyboard.current.tabKey.wasPressedThisFrame)
-            {
-                return;
-            }
-
-            for (int i = 0; i < inputFieldOrder.Length; i++)
-            {
-                if (inputFieldOrder[i] != null && inputFieldOrder[i].isFocused)
-                {
-                    FocusNextInputField(inputFieldOrder[i]);
-                    return;
-                }
-            }
-        }
-
-        private void FocusNextInputField(TMP_InputField _current)
-        {
-            int currentIndex = -1;
-            for (int i = 0; i < inputFieldOrder.Length; i++)
-            {
-                if (inputFieldOrder[i] == _current)
-                {
-                    currentIndex = i;
-                    break;
-                }
-            }
-
-            if (currentIndex < 0)
-            {
-                return;
-            }
-
-            TMP_InputField next = inputFieldOrder[(currentIndex + 1) % inputFieldOrder.Length];
-            if (next == null)
-            {
-                return;
-            }
-
-            next.Select();
-            next.ActivateInputField();
-        }
-
-
         private void OnClickCreateButton()
         {
             if (string.IsNullOrEmpty(accountInputField.text) || string.IsNullOrEmpty(nickNameInputField.text))
@@ -148,7 +102,6 @@ namespace Incheol.View.UI
         {
             ClosePopup();
         }
-
 
         private void OnRegisterComplete(bool _success, string _error)
         {
@@ -183,7 +136,6 @@ namespace Incheol.View.UI
                 loginSceneView.SetRegistPopupActive(false);
             }
         }
-
 
         private void OnPasswordValueChanged(string _)
         {
