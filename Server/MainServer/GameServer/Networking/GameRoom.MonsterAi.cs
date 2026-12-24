@@ -272,21 +272,28 @@ namespace GameServer.Networking
 
             MonsterInfo info = runtime.Info;
             bool isInRange = Distance(info.X, info.Z, target.X, target.Z) <= MeleeAttackRange + MonsterAttackJudge.HitRangeTolerance;
-            GetDashStatus(target.PlayerId, runtime.AttackWindupStartedAtUtcTicks, out bool isInvulnerable, out bool dashedDuringWindup);
+            JudgeStrike(runtime, target, isInRange, runtime.AttackWindupStartedAtUtcTicks);
+        }
+
+        // 일반 공격과 보스 스킬이 함께 쓰는 명중/회피 처리. startedAtUtcTicks는 그 공격의 선딜(예고)이 시작된 시각으로, 도중에 대쉬했는지 가리는 기준이다.
+        // 헛스윙(MonsterAttackOutcome의 나머지)은 아무것도 보내지 않는다.
+        private void JudgeStrike(MonsterRuntime runtime, PlayerInfo target, bool isInRange, long startedAtUtcTicks, float damageMultiplier = 1f)
+        {
+            GetDashStatus(target.PlayerId, startedAtUtcTicks, out bool isInvulnerable, out bool dashedDuringWindup);
 
             switch (MonsterAttackJudge.Judge(isInRange, isInvulnerable, dashedDuringWindup))
             {
                 case MonsterAttackOutcome.Hit:
-                    AttackPlayer(runtime, target);
+                    AttackPlayer(runtime, target, damageMultiplier);
                     break;
 
                 case MonsterAttackOutcome.Dodged:
                     var dodged = new S2CMonsterAttackDodgedBroadcast
                     {
-                        MonsterId = info.MonsterId,
+                        MonsterId = runtime.Info.MonsterId,
                         TargetPlayerId = target.PlayerId
                     };
-                    SendToViewersOfMonster(info.MonsterId, OpCode.Game_MonsterAttackDodgedBroadcast, dodged.Encode(), alsoToPlayerId: target.PlayerId);
+                    SendToViewersOfMonster(runtime.Info.MonsterId, OpCode.Game_MonsterAttackDodgedBroadcast, dodged.Encode(), alsoToPlayerId: target.PlayerId);
                     break;
             }
         }

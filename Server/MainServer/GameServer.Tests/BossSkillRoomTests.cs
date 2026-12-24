@@ -112,6 +112,43 @@ public class BossSkillRoomTests : IDisposable
     // 일반 근접 공격 한 방의 피해(공격력 20, 방어 0)보다 큰 피해는 스킬 명중(배율 2.0 = 40)이다.
     private const int NormalAttackDamage = 20;
 
+    // ---------------- 일반 근접 공격 (보스 스킬과 같은 명중/회피 판정을 쓴다) ----------------
+
+    private static int Starts(RecordingSender s) =>
+        s.Snapshot().Count(f => f.OpCode == OpCode.Game_MonsterAttackStartBroadcast);
+
+    [Fact]
+    public void NormalAttack_HitsPlayerInRangeAfterWindup()
+    {
+        Arena arena = CreateArena("TestMonster", 1f, 0f);
+
+        Assert.True(WaitFor(() => Hits(arena.Sender).Count > 0), "사거리 안의 플레이어가 맞지 않았다.");
+        Assert.True(Starts(arena.Sender) > 0);
+        S2CMonsterAttackBroadcast hit = Hits(arena.Sender)[0];
+        Assert.Equal(arena.BossId, hit.MonsterId);
+        Assert.Equal(1, hit.TargetPlayerId);
+        Assert.Equal(10, hit.Damage);
+        Assert.Empty(Dodges(arena.Sender));
+    }
+
+    [Fact]
+    public void NormalAttack_DashingDuringWindup_DodgesTheHit()
+    {
+        Arena arena = CreateArena("TestMonster", 1f, 0f);
+
+        Assert.True(WaitFor(() => Starts(arena.Sender) > 0), "공격 시작 알림이 오지 않았다.");
+
+        // 선딜(0.4초) 시작 0.15초 지점에 대쉬한다 - 무적(0.35초)이 판정 시각을 덮는다.
+        Thread.Sleep(150);
+        Assert.True(arena.Room.RegisterDash(1));
+
+        Assert.True(WaitFor(() => Dodges(arena.Sender).Count > 0), "대쉬로 피했는데 회피 알림이 오지 않았다.");
+        S2CMonsterAttackDodgedBroadcast dodged = Dodges(arena.Sender)[0];
+        Assert.Equal(arena.BossId, dodged.MonsterId);
+        Assert.Equal(1, dodged.TargetPlayerId);
+        Assert.Empty(Hits(arena.Sender));
+    }
+
     // ---------------- 범위 공격 ----------------
 
     [Fact]

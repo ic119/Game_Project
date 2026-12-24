@@ -256,8 +256,7 @@ namespace GameServer.Networking
                     maxHp = player.MaxHp;
                 }
 
-                var broadcast = new S2CPlayerHpBroadcast { PlayerId = playerId, CurrentHp = currentHp, MaxHp = maxHp };
-                SendToViewersOfPlayer(playerId, OpCode.Game_PlayerHpBroadcast, broadcast.Encode());
+                SendPlayerHp(playerId, currentHp, maxHp);
             }
 
             if (change.MpChanged)

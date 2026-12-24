@@ -143,12 +143,18 @@ namespace GameServer.Networking
                 maxHp = player.MaxHp;
             }
 
-            var broadcast = new S2CPlayerHpBroadcast { PlayerId = playerId, CurrentHp = currentHp, MaxHp = maxHp };
-            SendToViewersOfPlayer(broadcast.PlayerId, OpCode.Game_PlayerHpBroadcast, broadcast.Encode());
+            SendPlayerHp(playerId, currentHp, maxHp);
 
             // 다른 플레이어 화면에도 물약 회복 이펙트가 보이게 한다(본인은 물약 사용 결과로 이미 로컬에서 재생한다).
             SendPlayerEffect(playerId, PlayerEffectType.HpPotion);
             return true;
+        }
+
+        // playerId의 현재/최대 체력을 본인과 보고 있는 사람에게 알린다(Game_PlayerHpBroadcast).
+        private void SendPlayerHp(long playerId, int currentHp, int maxHp)
+        {
+            var broadcast = new S2CPlayerHpBroadcast { PlayerId = playerId, CurrentHp = currentHp, MaxHp = maxHp };
+            SendToViewersOfPlayer(playerId, OpCode.Game_PlayerHpBroadcast, broadcast.Encode());
         }
 
         // 캐릭터 연출(레벨업/물약 이펙트 등) 알림을 playerId를 보고 있는 사람에게만 보낸다. 본인은 이미 로컬에서 재생하므로 제외한다.
@@ -169,8 +175,7 @@ namespace GameServer.Networking
 
             Log.LogInformation("레벨업 (PlayerId={PlayerId}) : Lv{PreviousLevel} -> Lv{Level}, 공격력 {AttackPower}, 방어력 {Defense}, 최대 체력 {MaxHp}, 최대 마나 {MaxMp}", player.PlayerId, previousLevel, player.Level, player.AttackPower, player.Defense, maxHp, maxMp);
 
-            var broadcast = new S2CPlayerHpBroadcast { PlayerId = player.PlayerId, CurrentHp = currentHp, MaxHp = maxHp };
-            SendToViewersOfPlayer(broadcast.PlayerId, OpCode.Game_PlayerHpBroadcast, broadcast.Encode());
+            SendPlayerHp(player.PlayerId, currentHp, maxHp);
 
             // 다른 플레이어 화면에도 레벨업 이펙트가 보이게 한다(본인은 경험치 패킷의 DidLevelUp으로 이미 로컬에서 재생한다).
             SendPlayerEffect(player.PlayerId, PlayerEffectType.LevelUp);

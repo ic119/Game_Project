@@ -305,7 +305,7 @@ namespace GameServer.Networking
                 }
 
                 bool isInRange = distance <= execution.Skill.Radius + MonsterAttackJudge.HitRangeTolerance;
-                JudgeBossStrike(runtime, execution, player, isInRange);
+                JudgeStrike(runtime, player, isInRange, execution.StartedAtUtcTicks, execution.Skill.DamageMultiplier);
             }
         }
 
@@ -360,29 +360,7 @@ namespace GameServer.Networking
                 }
 
                 execution.JudgedPlayers.Add(player.PlayerId);
-                JudgeBossStrike(runtime, execution, player, isInRange: true);
-            }
-        }
-
-        // 보스 스킬 한 방의 판정. 기존 근접 공격과 같은 규칙(MonsterAttackJudge)이라 대쉬 무적/선딜 중 대쉬가 똑같이 적용된다.
-        private void JudgeBossStrike(MonsterRuntime runtime, BossSkillExecution execution, PlayerInfo target, bool isInRange)
-        {
-            GetDashStatus(target.PlayerId, execution.StartedAtUtcTicks, out bool isInvulnerable, out bool dashedDuringWindup);
-
-            switch (MonsterAttackJudge.Judge(isInRange, isInvulnerable, dashedDuringWindup))
-            {
-                case MonsterAttackOutcome.Hit:
-                    AttackPlayer(runtime, target, execution.Skill.DamageMultiplier);
-                    break;
-
-                case MonsterAttackOutcome.Dodged:
-                    var dodged = new S2CMonsterAttackDodgedBroadcast
-                    {
-                        MonsterId = runtime.Info.MonsterId,
-                        TargetPlayerId = target.PlayerId
-                    };
-                    SendToViewersOfMonster(runtime.Info.MonsterId, OpCode.Game_MonsterAttackDodgedBroadcast, dodged.Encode(), alsoToPlayerId: target.PlayerId);
-                    break;
+                JudgeStrike(runtime, player, isInRange: true, execution.StartedAtUtcTicks, execution.Skill.DamageMultiplier);
             }
         }
 
