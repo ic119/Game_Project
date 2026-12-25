@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Incheol.Models.SO;
 using Incheol.Utils;
 using TMPro;
 using UnityEngine;
@@ -32,6 +33,7 @@ namespace Incheol.View.UI
         private static readonly Color LockedLine = new Color(0.2f, 0.35f, 0.5f, 0.5f);
         private static readonly Color MutedText = new Color(0.55f, 0.62f, 0.7f, 1f);
         private static readonly Color WarnText = new Color(1f, 0.6f, 0.3f, 1f);
+        private static readonly Color LockedIconColor = new Color(0.45f, 0.45f, 0.45f, 1f);
 
         // 트리 노드 배치(TreePanel 좌상단 기준).
         private const float RowSpacing = 125f;
@@ -78,6 +80,10 @@ namespace Incheol.View.UI
         [Header("하단 핫바")]
         [SerializeField] private Button[] hotbarSlotButtons = new Button[PlayerSkillState.HotbarSize];
         [SerializeField] private TextMeshProUGUI[] hotbarSlotLabels = new TextMeshProUGUI[PlayerSkillState.HotbarSize];
+        [SerializeField] private Image[] hotbarSlotIcons = new Image[PlayerSkillState.HotbarSize];
+
+        [Header("아이콘")]
+        [SerializeField] private SkillIconDatabaseSO skillIcons;
 
         private PlayerSkillState skillState;
         private readonly Dictionary<string, Button> buildTabs = new Dictionary<string, Button>();
@@ -92,6 +98,7 @@ namespace Incheol.View.UI
         private sealed class NodeView
         {
             public Button Button;
+            public Image Icon;
             public Image Background;
             public Outline Border;
             public TextMeshProUGUI Name;
@@ -490,6 +497,8 @@ namespace Incheol.View.UI
             view.Name = button.transform.Find("Name").GetComponent<TextMeshProUGUI>();
             view.Badge = button.transform.Find("Badge").GetComponent<TextMeshProUGUI>();
             view.Name.text = view.Node.Name;
+            view.Icon = button.transform.Find("Icon").GetComponent<Image>();
+            SetIcon(view.Icon, view.Node.Id);
 
             string id = view.Node.Id;
             button.onClick.AddListener(() => SelectNode(id));
@@ -532,6 +541,7 @@ namespace Incheol.View.UI
                     _ => LockedLine
                 };
 
+                view.Icon.color = state == NodeState.Locked ? LockedIconColor : Color.white;
                 view.Name.color = state == NodeState.Locked ? MutedText : Color.white;
                 view.Badge.text = BadgeText(view.Node, state);
                 view.Badge.color = state == NodeState.Max ? Gold : state == NodeState.Locked ? MutedText : LightCyan;
@@ -637,7 +647,15 @@ namespace Incheol.View.UI
                 string skillName = SkillTreeTable.TryGet(id, out SkillTreeTable.Node node) ? node.Name : "비어 있음 (클릭하면 해제)";
                 hotbarSlotLabels[i].text = $"[{i + 1}]  {skillName}";
                 hotbarSlotLabels[i].color = string.IsNullOrEmpty(id) ? MutedText : Color.white;
+                SetIcon(hotbarSlotIcons[i], id);
             }
+        }
+
+        private void SetIcon(Image image, string skillId)
+        {
+            Sprite sprite = skillIcons != null ? skillIcons.GetIcon(skillId) : null;
+            image.sprite = sprite;
+            image.enabled = sprite != null;
         }
         #endregion
 

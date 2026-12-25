@@ -1,5 +1,6 @@
 using Incheol.Controller;
 using Incheol.Models.Define;
+using Incheol.Models.SO;
 using Incheol.Modules;
 using Incheol.Modules.Networking;
 using Incheol.Utils;
@@ -20,6 +21,9 @@ namespace Incheol.View.UI
         #region Variable
         [Tooltip("슬롯 1~4 순서대로 SkillSlot001~004의 UI_SkillSlotView를 연결한다.")]
         [SerializeField] private UI_SkillSlotView[] slots = new UI_SkillSlotView[SkillTable.SlotCount];
+
+        [Tooltip("스킬 id별 아이콘. 비워 두면 슬롯에 아이콘을 표시하지 않는다.")]
+        [SerializeField] private SkillIconDatabaseSO skillIcons;
 
         [Header("거부 안내")]
         [Tooltip("서버가 시전을 거부했을 때 잠깐 띄우는 문구. 비워 두면 안내를 건너뛴다.")]
@@ -104,7 +108,9 @@ namespace Incheol.View.UI
                 // 무기가 맞지 않는 스킬은 잠금 대신 어둡게만 보인다(핫바 등록은 유지되고 맞는 무기를 들면 다시 쓸 수 있다).
                 bool isUsable = skill == null || skillController.CanUseWithCurrentWeapon(skill.Value);
 
-                slots[i].Refresh(skill, hasEnoughMana, skillController.GetCooldownRemaining(slot), skillController.GetCooldownDuration(slot), isUsable,
+                // 같은 스프라이트를 다시 넣는 것은 Image가 무시하므로 매 프레임 넘겨도 된다.
+                slots[i].SetIcon(skill != null && skillIcons != null ? skillIcons.GetIcon(skill.Value.Id) : null);
+                slots[i].Refresh(skill,hasEnoughMana, skillController.GetCooldownRemaining(slot), skillController.GetCooldownDuration(slot), isUsable,
                     skill != null ? skillController.GetManaCost(skill.Value) : 0);
             }
 
