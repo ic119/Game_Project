@@ -43,6 +43,7 @@ namespace GameServer.Networking
                     try
                     {
                         TickEncounters(deltaSeconds);
+                        TickBossRewards(deltaSeconds);
                         List<EntityTransform> movedMonsters = TickMonsterAi(deltaSeconds);
                         UpdateViewsAndSendSnapshots(CollectMovedPlayers(), movedMonsters);
                         RegenerateMana(deltaSeconds);

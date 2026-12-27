@@ -96,6 +96,8 @@ namespace GameServer.Networking
             // 클라이언트는 이 응답(승인/거부)을 받은 뒤에야 맵을 교체하므로, 여기서 거부해도 클라이언트와 서버의 맵이 어긋나지 않는다.
             // 정상 클라이언트는 같은 맵 데이터로 포탈을 타므로 거부될 일이 드물다(맵 데이터를 다시 내보내지 않은 경우 제외).
             MapPortal? portal = FindMapSwapPortal(previousMapId, request.MapId, info, previousRoom.ActiveGatePortal);
+            // 보스를 잡은 동안에만 열리는 귀환 포탈(GameRoom.BossRewards.cs).
+            portal ??= previousRoom.ActiveBossRewardPortals.FirstOrDefault(p => p.TargetMapId == request.MapId && p.IsWithinRange(info.X, info.Z));
             if (!MapDataCatalog.TryGet(request.MapId, out _))
             {
                 RejectMapChange(request.MapId, MapChangeRejectReason.UnknownMap, $"[GameServer] 맵 이동 거부 (PlayerId={playerId}) : 알 수 없는 맵, {previousMapId} -> {request.MapId}");

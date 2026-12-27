@@ -12,6 +12,7 @@ namespace GameServer.Monsters
         private const string DirectoryName = "Encounters";
         private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
         private static Dictionary<string, List<EncounterDefinition>>? _byMap;
+        private static readonly Dictionary<string, List<BossRewardDefinition>> _rewardsByMap = new();
 
         public static void EnsureLoaded()
         {
@@ -36,6 +37,10 @@ namespace GameServer.Monsters
                         }
 
                         result[mapId] = encounters;
+
+                        List<BossRewardDefinition> rewards = ParseBossRewards(File.ReadAllText(path));
+                        rewards.ForEach(Validate);
+                        _rewardsByMap[mapId] = rewards;
                         Log.LogInformation("방 봉쇄 전투 로드 완료 : {MapId} ({Count}개)", mapId, encounters.Count);
                     }
                     catch (Exception exception)
@@ -50,6 +55,20 @@ namespace GameServer.Monsters
 
         public static List<EncounterDefinition> Parse(string json) =>
             JsonSerializer.Deserialize<EncounterFile>(json, JsonOptions)?.Encounters ?? new List<EncounterDefinition>();
+
+        public static List<BossRewardDefinition> ParseBossRewards(string json) =>
+            JsonSerializer.Deserialize<EncounterFile>(json, JsonOptions)?.BossRewards ?? new List<BossRewardDefinition>();
+
+        private static void Validate(BossRewardDefinition reward)
+        {
+            if (string.IsNullOrEmpty(reward.RewardId) || string.IsNullOrEmpty(reward.BossPointId) || reward.DurationSeconds <= 0f
+                || !reward.Chest.Id.StartsWith(BossRewardChest.IdPrefix, StringComparison.Ordinal)
+                || !DropTableCatalog.HasTable(reward.Chest.LootTableKey) || string.IsNullOrEmpty(reward.Portal.TargetMapId))
+            {
+                throw new InvalidOperationException(
+                    $"보스 보상 '{reward.RewardId}'의 설정이 올바르지 않습니다(bossPointId, durationSeconds, chest.id/lootTableKey, portal.targetMapId).");
+            }
+        }
 
         private static void Validate(EncounterDefinition encounter, NavGrid? grid)
         {
@@ -79,6 +98,12 @@ namespace GameServer.Monsters
                     }
                 }
             }
+        }
+
+        public static List<BossRewardDefinition> GetBossRewardsForMap(string mapId)
+        {
+            EnsureLoaded();
+            return _rewardsByMap.TryGetValue(mapId, out var rewards) ? rewards : new List<BossRewardDefinition>();
         }
 
         public static List<EncounterDefinition> GetForMap(string mapId)

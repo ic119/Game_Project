@@ -138,7 +138,9 @@ namespace GameServer.Networking
                 return;
             }
 
-            if (!room.TryOpenChest(request.ChestId, playerId, out int gold, out List<(string ItemId, int Qty)> items))
+            // 보스 보상 상자는 각자 한 번씩 여는 상자라 따로 판정한다.
+            bool isBossReward = room.TryOpenBossRewardChest(request.ChestId, playerId, out int gold, out List<(string ItemId, int Qty)> items);
+            if (!isBossReward && !room.TryOpenChest(request.ChestId, playerId, out gold, out items))
             {
                 return;
             }
@@ -157,7 +159,14 @@ namespace GameServer.Networking
 
             // 뚜껑이 열렸다는 사실은 골드/아이템 내용과 무관하게 방 전체에 알린다(빈 상자여도 시각적으로는 열려야 한다).
             var opened = new S2CChestOpenBroadcast { ChestId = request.ChestId };
-            room.BroadcastToAll(OpCode.Game_ChestOpenBroadcast, opened.Encode());
+            if (isBossReward)
+            {
+                Send(OpCode.Game_ChestOpenBroadcast, opened.Encode());
+            }
+            else
+            {
+                room.BroadcastToAll(OpCode.Game_ChestOpenBroadcast, opened.Encode());
+            }
         }
 
         // 성공이면 None, 아니면 거부 사유(클라이언트가 안내에 쓴다 - Game_UseItemResult.FailReason).

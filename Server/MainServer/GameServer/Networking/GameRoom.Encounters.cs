@@ -51,6 +51,8 @@ namespace GameServer.Networking
             {
                 session.Send(OpCode.Game_EncounterStateNotify, BuildEncounterState(encounter));
             }
+
+            SendBossRewardState(session);
         }
 
         private void TickEncounters(float deltaSeconds)

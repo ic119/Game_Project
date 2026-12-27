@@ -19,6 +19,9 @@ namespace Incheol.Modules
     {
         private const string ChestPrefabAddressableName = "TreasureChest";
 
+        // 보스 보상 상자 id의 접두사(서버 BossRewardChest.IdPrefix). 후보 마커 없이 서버 좌표에 만드는 상자다.
+        private const string RewardChestIdPrefix = "Reward_";
+
         private readonly Dictionary<string, TreasureChestInteractionController> spawnedChests = new();
 
         // 프리팹을 불러오는 중인 상자 id. 같은 id의 목록이 다시 와도 중복 생성하지 않는다.
@@ -209,7 +212,8 @@ namespace Incheol.Modules
             }
 
             GameObject instance = CandidateMarkerSpawner.Spawn<TreasureChestSpawnPointMarker, RemoteChestManager>(
-                prefab, info.Id, transform, new Vector3(info.X, info.Y, info.Z), "상자");
+                prefab, info.Id, transform, new Vector3(info.X, info.Y, info.Z), "상자",
+                !info.Id.StartsWith(RewardChestIdPrefix, System.StringComparison.Ordinal));
             instance.name = $"Chest_{info.Id}";
 
             TreasureChestInteractionController controller = instance.GetComponent<TreasureChestInteractionController>();

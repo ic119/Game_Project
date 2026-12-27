@@ -170,4 +170,24 @@ public class DungeonDataTests
             }
         }
     }
+
+    // 보스 보상의 상자/포탈은 보스 방 안의 걸을 수 있는 자리에 있어야 하고, 리스폰 전에 닫혀야 한다.
+    [Fact]
+    public void BossReward_IsReachableInsideTheBossRoom()
+    {
+        var (points, rawGrid, _) = Load();
+        var rewards = EncounterCatalog.ParseBossRewards(File.ReadAllText(RealData("Dungeon.encounters.json")));
+
+        Assert.NotEmpty(rewards);
+        foreach (BossRewardDefinition reward in rewards)
+        {
+            MonsterSpawnPointDefinition boss = Assert.Single(points, p => p.PointId == reward.BossPointId);
+            Assert.True(reward.DurationSeconds < boss.RespawnSeconds);
+            foreach ((float x, float z) in new[] { (reward.Chest.X, reward.Chest.Z), (reward.Portal.X, reward.Portal.Z) })
+            {
+                Assert.True(boss.Area!.Contains(x, z), $"({x}, {z})가 보스 방 밖입니다.");
+                Assert.True(rawGrid.IsWalkableAt(x, z), $"({x}, {z})는 걸을 수 없는 자리입니다.");
+            }
+        }
+    }
 }

@@ -105,6 +105,7 @@ namespace GameServer.Networking
             if (!runtime.IsSummon && !runtime.IsEncounter)
             {
                 _ = RespawnAfterDelayAsync(runtime.Point);
+                StartBossReward(runtime.Point, attackerId);
             }
 
             if (runtime.IsSummon)

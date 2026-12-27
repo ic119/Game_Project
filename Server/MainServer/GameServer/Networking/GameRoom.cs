@@ -63,8 +63,13 @@ namespace GameServer.Networking
         private readonly KillRewardSaver? _rewardSaver;
 
         public GameRoom(string mapId, List<MonsterSpawnPointDefinition> spawnPoints, CancellationToken serverLifetimeCt, KillRewardSaver? rewardSaver = null,
-            List<EncounterDefinition>? encounters = null)
+            List<EncounterDefinition>? encounters = null, List<BossRewardDefinition>? bossRewards = null)
         {
+            foreach (BossRewardDefinition reward in bossRewards ?? new List<BossRewardDefinition>())
+            {
+                _bossRewards.Add(new BossRewardRuntime(reward));
+            }
+
             foreach (EncounterDefinition encounter in encounters ?? new List<EncounterDefinition>())
             {
                 _encounters.Add(new EncounterRuntime(encounter));

@@ -42,5 +42,6 @@ namespace GameServer.Monsters
     public class EncounterFile
     {
         public List<EncounterDefinition> Encounters { get; init; } = new();
+        public List<BossRewardDefinition> BossRewards { get; init; } = new();
     }
 }

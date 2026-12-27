@@ -41,12 +41,12 @@ CombatTuning.Configure(configuration);
 MonsterDefinitionCatalog.EnsureLoaded();
 NavGridCatalog.EnsureLoaded();
 MonsterSpawnCatalog.EnsureLoaded();
-EncounterCatalog.EnsureLoaded();
 
 // 아이템 정의 -> 드롭 테이블 -> 맵 데이터 순서로 로드해야 한다: 드롭 테이블 검증이 아이템 존재 여부를,
 // 맵 데이터(상자) 검증이 드롭 테이블 존재 여부를 각각 대조해야 하기 때문이다.
 ItemCatalog.EnsureLoaded();
 DropTableCatalog.EnsureLoaded();
+EncounterCatalog.EnsureLoaded();
 MapDataCatalog.EnsureLoaded();
 
 // 스킬 트리(노드 구조/밸런스)와 숙련/등급 곡선도 첫 시전 때가 아니라 여기서 검증한다 - 잘못된 데이터가 플레이 중 세션 안에서 터지지 않게 한다.
