@@ -21,6 +21,7 @@ namespace Incheol.Controller.Interaction
         // 닫혀 있을 때/열려 있을 때 프롬프트에 붙는 행동 문구([F] 열기 / [F] 닫기).
         private const string OpenActionLabel = "열기";
         private const string CloseActionLabel = "닫기";
+        private const string LockedActionLabel = "잠김";
 
         /// <summary>
         /// 문짝 하나의 설정과 런타임 상태. 열림 각도는 "로컬 회전 Y의 절대값"이고, 닫힘 각도는 Awake 시점의 로컬 회전 Y다.
@@ -52,6 +53,7 @@ namespace Incheol.Controller.Interaction
 
         private UI_InteractionPrompt interactionPrompt;
         private bool isOpen;
+        private bool isLocked;
 
         public bool IsOpen => isOpen;
 
@@ -107,6 +109,11 @@ namespace Incheol.Controller.Interaction
         /// </summary>
         public void Toggle()
         {
+            if (isLocked)
+            {
+                return;
+            }
+
             if (isOpen)
             {
                 Close();
@@ -150,7 +157,26 @@ namespace Incheol.Controller.Interaction
         // 지금 상태에 맞는 행동 문구로 바꾼다. 플레이어가 문 앞에 서 있으면 화면의 프롬프트 문구도 바로 바뀐다.
         private void RefreshActionLabel()
         {
-            interactionPrompt.SetActionLabel(isOpen ? CloseActionLabel : OpenActionLabel);
+            interactionPrompt.SetActionLabel(isLocked ? LockedActionLabel : isOpen ? CloseActionLabel : OpenActionLabel);
+        }
+
+        /// <summary>
+        /// 잠그면 문을 닫고, 풀릴 때까지 상호작용으로 열 수 없게 한다(방 봉쇄 전투).
+        /// </summary>
+        public void SetLocked(bool locked)
+        {
+            if (locked)
+            {
+                Close();
+            }
+
+            isLocked = locked;
+
+            // 아직 Awake 전이면(비활성 오브젝트) Start가 문구를 정한다.
+            if (interactionPrompt != null)
+            {
+                RefreshActionLabel();
+            }
         }
 
         private void MoveDoors(bool open)

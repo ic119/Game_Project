@@ -5,7 +5,22 @@
         "z": 72.47000122070313,
         "rotationY": 0.0
     },
-    "portals": [],
+    "portals": [
+        {
+            "x": 5.409999847412109,
+            "y": 12.5,
+            "z": 202.16000366210938,
+            "radius": 3.9799997806549074,
+            "type": "MapSwap",
+            "targetMapId": "Dungeon",
+            "destination": {
+                "x": -7.650000095367432,
+                "y": -1.3600000143051148,
+                "z": -13.949999809265137,
+                "rotationY": 90.0
+            }
+        }
+    ],
     "chests": [],
     "chestCandidates": [
         {
@@ -493,29 +508,14 @@
             "despawnDelaySeconds": 20.0
         }
     ],
-    "gateCandidates": [
-        {
-            "id": "DungeonGateSpawnPointMarker001",
-            "x": -81.43000030517578,
-            "y": 5.099999904632568,
-            "z": 35.279998779296878,
-            "radius": 2.748748779296875
-        },
-        {
-            "id": "DungeonGateSpawnPointMarker002",
-            "x": 2.0399999618530275,
-            "y": 0.05700000002980232,
-            "z": -13.75,
-            "radius": 2.748748779296875
-        }
-    ],
+    "gateCandidates": [],
     "gatePlan": {
-        "targetMapId": "Dungeon",
+        "targetMapId": "",
         "destination": {
-            "x": -7.650000095367432,
-            "y": -1.3600000143051148,
-            "z": -13.949999809265137,
-            "rotationY": 90.0
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0,
+            "rotationY": 0.0
         }
     }
 }

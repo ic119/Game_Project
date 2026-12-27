@@ -129,6 +129,9 @@ namespace Shared.Networking
         // 레벨업/장비 변경/패시브 습득 때 이 값으로 표시를 맞춘다. 입장 직후는 Game_EnterAck의 Self.Defense가 같은 역할을 한다.
         Game_PlayerDefenseUpdate = 0x023A,
 
+        // 방 봉쇄 전투의 상태(S2CEncounterState). 단계가 바뀔 때 방 전체에, 입장/맵 이동 직후 본인에게 보낸다.
+        Game_EncounterStateNotify = 0x023B,
+
         // 0x03XX = Dungeon
     }
 }

@@ -42,6 +42,7 @@ namespace GameServer.Networking
                     // 서버가 재시작될 때까지 영구히 멈춘다(fire-and-forget이라 예외를 받아줄 호출측도 없다).
                     try
                     {
+                        TickEncounters(deltaSeconds);
                         List<EntityTransform> movedMonsters = TickMonsterAi(deltaSeconds);
                         UpdateViewsAndSendSnapshots(CollectMovedPlayers(), movedMonsters);
                         RegenerateMana(deltaSeconds);
@@ -127,7 +128,8 @@ namespace GameServer.Networking
                         return false;
                     }
 
-                    long? foundTargetId = FindNearestPlayerInRange(runtime.Info, runtime.Definition.DetectionRange, runtime.Point);
+                    long? foundTargetId = FindNearestPlayerInRange(runtime.Info,
+                        runtime.IsEncounter ? float.MaxValue : runtime.Definition.DetectionRange, runtime.Point);
                     if (foundTargetId is { } targetId)
                     {
                         runtime.AiState = MonsterAiState.Chasing;
@@ -171,7 +173,7 @@ namespace GameServer.Networking
 
             // 대상이 활동 영역(방) 밖으로 나가면 벽 너머까지 쫓지 않고 포기한다(SpawnArea 주석 참고).
             float distanceFromSpawn = Distance(info.X, info.Z, runtime.HomeX, runtime.HomeZ);
-            if (distanceFromSpawn > runtime.Definition.LeashRange || !runtime.Point.AllowsPosition(target.X, target.Z))
+            if ((!runtime.IsEncounter && distanceFromSpawn > runtime.Definition.LeashRange) || !runtime.Point.AllowsPosition(target.X, target.Z))
             {
                 GiveUpChase(runtime);
                 return false;
@@ -236,7 +238,9 @@ namespace GameServer.Networking
             runtime.TargetPlayerId = null;
             runtime.AttackWindupRemaining = 0f;
             runtime.ClearPath();
-            runtime.AiState = MonsterAiState.Returning;
+
+            // 웨이브 몬스터는 제자리로 돌아가지 않고 바로 다음 대상을 찾는다.
+            runtime.AiState = runtime.IsEncounter ? MonsterAiState.Idle : MonsterAiState.Returning;
         }
 
         private static void FaceTarget(MonsterInfo info, PlayerInfo target)

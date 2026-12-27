@@ -1,0 +1,34 @@
+{
+    "encounters": [
+        {
+            "encounterId": "Dungeon_Room5",
+            "area": { "centerX": -5.0, "centerZ": 0.0, "sizeX": 8.0, "sizeZ": 16.0 },
+            "floorY": -1.92,
+            "triggerInset": 1.0,
+            "warningSeconds": 1.5,
+            "spawnTelegraphSeconds": 1.5,
+            "timeoutSeconds": 180.0,
+            "cooldownSeconds": 120.0,
+            "failedCooldownSeconds": 10.0,
+            "waveClearHealPercent": 20,
+            "waves": [
+                { "spawns": [
+                    { "monsterType": "RatAssassin", "x": -7.0, "z": 5.0 },
+                    { "monsterType": "RatAssassin", "x": -3.0, "z": 5.0 },
+                    { "monsterType": "RatAssassin", "x": -3.0, "z": 2.0 }
+                ] },
+                { "spawns": [
+                    { "monsterType": "RatAssassin", "x": -7.0, "z": -3.0 },
+                    { "monsterType": "RatAssassin", "x": -3.0, "z": 6.0 },
+                    { "monsterType": "Specter", "x": -7.0, "z": 5.0 }
+                ] },
+                { "spawns": [
+                    { "monsterType": "RatAssassin", "x": -7.0, "z": -4.0 },
+                    { "monsterType": "RatAssassin", "x": -3.0, "z": 2.0 },
+                    { "monsterType": "Specter", "x": -7.0, "z": 6.0 },
+                    { "monsterType": "Specter", "x": -2.5, "z": 6.0 }
+                ] }
+            ]
+        }
+    ]
+}

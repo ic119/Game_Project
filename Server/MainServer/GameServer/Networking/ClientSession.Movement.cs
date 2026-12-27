@@ -82,6 +82,13 @@ namespace GameServer.Networking
                 return;
             }
 
+            // 방 봉쇄 전투 중에는 방 안에서 밖으로 나갈 수 없다(클라이언트 장벽과 같은 규칙).
+            if (room.BlocksLeaving(info.X, info.Z, request.X, request.Z))
+            {
+                SendPositionCorrection(info, now);
+                return;
+            }
+
             // 위치만 갱신한다. 다른 접속자에게는 방 틱이 다음 스냅샷(S2CWorldSnapshot)에 모아서 보낸다.
             _moveBudget -= horizontalDistance;
             room.UpdatePosition(request.PlayerId, request.X, request.Y, request.Z, request.RotationY);

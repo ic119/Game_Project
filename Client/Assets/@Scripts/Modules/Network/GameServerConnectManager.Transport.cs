@@ -149,6 +149,7 @@ namespace Incheol.Modules
                     pendingActions.Enqueue(() =>
                     {
                         hasEntered = true;
+                        encounterStates.Clear();
                         OnEntered?.Invoke(ack.Self);
                     });
                     foreach (GamePlayerInfo player in ack.ExistingPlayers)
@@ -174,7 +175,11 @@ namespace Incheol.Modules
                 // 않고 한 번에 넘긴다 - 받은 쪽(GameSceneManager)이 이전 맵 정리와 새 맵 생성을 마친 뒤 DispatchMapChangeEntities로 적용한다.
                 case GameOpCode.Game_MapChangeAck:
                     var mapChangeAck = GameEnterAckPacket.Decode(body);
-                    pendingActions.Enqueue(() => OnMapChangeAcked?.Invoke(mapChangeAck));
+                    pendingActions.Enqueue(() =>
+                    {
+                        encounterStates.Clear();
+                        OnMapChangeAcked?.Invoke(mapChangeAck);
+                    });
                     break;
 
                 case GameOpCode.Game_MapChangeRejected:
@@ -296,6 +301,15 @@ namespace Incheol.Modules
                 case GameOpCode.Game_BossSkillEndBroadcast:
                     var bossSkillEnd = GameBossSkillEndBroadcastPacket.Decode(body);
                     pendingActions.Enqueue(() => OnBossSkillEnd?.Invoke(bossSkillEnd));
+                    break;
+
+                case GameOpCode.Game_EncounterStateNotify:
+                    var encounterState = GameEncounterStatePacket.Decode(body);
+                    pendingActions.Enqueue(() =>
+                    {
+                        encounterStates[encounterState.EncounterId] = encounterState;
+                        OnEncounterState?.Invoke(encounterState);
+                    });
                     break;
 
                 case GameOpCode.Game_ExpGainBroadcast:

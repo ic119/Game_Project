@@ -147,4 +147,27 @@ public class DungeonDataTests
             }
         }
     }
+
+    // 봉쇄 전투의 웨이브 몬스터가 소환 위치에 서서 방 안에서 움직일 수 있어야 한다.
+    [Fact]
+    public void EveryEncounterSpawn_CanStandAndRoamInsideItsRoom()
+    {
+        var (_, rawGrid, definitions) = Load();
+        float minCells = MinReachableAreaSquareMeters / (rawGrid.CellSize * rawGrid.CellSize);
+        var encounters = EncounterCatalog.Parse(File.ReadAllText(RealData("Dungeon.encounters.json")));
+
+        Assert.NotEmpty(encounters);
+        foreach (EncounterDefinition encounter in encounters)
+        {
+            var point = new MonsterSpawnPointDefinition { Area = encounter.Area };
+            foreach (EncounterSpawn spawn in encounter.Waves.SelectMany(w => w.Spawns))
+            {
+                NavGrid grid = rawGrid.Dilate(definitions[spawn.MonsterType].AgentRadius);
+                Assert.True(grid.TrySnapToWalkable(spawn.X, spawn.Z, SpawnSnapRing, out float x, out float z),
+                    $"({spawn.X}, {spawn.Z})에 {spawn.MonsterType}이 서 있을 칸이 없습니다.");
+                Assert.True(CountReachableCells(grid, point, x, z) >= minCells,
+                    $"({spawn.X}, {spawn.Z})의 {spawn.MonsterType}이 좁은 곳에 갇힙니다.");
+            }
+        }
+    }
 }

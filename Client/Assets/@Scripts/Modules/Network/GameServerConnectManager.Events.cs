@@ -106,6 +106,18 @@ namespace Incheol.Modules
         /// false면 취소(보스 사망 등 - 표시만 걷는다).
         /// </summary>
         public event Action<GameBossSkillEndBroadcastPacket> OnBossSkillEnd;
+
+        /// <summary>
+        /// 방 봉쇄 전투의 상태가 바뀌었을 때(Game_EncounterStateNotify).
+        /// </summary>
+        public event Action<GameEncounterStatePacket> OnEncounterState;
+
+        // 전투별 마지막 상태. 입장/맵 이동 직후의 알림은 맵 프리팹이 만들어지기 전에 올 수 있어 남겨 두고,
+        // RoomEncounterView가 켜질 때 읽는다. 새 방의 승인(EnterAck/MapChangeAck)을 처리할 때 비운다.
+        private readonly System.Collections.Generic.Dictionary<string, GameEncounterStatePacket> encounterStates = new();
+
+        public bool TryGetEncounterState(string encounterId, out GameEncounterStatePacket state) =>
+            encounterStates.TryGetValue(encounterId, out state);
         public event Action<GameExpGainBroadcastPacket> OnExpGained;
         public event Action<GameLootBroadcastPacket> OnLootReceived;
         public event Action<GamePlayerHpBroadcastPacket> OnPlayerHpChanged;

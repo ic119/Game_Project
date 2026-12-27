@@ -527,54 +527,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
   lootTableKey: 1
   interactRadius: 1.5
---- !u!1 &1911161016181098525
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 4677758030533658440}
-  - component: {fileID: 5698046066568415029}
-  m_Layer: 0
-  m_Name: DungeonGateSpawnPlan
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &4677758030533658440
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1911161016181098525}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 3895867257041404214}
-  - {fileID: 2446737170548245934}
-  m_Father: {fileID: 6007807673566773243}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5698046066568415029
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1911161016181098525}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c517ed091dac9884da84e5daed0493dd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Incheol.Controller.Interaction.DungeonGateSpawnPlan
-  targetMapKey: 25
-  targetMapEntryPointName: RespawnPoint
 --- !u!1 &1981432921661610073
 GameObject:
   m_ObjectHideFlags: 0
@@ -2667,6 +2619,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
   lootTableKey: 2
   interactRadius: 1.5
+--- !u!1 &5345369917044624883
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2746160092338511127}
+  m_Layer: 0
+  m_Name: DungeonExitPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2746160092338511127
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5345369917044624883}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
+  m_LocalPosition: {x: 5.41, y: 12.45, z: 195.16}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6007807673566773243}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5424146309636103440
 GameObject:
   m_ObjectHideFlags: 0
@@ -2941,6 +2924,98 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
   lootTableKey: 2
   interactRadius: 1.5
+--- !u!1 &6102914738508971012
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1341838064040221298}
+  - component: {fileID: 8798331433879192073}
+  - component: {fileID: 4586311281427394755}
+  m_Layer: 0
+  m_Name: DungeonEntrance
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1341838064040221298
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6102914738508971012}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5635276385720225467}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &8798331433879192073
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6102914738508971012}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 7.96, y: 5.8, z: 7.78}
+  m_Center: {x: 0, y: 3.49, z: 0}
+--- !u!114 &4586311281427394755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6102914738508971012}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e755a04608ef80240a9e4c2b90ec2ece, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.MapPortalController
+  teleportType: 2
+  targetMapKey: 25
+  targetMapEntryPointName: RespawnPoint
+  targetDestination: {fileID: 0}
+  targetCoordinate: {x: 0, y: 0, z: 0}
+  teleportDelay: 0.5
+  cooldownTime: 2
+  isOpen: 1
+  closedMessage: "\uC544\uC9C1 \uAC08 \uC218 \uC5C6\uB294 \uC9C0\uC5ED\uC785\uB2C8\uB2E4."
+  requireInteractionKey: 1
+  interactionKey: 102
+  interactionLabel: "\uC785\uC7A5"
+  portalLight: {fileID: 0}
+  lightPulseSpeed: 2
+  minLightIntensity: 1.2
+  maxLightIntensity: 2.8
+  rotatingRings: []
+  ringRotationSpeeds: []
+  enterBurstEffect: {fileID: 0}
+  teleportSound: {fileID: 0}
+  onTeleportStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  onTeleportCompleted:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &6176513174452935880
 GameObject:
   m_ObjectHideFlags: 0
@@ -3171,50 +3246,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
   lootTableKey: 2
   interactRadius: 1.5
---- !u!1 &6381306605304114339
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2446737170548245934}
-  - component: {fileID: 3581501289126009771}
-  m_Layer: 0
-  m_Name: DungeonGateSpawnPointMarker002
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2446737170548245934
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6381306605304114339}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.56669897, z: -0, w: 0.8239249}
-  m_LocalPosition: {x: 2.04, y: 0.057, z: -13.75}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4677758030533658440}
-  m_LocalEulerAnglesHint: {x: 0, y: 69.041, z: 0}
---- !u!114 &3581501289126009771
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6381306605304114339}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4da4cf22ca1adc46901578014f1fa9c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Incheol.Controller.Interaction.DungeonGateSpawnPointMarker
 --- !u!1 &6388103183666405671
 GameObject:
   m_ObjectHideFlags: 0
@@ -3972,7 +4003,7 @@ Transform:
   - {fileID: 3789865107728436212}
   - {fileID: 3216022477461974152}
   - {fileID: 9106437629382833732}
-  - {fileID: 4677758030533658440}
+  - {fileID: 2746160092338511127}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6711899661056076775
@@ -3990,6 +4021,7 @@ MonoBehaviour:
   followOffset: {x: -3.5355341, y: 3.9, z: -3.5355337}
   allowRotation: 1
   avoidObstacles: 1
+  quarterPitchOverride: 0
 --- !u!1 &8321592608561040926
 GameObject:
   m_ObjectHideFlags: 0
@@ -4471,50 +4503,6 @@ MonoBehaviour:
   confineToArea: 0
   areaCenter: {x: 0, y: 0}
   areaSize: {x: 8, y: 8}
---- !u!1 &9188156362288493704
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3895867257041404214}
-  - component: {fileID: 7755792192458466254}
-  m_Layer: 0
-  m_Name: DungeonGateSpawnPointMarker001
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3895867257041404214
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9188156362288493704}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.71676564, z: -0, w: 0.69731414}
-  m_LocalPosition: {x: -81.43, y: 5.1, z: 35.28}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 4677758030533658440}
-  m_LocalEulerAnglesHint: {x: 0, y: -91.576, z: 0}
---- !u!114 &7755792192458466254
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9188156362288493704}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4da4cf22ca1adc46901578014f1fa9c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Incheol.Controller.Interaction.DungeonGateSpawnPointMarker
 --- !u!1001 &1210368826465094888
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5675,6 +5663,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3548496628596836364, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2166048951647440733}
+    - targetCorrespondingSourceObject: {fileID: 3782243243492416200, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1341838064040221298}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
 --- !u!23 &1086685052333680887 stripped
@@ -5715,6 +5706,11 @@ Transform:
 --- !u!23 &5497134682667997728 stripped
 MeshRenderer:
   m_CorrespondingSourceObject: {fileID: 3891113285090217555, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
+  m_PrefabInstance: {fileID: 8811781081083466867}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5635276385720225467 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3782243243492416200, guid: 9651ec2baa84b9c4a8b768d5204b5115, type: 3}
   m_PrefabInstance: {fileID: 8811781081083466867}
   m_PrefabAsset: {fileID: 0}
 --- !u!4 &6493635530866410563 stripped

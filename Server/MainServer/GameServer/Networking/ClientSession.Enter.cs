@@ -172,6 +172,7 @@ namespace GameServer.Networking
         {
             room.SendChestState(this);
             room.SendGateState(this);
+            room.SendEncounterState(this);
         }
 
         // 입장하는 캐릭터에 이전 상태(끊기기 전, 또는 밀어낸 세션의 현재 상태)를 이어받게 한다. info는 가득 찬 체력과

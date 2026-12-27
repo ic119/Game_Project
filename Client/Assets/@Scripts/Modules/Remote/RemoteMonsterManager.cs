@@ -175,7 +175,12 @@ namespace Incheol.Modules
                 Transform spawnParent = FindSpawnPointTransform(info.PointId);
                 if (spawnParent == null)
                 {
-                    DebugLogManager.GenerateErrorMessage<RemoteMonsterManager>($"PointId '{info.PointId}'에 해당하는 스폰 포인트 오브젝트를 GameScene에서 찾을 수 없어 기본 위치에 생성합니다.");
+                    // 방 봉쇄 전투의 웨이브 몬스터는 마커가 없어 PointId가 비어 온다 - 오류가 아니다.
+                    if (!string.IsNullOrEmpty(info.PointId))
+                    {
+                        DebugLogManager.GenerateErrorMessage<RemoteMonsterManager>($"PointId '{info.PointId}'에 해당하는 스폰 포인트 오브젝트를 GameScene에서 찾을 수 없어 기본 위치에 생성합니다.");
+                    }
+
                     spawnParent = transform;
                 }
 
@@ -226,6 +231,11 @@ namespace Incheol.Modules
         /// <summary>
         /// monsterId에 해당하는 원격 몬스터를 조회한다. PlayerAttackController가 공격 대상 판정 및
         /// 자신의 공격이 명중한 대상 위치에 임팩트 이펙트를 재생할 때 사용한다.
+        /// </summary>
+        public IReadOnlyCollection<RemoteMonsterController> Monsters => remoteMonsters.Values;
+
+        /// <summary>
+        /// monsterId에 해당하는 원격 몬스터를 조회한다.
         /// </summary>
         public bool TryGetRemoteMonster(long monsterId, out RemoteMonsterController controller)
         {

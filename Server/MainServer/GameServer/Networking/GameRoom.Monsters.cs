@@ -102,7 +102,7 @@ namespace GameServer.Networking
             ForgetMonsterInAllViews(monsterId);
 
             // 리스폰은 이 공격 요청 처리와 독립적인 타이머이므로 기다리지 않고 흘려보낸다(fire-and-forget). 하수인은 리스폰하지 않는다.
-            if (!runtime.IsSummon)
+            if (!runtime.IsSummon && !runtime.IsEncounter)
             {
                 _ = RespawnAfterDelayAsync(runtime.Point);
             }
@@ -242,6 +242,9 @@ namespace GameServer.Networking
             // 소환한 보스가 죽으면 함께 사라진다.
             public long? OwnerMonsterId { get; init; }
             public bool IsSummon => OwnerMonsterId.HasValue;
+
+            // 방 봉쇄 전투의 웨이브 몬스터. 리스폰/리쉬가 없고 방 전체를 감지한다(GameRoom.Encounters.cs).
+            public bool IsEncounter { get; init; }
 
             // 보스 전용: 지금 시전 중인 스킬(없으면 null), 스킬별 남은 재사용 대기 시간(초), 다음 스킬을 고르기까지 남은 시간(초).
             // 일반 몬스터는 쓰지 않는다. GameRoom.BossSkills.cs 참고.
