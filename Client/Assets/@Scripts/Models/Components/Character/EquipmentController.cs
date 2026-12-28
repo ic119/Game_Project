@@ -28,6 +28,15 @@ public class EquipmentController : MonoBehaviour
     [Tooltip("갑옷을 해제했을 때 다시 보여줄 기본 몸 메시 이름(bodyEquipment 자식). 비우면 해제 시 몸이 사라진다.")]
     [SerializeField] private string defaultBodyVisualName = "Body01";
 
+    [Tooltip("전신 투구를 쓰면 끄고, 벗으면 다시 켜는 기본 머리 메시 이름(headEquipment 자식). 비우면 머리를 건드리지 않는다.")]
+    [SerializeField] private string defaultHeadVisualName = "Head01_Male";
+
+    [Tooltip("전신 투구를 쓰면 머리와 함께 끄는 눈썹 메시 이름(headEquipment 자식). 눈/입은 CharacterCustomModel이 끈다.")]
+    [SerializeField] private string defaultEyebrowVisualName = "Eyebrow01";
+
+    [Tooltip("머리를 통째로 덮는 투구의 메시 이름 접두사. 모자(Hat)는 얼굴이 없어 머리를 끄면 눈/입만 뜨므로 넣지 않는다.")]
+    [SerializeField] private string[] fullCoverHelmetPrefixes = { "HeadArmor" };
+
     /// <summary>
     /// 슬롯별로 탐색할 컨테이너 우선순위. Weapon은 한손/두손/완드/창(오른팔)과 활(왼팔)을 모두 포함하므로
     /// 오른팔을 먼저 찾고 없으면 왼팔에서 찾는다. Accessory는 아직 대응하는 컨테이너가 없다 - 알려진 한계.
@@ -156,7 +165,7 @@ public class EquipmentController : MonoBehaviour
             }
 
             activeVisualBySlot[slot] = target;
-            SetHelmetHidesHair(slot, true);
+            SetHelmetCover(slot, true);
             return true;
         }
 
@@ -165,15 +174,20 @@ public class EquipmentController : MonoBehaviour
     }
 
     /// <summary>
-    /// 투구를 쓰면 헤어가 투구를 뚫고 나오므로 헤어를 숨기고, 벗으면 CharacterCustomModel이 기억하고 있는
-    /// 선택 헤어를 다시 보여준다. 헤어 켜짐 상태는 CharacterCustomModel이 소유하므로 여기서 직접 SetActive하지 않는다.
+    /// 투구를 쓰면 헤어를 숨기고(투구를 뚫고 나온다), 전신 투구면 기본 머리와 눈/입/눈썹도 끈다. 벗거나 모자로 바꾸면 다시 켜고,
+    /// 벗으면 CharacterCustomModel이 기억하고 있는 선택 헤어를 다시 보여준다. 헤어 켜짐 상태는 CharacterCustomModel이 소유하므로 여기서 직접 SetActive하지 않는다.
     /// </summary>
-    private void SetHelmetHidesHair(EquipmentSlotType slot, bool hidden)
+    private void SetHelmetCover(EquipmentSlotType slot, bool hidden)
     {
         if (slot != EquipmentSlotType.Helmet)
         {
             return;
         }
+
+        bool coversHead = hidden && activeVisualBySlot.TryGetValue(slot, out GameObject helmet)
+            && StartsWithAny(helmet.name, fullCoverHelmetPrefixes);
+        SetHeadPartActive(defaultHeadVisualName, !coversHead);
+        SetHeadPartActive(defaultEyebrowVisualName, !coversHead);
 
         if (customModel == null)
         {
@@ -181,6 +195,21 @@ public class EquipmentController : MonoBehaviour
         }
 
         customModel?.SetHairHidden(hidden);
+        customModel?.SetFaceHidden(coversHead);
+    }
+
+    private void SetHeadPartActive(string visualName, bool active)
+    {
+        if (headEquipment == null || string.IsNullOrEmpty(visualName))
+        {
+            return;
+        }
+
+        Transform part = headEquipment.transform.Find(visualName);
+        if (part != null)
+        {
+            part.gameObject.SetActive(active);
+        }
     }
 
     /// <summary>
@@ -204,7 +233,7 @@ public class EquipmentController : MonoBehaviour
         }
 
         activeVisualBySlot.Remove(slot);
-        SetHelmetHidesHair(slot, false);
+        SetHelmetCover(slot, false);
 
         // 갑옷은 다른 슬롯과 달리 "빈 상태"가 없다 - 그냥 끄면 몸통이 아예 안 보이므로 기본 몸 메시로 되돌린다.
         if (slot == EquipmentSlotType.Armor && !string.IsNullOrEmpty(defaultBodyVisualName)

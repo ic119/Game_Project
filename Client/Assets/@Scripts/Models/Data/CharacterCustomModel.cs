@@ -27,6 +27,11 @@ public class CharacterCustomModel : MonoBehaviour
     /// 켜짐 상태를 이 클래스가 계속 소유하므로 Awake/ApplyCustomization/SetHair가 나중에 호출돼도 숨김이 풀리지 않는다.
     /// </summary>
     public bool IsHairHidden { get; private set; }
+
+    /// <summary>
+    /// true면 선택된 눈/입을 화면에 켜지 않는다(전신 투구를 쓰면 EquipmentController가 설정한다). 헤어와 같이 선택 인덱스는 기억한다.
+    /// </summary>
+    public bool IsFaceHidden { get; private set; }
     #endregion
 
     #region LifeCycle
@@ -74,6 +79,21 @@ public class CharacterCustomModel : MonoBehaviour
         SetHair(CurrentHairIndex);
     }
 
+    /// <summary>
+    /// 눈/입 숨김 상태를 바꾸고 현재 선택을 즉시 다시 반영한다.
+    /// </summary>
+    public void SetFaceHidden(bool hidden)
+    {
+        if (IsFaceHidden == hidden)
+        {
+            return;
+        }
+
+        IsFaceHidden = hidden;
+        SetEye(CurrentEyeIndex);
+        SetMouth(CurrentMouthIndex);
+    }
+
     public void SetEye(int index)
     {
         if (eyeCustomList == null || eyeCustomList.Count == 0) return;
@@ -85,7 +105,7 @@ public class CharacterCustomModel : MonoBehaviour
         {
             if (eyeCustomList[i] != null)
             {
-                eyeCustomList[i].SetActive(i == index);
+                eyeCustomList[i].SetActive(!IsFaceHidden && i == index);
             }
         }
     }
@@ -101,7 +121,7 @@ public class CharacterCustomModel : MonoBehaviour
         {
             if (mouthCustomList[i] != null)
             {
-                mouthCustomList[i].SetActive(i == index);
+                mouthCustomList[i].SetActive(!IsFaceHidden && i == index);
             }
         }
     }
