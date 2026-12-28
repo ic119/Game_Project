@@ -10,6 +10,7 @@ namespace Incheol.Modules.Networking
         public int Damage;
         public int RemainingHp;
         public long Timestamp;
+        public byte MasteryGrade;   // 나이트 슬래시 타격의 마스터리 등급(1~3), 0이면 원래 색.
 
         public static GameMonsterDamageBroadcastPacket Decode(byte[] body) => GameBinaryPacket.Read(body, reader => new GameMonsterDamageBroadcastPacket
         {
@@ -17,7 +18,8 @@ namespace Incheol.Modules.Networking
             AttackerId = reader.ReadInt64(),
             Damage = reader.ReadInt32(),
             RemainingHp = reader.ReadInt32(),
-            Timestamp = reader.ReadInt64()
+            Timestamp = reader.ReadInt64(),
+            MasteryGrade = reader.ReadByte()
         });
     }
 }

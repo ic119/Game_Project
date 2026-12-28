@@ -158,7 +158,8 @@ namespace GameServer.Networking
             // 무기를 들고 있으면 빌드 루트(나이트 슬래시/아케인 볼트)가 기본 공격을 대체한다 - 루트 배율과 등급/패시브를 적용한 공격력이다.
             int attackPower = room.CalculateBasicAttackPower(playerId, attacker);
             int casterLevel = attacker.Level;
-            MonsterAttackResult result = room.ApplyMonsterAttack(request.MonsterId, playerId, attackPower, request.Timestamp);
+            MonsterAttackResult result = room.ApplyMonsterAttack(request.MonsterId, playerId, attackPower, request.Timestamp,
+                masteryGrade: room.GetSlashMasteryGrade(playerId, attacker));
             ProcessMonsterAttackResult(request.MonsterId, playerId, attacker, result);
 
             // 무기를 든 기본 공격은 루트 노드의 시전 한 번이다 - 맞히면 루트의 숙련을 적립한다(단타라 이 타격이 마지막 타격이다).

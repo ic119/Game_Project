@@ -230,6 +230,24 @@ namespace GameServer.Networking
             return weapon != WeaponKind.None && SkillCatalog.TryGetRoot(build, out root);
         }
 
+        // 나이트 슬래시의 타격 이펙트 색을 정하는 값. 든 무기에 맞는 마스터리 패시브의 등급(1~3)이며, 배우지 않았거나
+        // 나이트 슬래시를 쓰지 않는 무기(완드/맨손)면 0이다.
+        public byte GetSlashMasteryGrade(long playerId, PlayerInfo attacker)
+        {
+            string? passiveId = ItemCatalog.GetWeaponKind(attacker.WeaponItemId) switch
+            {
+                WeaponKind.OneHanded => "passive_blade_mastery",
+                WeaponKind.TwoHanded => "passive_titan_might",
+                WeaponKind.Spear => "passive_dragonlance_mastery",
+                _ => null
+            };
+
+            return passiveId != null && _skillBooks.TryGetValue(playerId, out PlayerSkillBook? book)
+                && book.TryGetProgress(passiveId, out SkillProgress progress)
+                ? (byte)progress.Grade
+                : (byte)0;
+        }
+
         // 패시브 능력치 보정(최대 체력/방어력/최대 마나/마나 회복)이 바뀌었으면 PlayerInfo에 반영하고, 바뀐 최대 체력은 주변에(Game_PlayerHpBroadcast),
         // 최대 마나는 본인에게 알린다. 패시브의 등급/레벨이 오르거나 새로 배울 때 부른다. 바뀐 게 없으면 아무것도 하지 않는다.
         public void RefreshPassiveStats(long playerId, PlayerSkillBook book)

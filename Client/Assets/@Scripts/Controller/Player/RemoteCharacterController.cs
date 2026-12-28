@@ -144,14 +144,14 @@ namespace Incheol.Controller
         /// PlayerCharacterModel.CurrentWeaponType을 쓴다. 완드는 투사체가 도착하는 순간 ProjectileVfxManager가 따로 재생하므로 여기서는 건너뛴다.
         /// 로컬(PlayerAttackController.HandleMonsterDamaged)과 같은 위치/높이/크기다.
         /// </summary>
-        public void PlayHitImpactEffect(Vector3 targetPosition, Quaternion targetRotation)
+        public void PlayHitImpactEffect(Vector3 targetPosition, Quaternion targetRotation, int masteryGrade = 0)
         {
             if (playerCharacterModel == null || playerCharacterModel.CurrentWeaponType == WeaponType.Wand)
             {
                 return;
             }
 
-            WeaponVfxManager.Instance?.PlayImpactEffect(playerCharacterModel.CurrentWeaponType, targetPosition + Vector3.up * attackEffectHeight, targetRotation, attackEffectScale);
+            WeaponVfxManager.Instance?.PlayImpactEffect(playerCharacterModel.CurrentWeaponType, targetPosition + Vector3.up * attackEffectHeight, targetRotation, attackEffectScale, masteryGrade);
         }
 
         /// <summary>

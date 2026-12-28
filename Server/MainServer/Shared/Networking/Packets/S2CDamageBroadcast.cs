@@ -11,6 +11,9 @@ namespace Shared.Networking.Packets
         public int RemainingHp { get; set; }
         public long Timestamp { get; set; }
 
+        // 나이트 슬래시(물리 기본 공격) 타격일 때의 무기 마스터리 패시브 등급(1 초급, 2 중급, 3 고급). 0이면 해당 없음 - 이펙트 색에만 쓴다.
+        public byte MasteryGrade { get; set; }
+
         public byte[] Encode() => BinaryPacket.Write(writer =>
         {
             writer.Write(AttackerId);
@@ -18,6 +21,7 @@ namespace Shared.Networking.Packets
             writer.Write(Damage);
             writer.Write(RemainingHp);
             writer.Write(Timestamp);
+            writer.Write(MasteryGrade);
         });
 
         public static S2CDamageBroadcast Decode(byte[] body) => BinaryPacket.Read(body, reader => new S2CDamageBroadcast
@@ -26,7 +30,8 @@ namespace Shared.Networking.Packets
             TargetId = reader.ReadInt64(),
             Damage = reader.ReadInt32(),
             RemainingHp = reader.ReadInt32(),
-            Timestamp = reader.ReadInt64()
+            Timestamp = reader.ReadInt64(),
+            MasteryGrade = reader.ReadByte()
         });
     }
 }

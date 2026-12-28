@@ -306,7 +306,7 @@ namespace Incheol.Modules
                 Transform target = ProjectileVfxManager.ResolveTarget(AttackTargetKind.Player, packet.TargetId);
                 if (target != null)
                 {
-                    attacker.PlayHitImpactEffect(target.position, target.rotation);
+                    attacker.PlayHitImpactEffect(target.position, target.rotation, packet.MasteryGrade);
                 }
             }
         }
@@ -325,7 +325,7 @@ namespace Incheol.Modules
 
             if (RemoteMonsterManager.Instance != null && RemoteMonsterManager.Instance.TryGetRemoteMonster(packet.MonsterId, out RemoteMonsterController monster))
             {
-                attacker.PlayHitImpactEffect(monster.transform.position, monster.transform.rotation);
+                attacker.PlayHitImpactEffect(monster.transform.position, monster.transform.rotation, packet.MasteryGrade);
             }
         }
 

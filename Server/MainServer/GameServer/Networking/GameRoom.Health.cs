@@ -76,7 +76,8 @@ namespace GameServer.Networking
                 TargetId = targetId,
                 Damage = finalDamage,
                 RemainingHp = remainingHp,
-                Timestamp = timestamp
+                Timestamp = timestamp,
+                MasteryGrade = GetSlashMasteryGrade(attackerId, attackerEntry.Info)
             };
             SendToViewersOfPlayer(targetId, OpCode.Game_DamageBroadcast, broadcast.Encode(), alsoToPlayerId: attackerId);
 

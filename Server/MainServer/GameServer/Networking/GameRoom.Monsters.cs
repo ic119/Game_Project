@@ -18,7 +18,7 @@ namespace GameServer.Networking
         // 몬스터의 Defense/HP를 아는 유일한 주체가 GameRoom(서버)이기 때문에, 서버가 최종 결과(RemainingHp)를
         // 직접 만들어 중계한다(플레이어 간 전투도 ApplyPlayerAttack에서 같은 방식으로 처리한다).
         // hitsInCast는 다단 히트 스킬의 한 시전 총 타수다. 방어력을 타수로 나눠 차감한다(CombatStatCalculator.ApplyDefenseSplitAcrossHits).
-        public MonsterAttackResult ApplyMonsterAttack(long monsterId, long attackerId, int attackerAttackPower, long timestamp, int hitsInCast = 1)
+        public MonsterAttackResult ApplyMonsterAttack(long monsterId, long attackerId, int attackerAttackPower, long timestamp, int hitsInCast = 1, byte masteryGrade = 0)
         {
             if (!_monsters.TryGetValue(monsterId, out var runtime))
             {
@@ -61,7 +61,8 @@ namespace GameServer.Networking
                 AttackerId = attackerId,
                 Damage = damage,
                 RemainingHp = remainingHp,
-                Timestamp = timestamp
+                Timestamp = timestamp,
+                MasteryGrade = masteryGrade
             };
             SendToViewersOfMonster(monsterId, OpCode.Game_MonsterDamageBroadcast, damageBroadcast.Encode(), alsoToPlayerId: attackerId);
 

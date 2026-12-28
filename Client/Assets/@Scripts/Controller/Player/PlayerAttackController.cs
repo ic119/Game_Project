@@ -557,7 +557,7 @@ namespace Incheol.Controller
             // 완드의 명중 이펙트는 투사체가 대상에 도착하는 순간 ProjectileVfxManager가 재생한다(서버 판정이 더 일찍 와도 여기서 미리 터뜨리지 않는다).
             if (!IsWand)
             {
-                WeaponVfxManager.Instance?.PlayImpactEffect(playerCharacterModel.CurrentWeaponType, ApplyEffectHeight(target.transform.position), target.transform.rotation, effectScale);
+                WeaponVfxManager.Instance?.PlayImpactEffect(playerCharacterModel.CurrentWeaponType, ApplyEffectHeight(target.transform.position), target.transform.rotation, effectScale, packet.MasteryGrade);
             }
 
             hitStop.Begin(hitStopSeconds);
@@ -595,7 +595,7 @@ namespace Incheol.Controller
             // 완드의 명중 이펙트는 투사체가 도착하는 순간 ProjectileVfxManager가 재생한다(HandleDamageReceived와 같은 이유).
             if (!IsWand)
             {
-                WeaponVfxManager.Instance?.PlayImpactEffect(playerCharacterModel.CurrentWeaponType, ApplyEffectHeight(target.transform.position), target.transform.rotation, effectScale);
+                WeaponVfxManager.Instance?.PlayImpactEffect(playerCharacterModel.CurrentWeaponType, ApplyEffectHeight(target.transform.position), target.transform.rotation, effectScale, packet.MasteryGrade);
             }
 
             hitStop.Begin(hitStopSeconds);
