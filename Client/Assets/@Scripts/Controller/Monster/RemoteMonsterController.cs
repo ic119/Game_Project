@@ -48,6 +48,7 @@ namespace Incheol.Controller
         // 경고가 나지 않게 확인하는 용도다.
         private readonly HashSet<int> animatorParameterHashes = new();
         private readonly RemoteLocomotion locomotion = new();
+        private Collider[] bodyColliders;
 
         /// <summary>
         /// 이 인스턴스가 나타내는 서버측 몬스터 id. RemoteMonsterManager가 스폰 직후 Initialize로 채운다.
@@ -81,6 +82,7 @@ namespace Incheol.Controller
         {
             interpolation.Reset(transform.position, transform.eulerAngles.y);
             animator = GetComponent<Animator>();
+            bodyColliders = GetComponentsInChildren<Collider>();
 
             if (animator != null && animator.runtimeAnimatorController != null)
             {
@@ -105,6 +107,24 @@ namespace Incheol.Controller
             interpolation.Sample(ServerClock.NowMs - SnapshotInterpolationBuffer.InterpolationDelayMs, out Vector3 position, out float rotationY);
             position = SnapToGround(position);
             locomotion.Apply(transform, animator, position, rotationY, moveSpeedThreshold, idleDelay);
+        }
+
+        /// <summary>
+        /// point에서 이 몬스터의 몸통(충돌체 경계)까지의 거리 제곱. 몸집이 큰 몬스터가 중심점 거리 때문에 사거리에서 빠지지 않게 한다.
+        /// 켜진 충돌체가 없으면 중심 위치까지의 거리다.
+        /// </summary>
+        public float SqrDistanceFrom(Vector3 point)
+        {
+            float best = float.MaxValue;
+            foreach (Collider bodyCollider in bodyColliders)
+            {
+                if (bodyCollider != null && bodyCollider.enabled)
+                {
+                    best = Mathf.Min(best, (bodyCollider.bounds.ClosestPoint(point) - point).sqrMagnitude);
+                }
+            }
+
+            return best < float.MaxValue ? best : (transform.position - point).sqrMagnitude;
         }
 
         /// <summary>

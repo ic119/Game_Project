@@ -28,6 +28,8 @@ namespace Incheol.Controller
         [SerializeField] private bool aimAssist = true;
         [Tooltip("이 반경(m) 안의 가장 가까운 몬스터를 보조 대상으로 삼는다. 공격 판정(attackRange+attackRadius)에 닿는 거리보다 크면 돌기만 하고 못 맞힌다.")]
         [SerializeField, Min(0f)] private float aimAssistRange = 2.8f;
+        [Tooltip("한 번 노린 몬스터는 죽거나 이 거리(m)보다 멀어질 때까지 계속 바라본다. 0이면 고정하지 않고 공격 동작 동안만 그쪽을 향한다. 완드 사거리(wandRange)보다 커야 한다.")]
+        [SerializeField, Min(0f)] private float lockReleaseRange = 6f;
 
         [Header("타격감")]
         [Tooltip("내 공격이 명중했을 때 공격 애니메이션을 이 시간(초)만큼 멈춰 타격감을 준다. 0이면 끈다.")]
@@ -69,6 +71,9 @@ namespace Incheol.Controller
         private AttackTargetFinder targetFinder;
         private AttackHitStop hitStop;
         private WeaponTrailPlayer weaponTrailPlayer;
+
+        // 지금 방향을 고정하고 있는 몬스터(없으면 null). 콤보가 끝나도 유지된다.
+        private RemoteMonsterController lockTarget;
 
         /// <summary>
         /// 공격 판정(RequestAttack)이 몬스터를 대상으로 찾을 때마다 발생한다. UI_GameSceneView가
@@ -146,10 +151,16 @@ namespace Incheol.Controller
 
             // 히트스톱 도중에 비활성화돼도 애니메이션이 멈춘 채 남지 않게 되돌린다.
             hitStop.End();
+
+            // 사망 등으로 조작이 꺼질 때 방향 고정도 푼다.
+            ReleaseLock();
         }
 
         private void Update()
         {
+            // 아래의 조기 return(스킬 시전 중 등)과 무관하게 매 프레임 확인한다.
+            UpdateLock();
+
             // 애니메이션 클립 길이(currentStageDuration, 무기 타입별로 다름)가 끝나는 즉시 Idle로 되돌린다.
             // 클립이 끝난 뒤에도 자세를 유지하면 캐릭터가 공격 자세로 멈춰있는 것처럼 보이므로 유예 없이 바로 리셋한다.
             if (comboStage > 0 && Time.time >= stageStartTime + currentStageDuration)
@@ -317,6 +328,43 @@ namespace Incheol.Controller
 
             // 방향 잠금은 이번 공격 동작이 끝날 때까지 - 그동안 이동 입력이 몸을 다시 돌려놓지 않는다.
             moveController.FaceDirection(target.transform.position - transform.position, currentStageDuration);
+            LockOn(target);
+        }
+
+        private void LockOn(RemoteMonsterController target)
+        {
+            if (lockReleaseRange <= 0f || moveController == null || target == null || target.IsDead)
+            {
+                return;
+            }
+
+            lockTarget = target;
+            moveController.SetFacingTarget(target.transform);
+        }
+
+        // 고정한 몬스터가 죽었거나, 사라졌거나(시야 이탈/맵 전환), 너무 멀어졌으면 푼다.
+        private void UpdateLock()
+        {
+            if (ReferenceEquals(lockTarget, null))
+            {
+                return;
+            }
+
+            if (lockTarget == null || lockTarget.IsDead
+                || (lockTarget.transform.position - transform.position).sqrMagnitude > lockReleaseRange * lockReleaseRange)
+            {
+                ReleaseLock();
+            }
+        }
+
+        private void ReleaseLock()
+        {
+            lockTarget = null;
+
+            if (moveController != null)
+            {
+                moveController.SetFacingTarget(null);
+            }
         }
 
         /// <summary>
@@ -351,6 +399,7 @@ namespace Incheol.Controller
             }
 
             moveController.FaceDirection(target.transform.position - transform.position, holdSeconds);
+            LockOn(target);
             return true;
         }
 
@@ -427,6 +476,7 @@ namespace Incheol.Controller
             {
                 case AttackTargetKind.Monster:
                     GameServerConnectManager.Instance?.SendMonsterAttack(target.Id);
+                    LockOn(target.Monster);
                     MonsterTargeted?.Invoke(target.Monster);
                     break;
 
@@ -533,6 +583,13 @@ namespace Incheol.Controller
             if (RemoteMonsterManager.Instance == null || !RemoteMonsterManager.Instance.TryGetRemoteMonster(packet.MonsterId, out RemoteMonsterController target))
             {
                 return;
+            }
+
+            // 스킬처럼 공격 요청을 거치지 않고 맞힌 경우에도 고정한다. 범위 공격으로 여럿을 맞혔을 때 대상이 흔들리지 않게,
+            // 이미 고정한 대상이 있으면 바꾸지 않는다.
+            if (lockTarget == null)
+            {
+                LockOn(target);
             }
 
             // 완드의 명중 이펙트는 투사체가 도착하는 순간 ProjectileVfxManager가 재생한다(HandleDamageReceived와 같은 이유).

@@ -1,0 +1,267 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03710b1fcb488ee4c990af39fc575683, type: 3}
+  m_Name: SkillIconDatabaseSO
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Models.SO.SkillIconDatabaseSO
+  entries:
+  - skillId: arcane_bolt
+    icon: {fileID: 21300000, guid: f32eea558bc86ab49b849464d33a21c1, type: 3}
+  - skillId: knight_slash
+    icon: {fileID: 21300000, guid: 0253d3cbb7e723545a550494557a20bf, type: 3}
+  - skillId: ohs_crescent_cut
+    icon: {fileID: 21300000, guid: 2cfe2811517c13d4b8014d546c7d23b6, type: 3}
+  - skillId: ohs_excalibur
+    icon: {fileID: 21300000, guid: d512dd9c5968b4942ad5710f75317f51, type: 3}
+  - skillId: ohs_leap_slam
+    icon: {fileID: 21300000, guid: 89b4cd313df7626449d453649c759dd5, type: 3}
+  - skillId: ohs_moonlight_wave
+    icon: {fileID: 21300000, guid: b10c41c130169764db03a91ee3842742, type: 3}
+  - skillId: ohs_petal_storm
+    icon: {fileID: 21300000, guid: 2844b35d480ee9149a3cbf63870f8abd, type: 3}
+  - skillId: ohs_pierce
+    icon: {fileID: 21300000, guid: 467268ffa7f9e044cbcb9405734ebdc1, type: 3}
+  - skillId: ohs_rose_tempest
+    icon: {fileID: 21300000, guid: be4bd438e75edaa49962bca4b67da35d, type: 3}
+  - skillId: ohs_shadow_ambush
+    icon: {fileID: 21300000, guid: f64fb57d148c70c478a4c6207ba410f4, type: 3}
+  - skillId: ohs_shock_breaker
+    icon: {fileID: 21300000, guid: ff04d3b8d0a695b45ae01f957bffe9b2, type: 3}
+  - skillId: ohs_sword_wave
+    icon: {fileID: 21300000, guid: 021f57324b3d89846ad18f4a069ccc9e, type: 3}
+  - skillId: ohs_trinity_flurry
+    icon: {fileID: 21300000, guid: 16e3334f861570946881b74f9e33b6d2, type: 3}
+  - skillId: ohs_triple_sting
+    icon: {fileID: 21300000, guid: 3381645bac871cf45896dd817f440a46, type: 3}
+  - skillId: ohs_twin_slash
+    icon: {fileID: 21300000, guid: 380a9cef3943e51439a6209c7d4f3340, type: 3}
+  - skillId: ohs_whirlwind
+    icon: {fileID: 21300000, guid: 922ba8ae53dbb6d469470330cd32f897, type: 3}
+  - skillId: passive_abyss_contract
+    icon: {fileID: 21300000, guid: 9ced9ccef207b604aa66ceead49141b3, type: 3}
+  - skillId: passive_arcane_well
+    icon: {fileID: 21300000, guid: de628ff40902aa74c90752c21f37edf7, type: 3}
+  - skillId: passive_battle_tempering
+    icon: {fileID: 21300000, guid: 5e3b64ae680f54d44b5630b641d3a633, type: 3}
+  - skillId: passive_blade_mastery
+    icon: {fileID: 21300000, guid: a326d4a72a22a6e4f8db57b7053aa9b9, type: 3}
+  - skillId: passive_dragonlance_mastery
+    icon: {fileID: 21300000, guid: 40979b552ff46db4bbb18501d391a17a, type: 3}
+  - skillId: passive_flame_contract
+    icon: {fileID: 21300000, guid: af3bddc4dab4d2e48b7b3fe4c3184fa5, type: 3}
+  - skillId: passive_frost_oath
+    icon: {fileID: 21300000, guid: 7b61198ad8e317647b19d5337f516f6a, type: 3}
+  - skillId: passive_moonlight_meditation
+    icon: {fileID: 21300000, guid: f813ac3753b37d24ca5e921198cbbed2, type: 3}
+  - skillId: passive_steel_skin
+    icon: {fileID: 21300000, guid: 7694174cbc2baa84d82d932feba38372, type: 3}
+  - skillId: passive_thunder_contract
+    icon: {fileID: 21300000, guid: 2a853d637c15ece409dd919a43f0ce02, type: 3}
+  - skillId: passive_titan_might
+    icon: {fileID: 21300000, guid: 980c3028b10884e4b876e6f05a2c2331, type: 3}
+  - skillId: passive_wind_blessing
+    icon: {fileID: 21300000, guid: d721a411b8246f841b80cf58b5f34697, type: 3}
+  - skillId: spear_ascension
+    icon: {fileID: 21300000, guid: 9f46d493c88ecb84ca284c6a5f67027c, type: 3}
+  - skillId: spear_charge
+    icon: {fileID: 21300000, guid: f0876506f7f913940b997898387d51df, type: 3}
+  - skillId: spear_constellation_lance
+    icon: {fileID: 21300000, guid: 84187494b9daed846b599fccc6ee59fe, type: 3}
+  - skillId: spear_flurry
+    icon: {fileID: 21300000, guid: 78b5af450c5e23448858e5134dbe8c09, type: 3}
+  - skillId: spear_holy_lance
+    icon: {fileID: 21300000, guid: 165b86fa392866141a6df3158ff62f6c, type: 3}
+  - skillId: spear_phalanx_wall
+    icon: {fileID: 21300000, guid: 3f8e9c721e83655488df9677b72184da, type: 3}
+  - skillId: spear_quick_jab
+    icon: {fileID: 21300000, guid: e25e0c7fdf6692e41982d3c5e63d05a9, type: 3}
+  - skillId: spear_rain
+    icon: {fileID: 21300000, guid: 71cdf421183222c419be23122c994651, type: 3}
+  - skillId: spear_shaft_bash
+    icon: {fileID: 21300000, guid: f43ebfc3c3ea722429421c0aa4a6fd9f, type: 3}
+  - skillId: spear_sky_piercer
+    icon: {fileID: 21300000, guid: 632b8cc7197a0d140be11c5ea59539ad, type: 3}
+  - skillId: spear_throw
+    icon: {fileID: 21300000, guid: 43dc60c4534b17d478465f8fa09c0771, type: 3}
+  - skillId: spear_trident_fang
+    icon: {fileID: 21300000, guid: ad2458930218ed3448a2342bccda4e45, type: 3}
+  - skillId: spear_viper_sting
+    icon: {fileID: 21300000, guid: c6f2420da6483cd43ba41482e2324d5c, type: 3}
+  - skillId: spear_wyvern_dive
+    icon: {fileID: 21300000, guid: f3d6e09eee809b143af1072f30f04323, type: 3}
+  - skillId: ths_cataclysm
+    icon: {fileID: 21300000, guid: 53323b399f41f1846947ee6a3b8d3c52, type: 3}
+  - skillId: ths_double_crush
+    icon: {fileID: 21300000, guid: ad238ea894b59344c9c70342c67ad874, type: 3}
+  - skillId: ths_earth_cleave
+    icon: {fileID: 21300000, guid: ca9d039761050df498ed1fad42eef5fa, type: 3}
+  - skillId: ths_earth_shock
+    icon: {fileID: 21300000, guid: 5f4adedcbe66e4c4b89bc2c0f2b928cf, type: 3}
+  - skillId: ths_fury_strike
+    icon: {fileID: 21300000, guid: a24d0790767316346a31f3339ea2d58e, type: 3}
+  - skillId: ths_gravity_seal
+    icon: {fileID: 21300000, guid: e192b4ca095bcdd4f88ac88561784a76, type: 3}
+  - skillId: ths_great_spin
+    icon: {fileID: 21300000, guid: b49c89a2a95569246b94a78e2c063f46, type: 3}
+  - skillId: ths_ground_roar
+    icon: {fileID: 21300000, guid: 9078336b160549f4381737a7749bdb00, type: 3}
+  - skillId: ths_howling_sweep
+    icon: {fileID: 21300000, guid: 2f37958f4b57c524ea3b4058758a96c7, type: 3}
+  - skillId: ths_iron_vortex
+    icon: {fileID: 21300000, guid: 6fa1dec2b7e7d7543a46aa872faab9b4, type: 3}
+  - skillId: ths_judgment_guillotine
+    icon: {fileID: 21300000, guid: e6a273a9e620f48428070e36081edaee, type: 3}
+  - skillId: ths_mountain_press
+    icon: {fileID: 21300000, guid: 0201a2dc712e2b343ba9c33a3bb4bf21, type: 3}
+  - skillId: ths_rock_crusher
+    icon: {fileID: 21300000, guid: 15282b5937842e549b96d76828a2814c, type: 3}
+  - skillId: ths_smash
+    icon: {fileID: 21300000, guid: 1fd559304148cfb47bb6b790b238aea6, type: 3}
+  - skillId: wand_absolute_zero
+    icon: {fileID: 21300000, guid: cbf1091eb6063fa43b33fb34ccb40ec0, type: 3}
+  - skillId: wand_abyssal_tentacle
+    icon: {fileID: 21300000, guid: 7c3ca44bde6cc234e98a250b811e1a96, type: 3}
+  - skillId: wand_air_burst
+    icon: {fileID: 21300000, guid: 5ffd89ef8b0142342b557f96c18c72a3, type: 3}
+  - skillId: wand_air_piercer
+    icon: {fileID: 21300000, guid: 85337c13a34235340b34754f75eff785, type: 3}
+  - skillId: wand_arc_discharge
+    icon: {fileID: 21300000, guid: b63d55da8c0dd36498be1cab9bee8efd, type: 3}
+  - skillId: wand_blackout_veil
+    icon: {fileID: 21300000, guid: 8b015c77b5dff2f4db2feab45c8fad61, type: 3}
+  - skillId: wand_blaze_barrage
+    icon: {fileID: 21300000, guid: 0efe1dc45a4d47649b32b7b4b8dd9079, type: 3}
+  - skillId: wand_blazing_bloom
+    icon: {fileID: 21300000, guid: 6bb6b54061dc0db46aa6fffd1d498414, type: 3}
+  - skillId: wand_blizzard
+    icon: {fileID: 21300000, guid: ebefc505b37b932498ba425bd61e480f, type: 3}
+  - skillId: wand_chain_lightning
+    icon: {fileID: 21300000, guid: 2ab85a72812faaa4a94d8958af12b334, type: 3}
+  - skillId: wand_chilling_wave
+    icon: {fileID: 21300000, guid: e645891537e571346a6f1df2c50d2e1d, type: 3}
+  - skillId: wand_cursed_orb
+    icon: {fileID: 21300000, guid: 994f63693255d3c428ca73420fcc4539, type: 3}
+  - skillId: wand_dark_ripple
+    icon: {fileID: 21300000, guid: a443d09a9d57ff14086a36d1ec1e34f4, type: 3}
+  - skillId: wand_dual_wind_cut
+    icon: {fileID: 21300000, guid: 1b749620bcd01ed4199262c895f6961c, type: 3}
+  - skillId: wand_eternal_pillar
+    icon: {fileID: 21300000, guid: d6af283968ca47043a4eead7991edb6d, type: 3}
+  - skillId: wand_fairy_veil
+    icon: {fileID: 21300000, guid: 72a49ccfae8cd5c4eaf9ceaad2deed5b, type: 3}
+  - skillId: wand_fireball
+    icon: {fileID: 21300000, guid: 1a36efb1a04e77f428f4d73048e5daae, type: 3}
+  - skillId: wand_firebird_swarm
+    icon: {fileID: 21300000, guid: 4e0ea2ba1f963fb49bde3d3ba7a69882, type: 3}
+  - skillId: wand_firestorm
+    icon: {fileID: 21300000, guid: 8a0895a9aa96b7d42ba150d6c944b5b2, type: 3}
+  - skillId: wand_flame_arrow
+    icon: {fileID: 21300000, guid: e9ed157e3fa15da4c91996edb1b554e2, type: 3}
+  - skillId: wand_flame_wave
+    icon: {fileID: 21300000, guid: c9d4548072fb7b64eaa7b6ad204a2021, type: 3}
+  - skillId: wand_frost_burst
+    icon: {fileID: 21300000, guid: b980bd1e82f1ab44693da6f76d88eab9, type: 3}
+  - skillId: wand_frost_dagger
+    icon: {fileID: 21300000, guid: 01f28a9eb2597cb41bdc5939465b9efc, type: 3}
+  - skillId: wand_frost_dragon_breath
+    icon: {fileID: 21300000, guid: 411d44f247adbd545927111f09b3ea20, type: 3}
+  - skillId: wand_frost_flake
+    icon: {fileID: 21300000, guid: 0368c83de63e8e54ea1b06f24c201a28, type: 3}
+  - skillId: wand_frost_nova
+    icon: {fileID: 21300000, guid: 7cdf7f9906a6f7f42945b5d0beec4526, type: 3}
+  - skillId: wand_frostorm
+    icon: {fileID: 21300000, guid: 7e521533904c8a6458e2a6220d31b412, type: 3}
+  - skillId: wand_gale_lash
+    icon: {fileID: 21300000, guid: 67c97b8e87d87bf43ad08e9310633e84, type: 3}
+  - skillId: wand_glacial_barrage
+    icon: {fileID: 21300000, guid: 19bca20ababe4e343b7594efa20c5051, type: 3}
+  - skillId: wand_glacial_lance
+    icon: {fileID: 21300000, guid: 80ee74a00c05de646b886a7a53e1fb3b, type: 3}
+  - skillId: wand_great_tempest
+    icon: {fileID: 21300000, guid: a984736dcbc44c342a142312d8e25920, type: 3}
+  - skillId: wand_gust
+    icon: {fileID: 21300000, guid: 75c848c3ccdb03c4aa863601d8d47247, type: 3}
+  - skillId: wand_hellfire_pillar
+    icon: {fileID: 21300000, guid: 5c518871073836d4f99a8691ea8fc465, type: 3}
+  - skillId: wand_hurricane_impact
+    icon: {fileID: 21300000, guid: b62208b9613996244a17435c0356077b, type: 3}
+  - skillId: wand_icicle_rain
+    icon: {fileID: 21300000, guid: 951e20fc374baf64ab139bb63e71b342, type: 3}
+  - skillId: wand_inferno_burst
+    icon: {fileID: 21300000, guid: 4f7af6ff83fb7ec4794dc0d5a5ab5eec, type: 3}
+  - skillId: wand_lightning
+    icon: {fileID: 21300000, guid: b400f0c3f5f29e34dbe95da0c75117d2, type: 3}
+  - skillId: wand_lightning_bolt
+    icon: {fileID: 21300000, guid: a0925cccf01f3f740a62dec8339cd02a, type: 3}
+  - skillId: wand_lightning_stream
+    icon: {fileID: 21300000, guid: 5b5d778dd26ecb84cbbddc47a1302759, type: 3}
+  - skillId: wand_magma_eruption
+    icon: {fileID: 21300000, guid: cc43b82d188e13a43b3f2319ab660ef3, type: 3}
+  - skillId: wand_meteor
+    icon: {fileID: 21300000, guid: bbcff8ced7435b8458edada62f3270ff, type: 3}
+  - skillId: wand_midnight_pulse
+    icon: {fileID: 21300000, guid: 175b354b78221fb4cbb331caf3379049, type: 3}
+  - skillId: wand_obsidian_spear
+    icon: {fileID: 21300000, guid: a9e9fcb4a86dc184e89a1c2267590ae3, type: 3}
+  - skillId: wand_overcharge_shot
+    icon: {fileID: 21300000, guid: 2269f18ed6c500645b1bad9731ef24b9, type: 3}
+  - skillId: wand_phoenix_rising
+    icon: {fileID: 21300000, guid: 42ad58b3f5ac492439ca232298fa8f8e, type: 3}
+  - skillId: wand_shadow_bolt
+    icon: {fileID: 21300000, guid: 2ce69cc2e01bdcd44920bdd856720e98, type: 3}
+  - skillId: wand_shadow_claw
+    icon: {fileID: 21300000, guid: 566c730a18366ae40a3d6fde8e815654, type: 3}
+  - skillId: wand_shadow_fall
+    icon: {fileID: 21300000, guid: 806009bb90a5f664f84d56f0fc7edecf, type: 3}
+  - skillId: wand_solar_flare
+    icon: {fileID: 21300000, guid: e362323b8371bfa4686d2f200e86ba92, type: 3}
+  - skillId: wand_soul_oblivion
+    icon: {fileID: 21300000, guid: 9194231dddf722a46b14ad21e1cb9c4a, type: 3}
+  - skillId: wand_soul_reap
+    icon: {fileID: 21300000, guid: 00da85fe5946dc44283f2facecd2c3ed, type: 3}
+  - skillId: wand_soul_rend
+    icon: {fileID: 21300000, guid: 40074b4faa8ebb04cbcd9eadfa5e0a0a, type: 3}
+  - skillId: wand_spark_shot
+    icon: {fileID: 21300000, guid: 01ce54d949c45e04eb7ffade2ac64bdd, type: 3}
+  - skillId: wand_static_field
+    icon: {fileID: 21300000, guid: 44724941a36cb0d49aabbe6bad7f497b, type: 3}
+  - skillId: wand_storm_eye
+    icon: {fileID: 21300000, guid: 76d8662615b44ae429e8f4bc2283657e, type: 3}
+  - skillId: wand_stormlord_hammer
+    icon: {fileID: 21300000, guid: 0ce747a3684a3a844991044c3b58190a, type: 3}
+  - skillId: wand_stratos_cut
+    icon: {fileID: 21300000, guid: e97b8076dfe66314080bca8de541d4ce, type: 3}
+  - skillId: wand_surge_wave
+    icon: {fileID: 21300000, guid: a6c21b7d22df2c84e9cc7efceee513ea, type: 3}
+  - skillId: wand_sylph_waltz
+    icon: {fileID: 21300000, guid: 8458317a7baee3a4b9ad9dd0402bb8f3, type: 3}
+  - skillId: wand_thunder_clap
+    icon: {fileID: 21300000, guid: f9ff1e316f7d93c4581acba522b15cc1, type: 3}
+  - skillId: wand_thunder_pillar
+    icon: {fileID: 21300000, guid: 1c200326c9b3aa741b72988358a2dbe4, type: 3}
+  - skillId: wand_thunderstorm
+    icon: {fileID: 21300000, guid: feecbfaf6c26893449db6893c93ddb23, type: 3}
+  - skillId: wand_tornado
+    icon: {fileID: 21300000, guid: b586d45c66987184999642c5fc60d5db, type: 3}
+  - skillId: wand_twin_spark
+    icon: {fileID: 21300000, guid: 536c8341c2e6f7b42b2662fbc948c10b, type: 3}
+  - skillId: wand_void_collapse
+    icon: {fileID: 21300000, guid: 0fb7cb787ecae214d99f5ce67d71d8f6, type: 3}
+  - skillId: wand_void_rift
+    icon: {fileID: 21300000, guid: 348de82f9d5d9a84f93863190a5f54ab, type: 3}
+  - skillId: wand_volcanic_shell
+    icon: {fileID: 21300000, guid: fba4d0758a20b86418d5ecb75e44212b, type: 3}
+  - skillId: wand_wind_blade
+    icon: {fileID: 21300000, guid: 087aabeed32192f4fb1917dc98e62a1f, type: 3}
+  - skillId: wand_wind_shear
+    icon: {fileID: 21300000, guid: 449f01b344e0e514d8a865706b9011d0, type: 3}
+  - skillId: wand_winter_breath
+    icon: {fileID: 21300000, guid: 7cb74c47a12e6dc47b50baeadac41c35, type: 3}

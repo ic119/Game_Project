@@ -98,6 +98,13 @@ namespace Incheol.Controller
         private float shakeAmplitude;
         private Vector3 shakeOffset;
 
+        // 맵(MapCameraProfile)이 지정한 쿼터뷰 각도. 0이면 quarterPitch를 쓴다. 지정한 쪽만 해제할 수 있게 주인을 기억한다.
+        private float pitchOverride;
+        private Object pitchOwner;
+
+        /// <summary>카메라가 따라가는 대상(로컬 플레이어). 없으면 null.</summary>
+        public Transform FollowTarget => cinemachineCamera != null ? cinemachineCamera.Follow : null;
+
         /// <summary>씬에 이 컴포넌트가 활성화돼 있는 동안만 값이 있다. 호출부는 ?.로 부른다.</summary>
         public static CameraOrbitController Instance { get; private set; }
         #endregion
@@ -229,6 +236,26 @@ namespace Incheol.Controller
             ApplyOffset();
         }
 
+        /// <summary>맵별 쿼터뷰 각도를 지정한다. 0이면 기본 각도로 되돌린다.</summary>
+        public void SetPitchOverride(Object owner, float pitch)
+        {
+            pitchOwner = owner;
+            pitchOverride = pitch;
+            ApplyOffset();
+        }
+
+        /// <summary>
+        /// owner가 지정한 각도가 아직 적용 중이면 해제한다. 맵 교체 때는 새 맵이 먼저 지정한 뒤 이전 맵이 파괴되므로
+        /// 새 맵의 값을 지우지 않는다.
+        /// </summary>
+        public void ClearPitchOverride(Object owner)
+        {
+            if (pitchOwner == owner)
+            {
+                SetPitchOverride(null, 0f);
+            }
+        }
+
         /// <summary>회전을 기본 시점으로 되돌린다.</summary>
         public void ResetRotation()
         {
@@ -349,7 +376,7 @@ namespace Incheol.Controller
         // yaw 45 / pitch 50이면 (-x, +y, -z) 방향 - 남서쪽 위에서 북동쪽을 내려다보는 쿼터뷰.
         private Vector3 GetQuarterViewOffset()
         {
-            return Quaternion.Euler(quarterPitch, quarterYaw + yawOffset, 0f) * Vector3.back * quarterDistance;
+            return Quaternion.Euler(pitchOverride > 0f ? pitchOverride : quarterPitch, quarterYaw + yawOffset, 0f) * Vector3.back * quarterDistance;
         }
 
         private void ApplyQuarterViewLens()

@@ -44,6 +44,7 @@
     <None Include="..\GameServer\SpawnPoints\Dungeon.json" Link="RealData\Dungeon.spawn.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\GameServer\NavGrids\Dungeon.json" Link="RealData\Dungeon.nav.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\GameServer\Monsters\MonsterDefinitions.json" Link="RealData\MonsterDefinitions.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\GameServer\Encounters\Dungeon.json" Link="RealData\Dungeon.encounters.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="NavGrids\*.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

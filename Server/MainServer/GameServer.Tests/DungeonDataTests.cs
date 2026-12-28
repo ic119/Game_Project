@@ -147,4 +147,47 @@ public class DungeonDataTests
             }
         }
     }
+
+    // 봉쇄 전투의 웨이브 몬스터가 소환 위치에 서서 방 안에서 움직일 수 있어야 한다.
+    [Fact]
+    public void EveryEncounterSpawn_CanStandAndRoamInsideItsRoom()
+    {
+        var (_, rawGrid, definitions) = Load();
+        float minCells = MinReachableAreaSquareMeters / (rawGrid.CellSize * rawGrid.CellSize);
+        var encounters = EncounterCatalog.Parse(File.ReadAllText(RealData("Dungeon.encounters.json")));
+
+        Assert.NotEmpty(encounters);
+        foreach (EncounterDefinition encounter in encounters)
+        {
+            var point = new MonsterSpawnPointDefinition { Area = encounter.Area };
+            foreach (EncounterSpawn spawn in encounter.Waves.SelectMany(w => w.Spawns))
+            {
+                NavGrid grid = rawGrid.Dilate(definitions[spawn.MonsterType].AgentRadius);
+                Assert.True(grid.TrySnapToWalkable(spawn.X, spawn.Z, SpawnSnapRing, out float x, out float z),
+                    $"({spawn.X}, {spawn.Z})에 {spawn.MonsterType}이 서 있을 칸이 없습니다.");
+                Assert.True(CountReachableCells(grid, point, x, z) >= minCells,
+                    $"({spawn.X}, {spawn.Z})의 {spawn.MonsterType}이 좁은 곳에 갇힙니다.");
+            }
+        }
+    }
+
+    // 보스 보상의 상자/포탈은 보스 방 안의 걸을 수 있는 자리에 있어야 하고, 리스폰 전에 닫혀야 한다.
+    [Fact]
+    public void BossReward_IsReachableInsideTheBossRoom()
+    {
+        var (points, rawGrid, _) = Load();
+        var rewards = EncounterCatalog.ParseBossRewards(File.ReadAllText(RealData("Dungeon.encounters.json")));
+
+        Assert.NotEmpty(rewards);
+        foreach (BossRewardDefinition reward in rewards)
+        {
+            MonsterSpawnPointDefinition boss = Assert.Single(points, p => p.PointId == reward.BossPointId);
+            Assert.True(reward.DurationSeconds < boss.RespawnSeconds);
+            foreach ((float x, float z) in new[] { (reward.Chest.X, reward.Chest.Z), (reward.Portal.X, reward.Portal.Z) })
+            {
+                Assert.True(boss.Area!.Contains(x, z), $"({x}, {z})가 보스 방 밖입니다.");
+                Assert.True(rawGrid.IsWalkableAt(x, z), $"({x}, {z})는 걸을 수 없는 자리입니다.");
+            }
+        }
+    }
 }

@@ -18,6 +18,9 @@ namespace Incheol.Controller
 
         [Tooltip("켜면 벽 등에 가릴 때 카메라가 캐릭터 쪽으로 당겨진다(CinemachineDeoccluder). 탑뷰 맵은 갑작스러운 줌이 되므로 끈다.")]
         [SerializeField] private bool avoidObstacles = true;
+
+        [Tooltip("이 맵에서 쓸 쿼터뷰의 내려다보는 각도(도). 0이면 CameraOrbitController의 기본 각도를 쓴다.")]
+        [SerializeField, Range(0f, 89f)] private float quarterPitchOverride;
         #endregion
 
         #region LifeCycle
@@ -30,6 +33,15 @@ namespace Incheol.Controller
             }
 
             CameraOrbitController.Instance.ApplyProfile(followOffset, allowRotation, avoidObstacles);
+            CameraOrbitController.Instance.SetPitchOverride(this, quarterPitchOverride);
+        }
+
+        private void OnDisable()
+        {
+            if (CameraOrbitController.Instance != null)
+            {
+                CameraOrbitController.Instance.ClearPitchOverride(this);
+            }
         }
         #endregion
     }

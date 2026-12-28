@@ -1,0 +1,46 @@
+{
+    "encounters": [
+        {
+            "encounterId": "Dungeon_Room5",
+            "area": { "centerX": -5.0, "centerZ": 0.0, "sizeX": 8.0, "sizeZ": 16.0 },
+            "floorY": -1.92,
+            "triggerInset": 1.0,
+            "warningSeconds": 1.5,
+            "spawnTelegraphSeconds": 1.5,
+            "timeoutSeconds": 180.0,
+            "cooldownSeconds": 120.0,
+            "failedCooldownSeconds": 10.0,
+            "waveClearHealPercent": 20,
+            "waves": [
+                { "spawns": [
+                    { "monsterType": "RatAssassin", "x": -7.0, "z": 5.0 },
+                    { "monsterType": "RatAssassin", "x": -3.0, "z": 5.0 },
+                    { "monsterType": "RatAssassin", "x": -3.0, "z": 2.0 }
+                ] },
+                { "spawns": [
+                    { "monsterType": "RatAssassin", "x": -7.0, "z": -3.0 },
+                    { "monsterType": "RatAssassin", "x": -3.0, "z": 6.0 },
+                    { "monsterType": "Specter", "x": -7.0, "z": 5.0 }
+                ] },
+                { "spawns": [
+                    { "monsterType": "RatAssassin", "x": -7.0, "z": -4.0 },
+                    { "monsterType": "RatAssassin", "x": -3.0, "z": 2.0 },
+                    { "monsterType": "Specter", "x": -7.0, "z": 6.0 },
+                    { "monsterType": "Specter", "x": -2.5, "z": 6.0 }
+                ] }
+            ]
+        }
+    ],
+    "bossRewards": [
+        {
+            "rewardId": "Dungeon_BossReward",
+            "bossPointId": "Dungeon_Room12_BlackKnight",
+            "durationSeconds": 100.0,
+            "chest": { "id": "Reward_Dungeon_Boss", "x": 30.0, "y": 2.09, "z": -38.5, "radius": 0.8, "lootTableKey": "TreasureChestRare" },
+            "portal": {
+                "x": 33.0, "z": -38.5, "radius": 1.3, "targetMapId": "Floor001",
+                "destinationX": 5.41, "destinationY": 12.45, "destinationZ": 195.16, "destinationRotationY": 180
+            }
+        }
+    ]
+}

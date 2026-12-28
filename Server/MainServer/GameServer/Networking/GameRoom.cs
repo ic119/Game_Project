@@ -62,8 +62,19 @@ namespace GameServer.Networking
         // 지켜진다. 테스트처럼 저장이 필요 없는 곳에서는 null이면 패널티는 메모리에서만 적용된다.
         private readonly KillRewardSaver? _rewardSaver;
 
-        public GameRoom(string mapId, List<MonsterSpawnPointDefinition> spawnPoints, CancellationToken serverLifetimeCt, KillRewardSaver? rewardSaver = null)
+        public GameRoom(string mapId, List<MonsterSpawnPointDefinition> spawnPoints, CancellationToken serverLifetimeCt, KillRewardSaver? rewardSaver = null,
+            List<EncounterDefinition>? encounters = null, List<BossRewardDefinition>? bossRewards = null)
         {
+            foreach (BossRewardDefinition reward in bossRewards ?? new List<BossRewardDefinition>())
+            {
+                _bossRewards.Add(new BossRewardRuntime(reward));
+            }
+
+            foreach (EncounterDefinition encounter in encounters ?? new List<EncounterDefinition>())
+            {
+                _encounters.Add(new EncounterRuntime(encounter));
+            }
+
             _mapId = mapId;
             _serverLifetimeCt = serverLifetimeCt;
             _rewardSaver = rewardSaver;

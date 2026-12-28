@@ -13,7 +13,7 @@ namespace Incheol.Modules
         /// 못 찾으면(맵 데이터와 프리팹이 어긋난 경우) 서버가 알려준 좌표에 fallbackParent 밑으로 만든다.
         /// </summary>
         /// <param name="label">마커를 못 찾았을 때 로그에 넣을 대상 이름.</param>
-        public static GameObject Spawn<TMarker, TOwner>(GameObject prefab, string id, Transform fallbackParent, Vector3 fallbackPosition, string label)
+        public static GameObject Spawn<TMarker, TOwner>(GameObject prefab, string id, Transform fallbackParent, Vector3 fallbackPosition, string label, bool logMissingMarker = true)
             where TMarker : Component
         {
             Transform marker = FindMarker<TMarker>(id);
@@ -26,7 +26,11 @@ namespace Incheol.Modules
             }
             else
             {
-                DebugLogManager.GenerateErrorMessage<TOwner>($"{label} 후보 '{id}'에 해당하는 마커를 씬에서 찾을 수 없어 서버 좌표에 생성합니다.");
+                if (logMissingMarker)
+                {
+                    DebugLogManager.GenerateErrorMessage<TOwner>($"{label} 후보 '{id}'에 해당하는 마커를 씬에서 찾을 수 없어 서버 좌표에 생성합니다.");
+                }
+
                 instance = AddressableAssetManager.Instance.InstantiatePrefab(prefab, fallbackParent);
                 instance.transform.position = fallbackPosition;
             }

@@ -109,6 +109,9 @@ namespace Incheol.Controller.Interaction
 
         /// <summary>포털이 열려 있는지(닫힌 포털은 이동하지 않고 안내만 한다).</summary>
         public bool IsOpen => isOpen;
+
+        /// <summary>런타임에 포털을 열거나 닫는다(보스 처치 때만 열리는 귀환 포털 - BossRewardView).</summary>
+        public void SetOpen(bool open) => isOpen = open;
         #endregion
 
         #region LifeCycle

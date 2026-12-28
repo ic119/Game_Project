@@ -67,6 +67,9 @@ namespace Incheol.Controller
         // 이 시각(Time.time)까지는 이동 방향으로 몸을 돌리지 않는다. 공격 방향 보조(FaceDirection)가 정한 방향을 이동 입력이 곧바로 덮어쓰지 않게 한다.
         private float facingLockUntil;
 
+        // 값이 있으면 이동 방향 대신 항상 이 대상을 바라본다(SetFacingTarget). 대상이 파괴되면 Unity의 null 비교로 자연히 풀린다.
+        private Transform facingTarget;
+
         // 이 시각(Time.time)까지는 이동 입력을 무시한다(스킬 시전 모션 중). 대쉬는 막지 않는다 - 대쉬로 시전을 끊을 수 있어야 한다.
         private float movementLockUntil;
 
@@ -159,20 +162,26 @@ namespace Incheol.Controller
                 return;
             }
 
+            // 바라볼 대상이 있으면 서 있는 동안에도 계속 따라 돈다.
+            if (facingTarget != null)
+            {
+                Vector3 toTarget = facingTarget.position - rigidBody.position;
+                toTarget.y = 0f;
+                RotateToward(toTarget);
+            }
+            // 대상이 없으면 이동 방향으로 몸을 돌린다. 공격 방향 보조가 방향을 잠근 동안(facingLockUntil)에는 이동만 한다.
+            else if (Time.time >= facingLockUntil)
+            {
+                RotateToward(moveDirection);
+            }
+
             if (moveDirection == Vector3.zero)
             {
                 return;
             }
 
-            // 이동 방향으로 몸을 돌리고(최대 rotateSpeed), 입력 방향으로 곧바로 이동한다. 대각선 입력도 정규화된 방향이라
-            // 속도가 같다 - 서버의 이동 거리 검증(Game_MoveRequest)이 대각선에서 더 빠르게 보지 않는다.
-            // 공격 방향 보조가 방향을 잠근 동안(facingLockUntil)에는 몸을 돌리지 않고 이동만 한다.
-            if (Time.time >= facingLockUntil)
-            {
-                Quaternion targetRotation = Quaternion.LookRotation(moveDirection, Vector3.up);
-                rigidBody.MoveRotation(Quaternion.RotateTowards(rigidBody.rotation, targetRotation, rotateSpeed * Time.fixedDeltaTime));
-            }
-
+            // 입력 방향으로 곧바로 이동한다. 대각선 입력도 정규화된 방향이라 속도가 같다 -
+            // 서버의 이동 거리 검증(Game_MoveRequest)이 대각선에서 더 빠르게 보지 않는다.
             MoveAlongGround(moveDirection * (moveSpeed * Time.fixedDeltaTime));
         }
         #endregion
@@ -287,6 +296,27 @@ namespace Incheol.Controller
             transform.rotation = facing;
             rigidBody.rotation = facing;
             facingLockUntil = Time.time + Mathf.Max(0f, holdSeconds);
+        }
+
+        /// <summary>
+        /// target을 지정하면 이동 방향과 무관하게 계속 그쪽을 바라본다(최대 rotateSpeed). null이면 이동 방향을 바라보는 기본 동작으로 돌아간다.
+        /// 대쉬 중에는 대쉬 방향이 우선이고, 대쉬가 끝나면 다시 대상을 바라본다.
+        /// </summary>
+        public void SetFacingTarget(Transform target)
+        {
+            facingTarget = target;
+        }
+
+        // direction(수평) 쪽으로 이번 물리 프레임만큼 돌린다. 방향이 없으면 그대로 둔다.
+        private void RotateToward(Vector3 direction)
+        {
+            if (direction.sqrMagnitude < 0.0001f)
+            {
+                return;
+            }
+
+            Quaternion targetRotation = Quaternion.LookRotation(direction.normalized, Vector3.up);
+            rigidBody.MoveRotation(Quaternion.RotateTowards(rigidBody.rotation, targetRotation, rotateSpeed * Time.fixedDeltaTime));
         }
 
         /// <summary>

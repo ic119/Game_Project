@@ -9552,6 +9552,7 @@ MonoBehaviour:
   - {fileID: 4061040304673404417}
   - {fileID: 2565813563146768466}
   - {fileID: 899936491718087247}
+  skillIcons: {fileID: 11400000, guid: ab017d55d80ca694ca16849c3850ac7a, type: 2}
   messageLabel: {fileID: 8899877756408636441}
   messageSeconds: 1.5
 --- !u!1 &5693398695614580427

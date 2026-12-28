@@ -64,6 +64,7 @@ namespace Incheol.Modules.Networking
         Game_SkillBookNotify = 0x0237,
         Game_SkillProgressNotify = 0x0238,
         Game_SkillGradeUpBroadcast = 0x0239,
-        Game_PlayerDefenseUpdate = 0x023A
+        Game_PlayerDefenseUpdate = 0x023A,
+        Game_EncounterStateNotify = 0x023B
     }
 }
