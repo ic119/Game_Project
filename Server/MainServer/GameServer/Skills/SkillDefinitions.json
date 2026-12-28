@@ -940,7 +940,7 @@
     ]
   },
   {
-    "id": "passive_titan_might", "name": "타이탄 마이트", "kind": "Passive", "build": "Physical", "branch": "TwoHanded",
+    "id": "passive_titan_might", "name": "소드 마스터리", "kind": "Passive", "build": "Physical", "branch": "TwoHanded",
     "parent": "ths_smash", "parentMinStep": 3, "progressEvent": "BranchHit",
     "effects": [
       { "stat": "SkillDamage", "scope": "Branch", "percent": 16, "unlockGrade": "Beginner" },
@@ -949,7 +949,7 @@
     ]
   },
   {
-    "id": "passive_dragonlance_mastery", "name": "드래곤랜스 마스터리", "kind": "Passive", "build": "Physical", "branch": "Spear",
+    "id": "passive_dragonlance_mastery", "name": "랜스 마스터리", "kind": "Passive", "build": "Physical", "branch": "Spear",
     "parent": "spear_flurry", "parentMinStep": 3, "progressEvent": "BranchHit",
     "effects": [
       { "stat": "SkillLength", "scope": "Branch", "percent": 40, "unlockGrade": "Beginner" },

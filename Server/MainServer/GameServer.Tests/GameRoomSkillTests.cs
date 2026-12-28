@@ -262,7 +262,7 @@ public class GameRoomSkillTests : IDisposable
 
         SkillModifiers spear = book.GetModifiers(Skill("spear_flurry"), SkillProgression.Current);
         Assert.Equal(1.4f, spear.LengthScale, 3);
-        Assert.Equal(1.04f, spear.DamageScale, 3); // 드래곤랜스 부 효과 1(창 피해 +4%)만 붙고 타이탄 마이트(+16%)는 붙지 않는다
+        Assert.Equal(1.04f, spear.DamageScale, 3); // 랜스 마스터리 부 효과 1(창 피해 +4%)만 붙고 소드 마스터리(+16%)는 붙지 않는다
 
         // 쿨다운 하한 0.6, 마나 하한 0.5 - 감소 패시브를 아무리 쌓아도 그 아래로 내려가지 않는다.
         var floors = new SkillModifiers(1f, 0.6f, 0.5f, 1f);
