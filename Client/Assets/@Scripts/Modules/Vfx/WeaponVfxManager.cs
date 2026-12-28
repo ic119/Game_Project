@@ -86,6 +86,11 @@ namespace Incheol.Modules
                 return;
             }
 
+            if (useImpactEffect)
+            {
+                scale *= entry.impactScale;
+            }
+
             GameObject instance = ObjectPoolManager.Instance.Get(key.ToString(), position, rotation);
 
             // 풀에서 돌려받은 인스턴스는 프리팹 원본 크기(예: 0.7)로 초기화되어 있으므로, scale은 그 위에
