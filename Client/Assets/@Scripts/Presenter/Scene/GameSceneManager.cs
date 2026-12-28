@@ -250,6 +250,7 @@ namespace Incheol.Presenter.Scene
             {
                 inventoryView.OnUseItemRequested -= HandleInventoryUseRequested;
                 inventoryView.OnDropItemRequested -= HandleInventoryDropRequested;
+                inventoryView.OnSortRequested -= HandleInventorySortRequested;
 
             }
 
@@ -622,6 +623,7 @@ namespace Incheol.Presenter.Scene
                 {
                     inventoryView.OnUseItemRequested += HandleInventoryUseRequested;
                     inventoryView.OnDropItemRequested += HandleInventoryDropRequested;
+                    inventoryView.OnSortRequested += HandleInventorySortRequested;
 
                 }
 

@@ -261,6 +261,20 @@ namespace Incheol.Presenter.Scene
         }
 
         /// <summary>
+        /// 정렬 버튼 클릭(UI_InventoryView.OnSortRequested)을 처리한다. 화면 순서만 바뀌며 서버에 보낼 것은 없다.
+        /// </summary>
+        private void HandleInventorySortRequested()
+        {
+            if (ItemDatabaseManager.Instance == null)
+            {
+                return;
+            }
+
+            localInventory.Sort(ItemDatabaseManager.Instance.FindById);
+            RefreshInventoryDisplay();
+        }
+
+        /// <summary>
         /// 인벤토리 슬롯의 "장착/사용" 또는 "장착 해제" 버튼 클릭(UI_InventoryView.OnUseItemRequested)을 처리한다.
         /// 클릭된 슬롯이 일반 인벤토리 칸이면 장비 아이템만 장착 처리하고(소비 아이템 사용은 아직 미구현),
         /// 장비 슬롯이면 장착을 해제한다.

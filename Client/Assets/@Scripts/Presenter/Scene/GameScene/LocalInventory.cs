@@ -22,6 +22,15 @@ namespace Incheol.Presenter.Scene
         }
 
         /// <summary>
+        /// 인벤토리 정렬 버튼: 보유 순서를 InventorySorter 기준으로 다시 놓는다. 이후에 얻는 아이템은 뒤에 붙는다.
+        /// 서버는 칸 위치를 저장하지 않으므로 다시 접속하면 서버가 주는 순서로 돌아간다.
+        /// </summary>
+        public void Sort(Func<string, ItemData> itemLookup)
+        {
+            items.Sort((left, right) => InventorySorter.Compare(left, right, itemLookup));
+        }
+
+        /// <summary>
         /// 동일한 itemId 스택 있을 경우 수량 증가, 없을 경우 새 스택 추가
         /// </summary>
         public void AddOrMerge(string itemId, int qty)
