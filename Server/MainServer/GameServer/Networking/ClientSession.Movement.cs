@@ -82,8 +82,9 @@ namespace GameServer.Networking
                 return;
             }
 
-            // 방 봉쇄 전투 중에는 방 안에서 밖으로 나갈 수 없다(클라이언트 장벽과 같은 규칙).
-            if (room.BlocksLeaving(info.X, info.Z, request.X, request.Z))
+            // 방 봉쇄 전투 중에는 방 안에서 밖으로 나갈 수 없고, 열쇠 문은 열기 전에는 들어갈 수 없다(클라이언트 장벽/문과 같은 규칙).
+            if (room.BlocksLeaving(info.X, info.Z, request.X, request.Z)
+                || room.BlocksEntering(info.PlayerId, info.X, info.Z, request.X, request.Z))
             {
                 SendPositionCorrection(info, now);
                 return;

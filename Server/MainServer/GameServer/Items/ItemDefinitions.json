@@ -1,5 +1,7 @@
 {
   "potion_hp_small": { "name": "체력 물약(소)", "maxStack": 99, "grade": "Common", "healPercent": 10, "useCooldownSeconds": 2 },
+  "key_dungeon_golem": { "name": "중간보스 방 열쇠", "maxStack": 1, "grade": "Rare" },
+  "key_dungeon_boss": { "name": "보스 방 열쇠", "maxStack": 1, "grade": "Epic" },
   "mushroom_spore": { "name": "버섯 포자", "maxStack": 999, "grade": "Common" },
   "rare_essence": { "name": "몬스터 정수 (희귀)", "maxStack": 99, "grade": "Rare" },
   "weapon_sword_bronze": { "name": "청동 검", "maxStack": 1, "grade": "Common", "bonusAttackPower": 5, "equipSlot": "Weapon", "weaponType": "OneHanded" },

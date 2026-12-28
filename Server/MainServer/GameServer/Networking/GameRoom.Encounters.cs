@@ -131,6 +131,7 @@ namespace GameServer.Networking
                     }
                     else
                     {
+                        GrantEncounterReward(definition);
                         ChangePhase(encounter, EncounterPhase.Cooldown, definition.CooldownSeconds);
                     }
                     break;

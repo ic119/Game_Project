@@ -309,6 +309,28 @@ namespace MainServer.CharacterServer.Services
             return await ToResponseAsync(character);
         }
 
+        // 던전 열쇠 회수처럼 GameServer가 아이템을 통째로 없앨 때 쓴다. 여러 번 불러도 결과가 같아 재시도해도 안전하다.
+        public async Task<bool> RemoveAllItemAsync(long characterId, string itemId)
+        {
+            await using var transaction = await BeginCharacterLockAsync(characterId);
+
+            if (!await _db.Characters.AnyAsync(c => c.Id == characterId))
+                return false;
+
+            var targets = await _db.CharacterItems
+                .Where(ci => ci.CharacterId == characterId && ci.ItemId == itemId && ci.EquipSlot == null)
+                .ToListAsync();
+
+            if (targets.Count > 0)
+            {
+                _db.CharacterItems.RemoveRange(targets);
+                await _db.SaveChangesAsync();
+            }
+
+            await transaction.CommitAsync();
+            return true;
+        }
+
         // 인벤토리 아이템을 버린다(소유자 검증 포함). 장착 중인 스택(EquipSlot != null)은 대상에서 제외한다 -
         // 장비를 버리려면 먼저 해제해야 한다. DELETE 의미에 맞게 대상이 이미 없어도 에러 없이 현재 상태를 그대로 반환한다.
         public async Task<CharacterResponse?> RemoveItemAsync(long userId, long characterId, string itemId)

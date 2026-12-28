@@ -17,6 +17,9 @@ namespace Incheol.Presenter.Scene
     public partial class GameSceneManager
     {
         #region Variable
+        // 열쇠 아이템 id의 접두사(서버 ItemCatalog와 같은 규칙).
+        private const string KeyItemPrefix = "key_";
+
         // 상자 개봉 연출이 끝날 때까지 보류 중인 보상(HandleLootReceived 참고).
         private const float ChestLootRevealFallbackSeconds = 3f;
         private bool hasPendingChestLoot;
@@ -377,11 +380,50 @@ private void TryEquipItem(string _itemId)
             potionState.IsPending = GameServerConnectManager.Instance != null && GameServerConnectManager.Instance.SendUseItem(_itemId);
         }
 
+        // 열쇠는 던전 밖으로 가져갈 수 없다.
+        private void RemoveKeyItems()
+        {
+            if (localInventory.RemoveWhere(itemId => itemId.StartsWith(KeyItemPrefix, System.StringComparison.Ordinal)))
+            {
+                RefreshInventoryDisplay();
+            }
+        }
+
+        // 열쇠 사용 결과. 열린 문은 KeyGateView가 처리하므로 여기서는 인벤토리와 안내만 맞춘다.
+        private void HandleKeyUseResult(GameUseItemResultPacket packet)
+        {
+            if (packet.Success)
+            {
+                // 서버가 남은 열쇠까지 모두 없앤다.
+                if (localInventory.RemoveUnequipped(packet.ItemId) != null)
+                {
+                    RefreshInventoryDisplay();
+                }
+
+                chatView?.AddChatMessage("시스템", "열쇠를 사용해 문을 열었습니다.");
+                return;
+            }
+
+            if (packet.FailReason == GameUseItemFailReason.Rejected)
+            {
+                // 어디서 얻는지는 열쇠 아이템의 설명에 적혀 있다.
+                ItemData key = ItemDatabaseManager.Instance != null ? ItemDatabaseManager.Instance.FindById(packet.ItemId) : null;
+                string guide = key != null ? $"{key.itemName}가 필요합니다. {key.description}" : "열쇠가 필요합니다.";
+                chatView?.AddChatMessage("시스템", guide);
+            }
+        }
+
         /// <summary>
         /// Game_UseItemResult(내 요청에 대한 결과). 서버에서 실제로 차감됐을 때만 로컬 인벤토리 수량을 1 줄인다.
         /// </summary>
 private void HandleUseItemResult(GameUseItemResultPacket packet)
         {
+            if (packet.ItemId.StartsWith(KeyItemPrefix, System.StringComparison.Ordinal))
+            {
+                HandleKeyUseResult(packet);
+                return;
+            }
+
             potionState.IsPending = false;
 
             // 성공/실패와 무관하게 서버가 알려준 남은 대기시간으로 갱신한다(성공하면 방금 시작된 대기시간, Cooldown 거부면 남은 시간).

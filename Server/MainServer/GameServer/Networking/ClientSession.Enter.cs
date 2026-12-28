@@ -70,6 +70,9 @@ namespace GameServer.Networking
 
             _playerId = info.PlayerId;
 
+            // 열쇠는 던전 밖으로 가져갈 수 없다. 서버가 죽었거나 지난 회수가 실패했을 수 있어 입장할 때마다 한 번 더 회수한다.
+            _killRewardSaver.EnqueueKeyRevoke(info.PlayerId);
+
             // info의 닉네임/외형/레벨/경험치/전투 스탯은 클라이언트가 채워 보낸 값이라 위조 가능하다(PlayerInfo.cs 주석 참고).
             // MainServer에서 방금 받아온 snapshot(DB 원본)으로 전부 덮어쓰고, 클라이언트 값은 위치/맵만 사용한다 -
             // 이후 이 값이 GameRoom에 저장되고, 경험치 계산(처치 보상)과 다른 접속자 브로드캐스트에 그대로 쓰인다.
@@ -173,6 +176,10 @@ namespace GameServer.Networking
             room.SendChestState(this);
             room.SendGateState(this);
             room.SendEncounterState(this);
+            if (_playerId is { } playerId)
+            {
+                room.SendKeyGateState(playerId, this);
+            }
         }
 
         // 입장하는 캐릭터에 이전 상태(끊기기 전, 또는 밀어낸 세션의 현재 상태)를 이어받게 한다. info는 가득 찬 체력과

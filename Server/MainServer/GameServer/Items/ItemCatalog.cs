@@ -70,7 +70,8 @@ namespace GameServer.Items
                 var itemIdsByGrade = new Dictionary<string, List<string>>();
                 foreach (var (itemId, definition) in definitions)
                 {
-                    if (string.IsNullOrEmpty(definition.Grade))
+                    // 열쇠("key_")는 정해진 방법으로만 얻는다 - 등급 무작위 드롭 풀에 넣지 않는다.
+                    if (string.IsNullOrEmpty(definition.Grade) || IsKeyItemId(itemId))
                     {
                         continue;
                     }
@@ -90,6 +91,18 @@ namespace GameServer.Items
                 _definitionsByItemId = definitions;
 
                 Log.LogInformation("아이템 정의 로드 완료 : {Count}종", definitions.Count);
+            }
+        }
+
+        // 던전에서만 갖고 있는 열쇠 아이템. 던전을 나가면 회수한다.
+        public static bool IsKeyItemId(string itemId) => itemId.StartsWith("key_", StringComparison.Ordinal);
+
+        public static IEnumerable<string> KeyItemIds
+        {
+            get
+            {
+                EnsureLoaded();
+                return _definitionsByItemId!.Keys.Where(IsKeyItemId);
             }
         }
 

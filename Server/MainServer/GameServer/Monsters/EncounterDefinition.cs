@@ -25,6 +25,9 @@ namespace GameServer.Monsters
         public int WaveClearHealPercent { get; init; }
 
         public List<EncounterWave> Waves { get; init; } = new();
+
+        // 마지막 웨이브를 끝낸 순간 방 안에 살아 있는 플레이어에게 하나씩 주는 아이템(열쇠 등). 비어 있으면 없다.
+        public string RewardItemId { get; init; } = string.Empty;
     }
 
     public class EncounterWave
@@ -39,9 +42,32 @@ namespace GameServer.Monsters
         public float Z { get; init; }
     }
 
+    // 열쇠가 있어야 들어갈 수 있는 방. Doors 앞에서 ItemId를 하나 쓰면 그 플레이어에게만 열리고, 맵을 벗어나기 전까지 유지된다.
+    // Area는 문 안쪽의 방이다 - 열지 않은 플레이어의 "밖에서 안으로" 이동을 거부한다.
+    public class KeyGateDefinition
+    {
+        public string GateId { get; init; } = string.Empty;
+        public string ItemId { get; init; } = string.Empty;
+        public SpawnArea Area { get; init; } = new();
+        public List<KeyGateDoor> Doors { get; init; } = new();
+
+        // 문에서 이 거리(m) 안에 있어야 열쇠를 쓸 수 있다.
+        public float UseRadius { get; init; } = 3f;
+
+        // 이 스폰 포인트의 몬스터를 잡으면 ItemId를 준다(막타를 친 사람과 그 방 안에 살아 있는 사람). 비어 있으면 없다.
+        public string DropPointId { get; init; } = string.Empty;
+    }
+
+    public class KeyGateDoor
+    {
+        public float X { get; init; }
+        public float Z { get; init; }
+    }
+
     public class EncounterFile
     {
         public List<EncounterDefinition> Encounters { get; init; } = new();
         public List<BossRewardDefinition> BossRewards { get; init; } = new();
+        public List<KeyGateDefinition> KeyGates { get; init; } = new();
     }
 }

@@ -22,6 +22,7 @@ namespace Incheol.Controller.Interaction
         private const string OpenActionLabel = "열기";
         private const string CloseActionLabel = "닫기";
         private const string LockedActionLabel = "잠김";
+        private const string KeyActionLabel = "열쇠로 열기";
 
         /// <summary>
         /// 문짝 하나의 설정과 런타임 상태. 열림 각도는 "로컬 회전 Y의 절대값"이고, 닫힘 각도는 Awake 시점의 로컬 회전 Y다.
@@ -54,6 +55,10 @@ namespace Incheol.Controller.Interaction
         private UI_InteractionPrompt interactionPrompt;
         private bool isOpen;
         private bool isLocked;
+        private bool isKeyLocked;
+
+        /// <summary>열쇠 문이 잠긴 상태에서 상호작용했을 때. 열쇠 사용 요청은 KeyGateView가 한다.</summary>
+        public event Action KeyRequested;
 
         public bool IsOpen => isOpen;
 
@@ -114,6 +119,12 @@ namespace Incheol.Controller.Interaction
                 return;
             }
 
+            if (isKeyLocked)
+            {
+                KeyRequested?.Invoke();
+                return;
+            }
+
             if (isOpen)
             {
                 Close();
@@ -157,7 +168,7 @@ namespace Incheol.Controller.Interaction
         // 지금 상태에 맞는 행동 문구로 바꾼다. 플레이어가 문 앞에 서 있으면 화면의 프롬프트 문구도 바로 바뀐다.
         private void RefreshActionLabel()
         {
-            interactionPrompt.SetActionLabel(isLocked ? LockedActionLabel : isOpen ? CloseActionLabel : OpenActionLabel);
+            interactionPrompt.SetActionLabel(isLocked ? LockedActionLabel : isKeyLocked ? KeyActionLabel : isOpen ? CloseActionLabel : OpenActionLabel);
         }
 
         /// <summary>
@@ -173,6 +184,22 @@ namespace Incheol.Controller.Interaction
             isLocked = locked;
 
             // 아직 Awake 전이면(비활성 오브젝트) Start가 문구를 정한다.
+            if (interactionPrompt != null)
+            {
+                RefreshActionLabel();
+            }
+        }
+
+        /// <summary>열쇠 문의 잠금. 잠그면 문을 닫는다.</summary>
+        public void SetKeyLocked(bool locked)
+        {
+            if (locked)
+            {
+                Close();
+            }
+
+            isKeyLocked = locked;
+
             if (interactionPrompt != null)
             {
                 RefreshActionLabel();

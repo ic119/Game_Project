@@ -73,6 +73,13 @@ namespace GameServer.Networking
             return statusCode is >= 200 and < 300;
         }
 
+        // 아이템을 수량과 상관없이 모두 삭제(던전 열쇠 회수). 없어도 성공이다.
+        public async Task<InternalApiResult> RemoveAllItemAsync(long characterId, string itemId, CancellationToken ct)
+        {
+            int? statusCode = await SendAsync(HttpMethod.Delete, $"/api/internal/characters/{characterId}/items/{Uri.EscapeDataString(itemId)}", null, "아이템 회수", characterId, ct);
+            return ToResult(statusCode);
+        }
+
         // 캐릭터 원본 데이터 조회(장비 변경 후 전투 스탯 재계산용). 사용자 AccessToken은 30분이면 만료되므로 입장 이후의
         // 재조회는 이 서버 간 경로로 한다. 실패하면 null(호출측은 이전 값을 유지한다).
         public async Task<CharacterSnapshot?> FetchCharacterAsync(long characterId, CancellationToken ct)

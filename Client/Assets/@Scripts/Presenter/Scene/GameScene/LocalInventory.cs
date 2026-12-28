@@ -156,6 +156,12 @@ namespace Incheol.Presenter.Scene
             items.Add(stack);
         }
 
+        /// <summary>itemId가 조건에 맞는 스택을 모두 제거한다. 하나라도 지웠으면 true.</summary>
+        public bool RemoveWhere(Predicate<string> match)
+        {
+            return items.RemoveAll(stack => match(stack.itemId)) > 0;
+        }
+
         /// <summary>itemId의 미장착 스택 수량을 1 줄이고, 0이 되면 제거한다. 해당 스택이 없으면 false.</summary>
         public bool ConsumeOne(string itemId)
         {

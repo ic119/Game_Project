@@ -1,3 +1,4 @@
+using GameServer.Items;
 using GameServer.Logging;
 using GameServer.Skills;
 using Microsoft.Extensions.Logging;
@@ -48,6 +49,20 @@ namespace GameServer.Networking
             EnqueueSave(characterId, "처치 보상", reward.ToString(),
                 ct => _mainServerApi.SaveKillRewardsAsync(reward.RewardId, reward.CharacterId, reward.Level, reward.Exp, reward.GoldGained, reward.Items, ct));
         }
+
+        // 던전 열쇠를 모두 회수한다. 지급(처치 보상 저장)과 같은 캐릭터별 순서에 넣어, 방금 준 열쇠보다 먼저 지워지지 않게 한다.
+        public void EnqueueKeyRevoke(long characterId)
+        {
+            foreach (string itemId in ItemCatalog.KeyItemIds)
+            {
+                EnqueueKeyRevoke(characterId, itemId);
+            }
+        }
+
+        // 문을 연 뒤에는 사용한 열쇠만 치운다 - 다른 문의 열쇠는 남긴다.
+        public void EnqueueKeyRevoke(long characterId, string itemId) =>
+            EnqueueSave(characterId, "열쇠 회수", $"CharacterId={characterId}, ItemId={itemId}",
+                ct => _mainServerApi.RemoveAllItemAsync(characterId, itemId, ct));
 
         // 스킬 상태(습득/등급/레벨/숙련도/핫바) 전체 저장을 같은 캐릭터별 순서로 예약한다. 처치 보상과 한 줄로 묶여 있어 입장 시
         // WaitForPendingAsync가 둘 다 기다린다(옛 스킬 상태를 읽고 시작하지 않게). 같은 상태를 다시 보내도 MainServer가 버전으로 걸러 중복 반영이 없다.

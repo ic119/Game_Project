@@ -116,6 +116,14 @@ namespace GameServer.Networking
                 return;
             }
 
+            // 열어 둔 열쇠 문은 그 맵을 벗어나면 다시 잠긴다.
+            previousRoom.ForgetKeyGates(playerId);
+
+            if (previousRoom.HasKeyGates)
+            {
+                _killRewardSaver.EnqueueKeyRevoke(playerId);
+            }
+
             // HP 등 나머지 전투 스탯은 PlayerInfo 인스턴스를 그대로 재사용해 유지하고, 위치/맵만 갱신한다.
             info.MapId = request.MapId;
             info.X = destination.X;

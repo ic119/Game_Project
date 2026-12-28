@@ -106,6 +106,7 @@ namespace GameServer.Networking
             {
                 _ = RespawnAfterDelayAsync(runtime.Point);
                 StartBossReward(runtime.Point, attackerId);
+                GrantKeyDrops(runtime.Point, attackerId);
             }
 
             if (runtime.IsSummon)

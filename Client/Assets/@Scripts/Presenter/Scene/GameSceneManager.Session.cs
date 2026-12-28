@@ -63,6 +63,9 @@ namespace Incheol.Presenter.Scene
         /// </summary>
         private void HandleGameServerEntered(GamePlayerInfo self)
         {
+            // 최초 입장, 맵 이동, 재접속이 모두 여기를 지난다. 서버가 회수하는 열쇠를 화면의 인벤토리에서도 지운다.
+            RemoveKeyItems();
+
             if (spawnedPlayerModel != null && IsLocalPlayer(self.PlayerId))
             {
                 WarpLocalPlayer(new Vector3(self.X, self.Y, self.Z), Quaternion.Euler(0f, self.RotationY, 0f));

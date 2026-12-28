@@ -1,4 +1,5 @@
 using System.Text.Json;
+using GameServer.Items;
 using GameServer.Logging;
 using GameServer.Navigation;
 using Microsoft.Extensions.Logging;
@@ -13,6 +14,7 @@ namespace GameServer.Monsters
         private static readonly JsonSerializerOptions JsonOptions = new() { PropertyNameCaseInsensitive = true };
         private static Dictionary<string, List<EncounterDefinition>>? _byMap;
         private static readonly Dictionary<string, List<BossRewardDefinition>> _rewardsByMap = new();
+        private static readonly Dictionary<string, List<KeyGateDefinition>> _gatesByMap = new();
 
         public static void EnsureLoaded()
         {
@@ -41,6 +43,10 @@ namespace GameServer.Monsters
                         List<BossRewardDefinition> rewards = ParseBossRewards(File.ReadAllText(path));
                         rewards.ForEach(Validate);
                         _rewardsByMap[mapId] = rewards;
+
+                        List<KeyGateDefinition> gates = ParseKeyGates(File.ReadAllText(path));
+                        gates.ForEach(Validate);
+                        _gatesByMap[mapId] = gates;
                         Log.LogInformation("방 봉쇄 전투 로드 완료 : {MapId} ({Count}개)", mapId, encounters.Count);
                     }
                     catch (Exception exception)
@@ -59,6 +65,17 @@ namespace GameServer.Monsters
         public static List<BossRewardDefinition> ParseBossRewards(string json) =>
             JsonSerializer.Deserialize<EncounterFile>(json, JsonOptions)?.BossRewards ?? new List<BossRewardDefinition>();
 
+        public static List<KeyGateDefinition> ParseKeyGates(string json) =>
+            JsonSerializer.Deserialize<EncounterFile>(json, JsonOptions)?.KeyGates ?? new List<KeyGateDefinition>();
+
+        private static void Validate(KeyGateDefinition gate)
+        {
+            if (string.IsNullOrEmpty(gate.GateId) || !ItemCatalog.Exists(gate.ItemId) || !gate.Area.IsDefined || gate.Doors.Count == 0)
+            {
+                throw new InvalidOperationException($"열쇠 문 '{gate.GateId}'의 설정이 올바르지 않습니다(gateId, itemId, area, doors).");
+            }
+        }
+
         private static void Validate(BossRewardDefinition reward)
         {
             if (string.IsNullOrEmpty(reward.RewardId) || string.IsNullOrEmpty(reward.BossPointId) || reward.DurationSeconds <= 0f
@@ -73,6 +90,11 @@ namespace GameServer.Monsters
         private static void Validate(EncounterDefinition encounter, NavGrid? grid)
         {
             string id = encounter.EncounterId;
+            if (!string.IsNullOrEmpty(encounter.RewardItemId) && !ItemCatalog.Exists(encounter.RewardItemId))
+            {
+                throw new InvalidOperationException($"전투 '{id}'의 보상 아이템 '{encounter.RewardItemId}'이 ItemDefinitions.json에 없습니다.");
+            }
+
             if (string.IsNullOrEmpty(id) || !encounter.Area.IsDefined || encounter.Waves.Count == 0)
             {
                 throw new InvalidOperationException($"전투 '{id}'에는 encounterId, area, waves가 모두 필요합니다.");
@@ -104,6 +126,12 @@ namespace GameServer.Monsters
         {
             EnsureLoaded();
             return _rewardsByMap.TryGetValue(mapId, out var rewards) ? rewards : new List<BossRewardDefinition>();
+        }
+
+        public static List<KeyGateDefinition> GetKeyGatesForMap(string mapId)
+        {
+            EnsureLoaded();
+            return _gatesByMap.TryGetValue(mapId, out var gates) ? gates : new List<KeyGateDefinition>();
         }
 
         public static List<EncounterDefinition> GetForMap(string mapId)

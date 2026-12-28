@@ -11,6 +11,7 @@
             "cooldownSeconds": 120.0,
             "failedCooldownSeconds": 10.0,
             "waveClearHealPercent": 20,
+            "rewardItemId": "key_dungeon_golem",
             "waves": [
                 { "spawns": [
                     { "monsterType": "RatAssassin", "x": -7.0, "z": 5.0 },
@@ -29,6 +30,21 @@
                     { "monsterType": "Specter", "x": -2.5, "z": 6.0 }
                 ] }
             ]
+        }
+    ],
+    "keyGates": [
+        {
+            "gateId": "Dungeon_GolemRoom",
+            "itemId": "key_dungeon_golem",
+            "area": { "centerX": 23.0, "centerZ": -14.05, "sizeX": 15.4, "sizeZ": 11.3 },
+            "doors": [ { "x": 15.0, "z": -14.1 }, { "x": 29.0, "z": -8.1 } ]
+        },
+        {
+            "gateId": "Dungeon_BossRoom",
+            "itemId": "key_dungeon_boss",
+            "area": { "centerX": 29.0, "centerZ": -36.45, "sizeX": 12.4, "sizeZ": 16.1 },
+            "doors": [ { "x": 29.0, "z": -28.1 } ],
+            "dropPointId": "Dungeon_Room8_Golem"
         }
     ],
     "bossRewards": [

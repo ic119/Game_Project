@@ -182,9 +182,16 @@ namespace GameServer.Networking
                     // 실제로 빠졌으면 체력/위치를 보관해 다시 입장할 때 이어받게 한다. 등록 해제보다 먼저 보관해야, 해제 직후
                     // 들어온 새 입장이 보관된 상태를 찾을 수 있다.
                     PlayerStateSnapshot? lastState = CaptureState();
-                    if (_room is { } room && room.Remove(playerId, this) && lastState is not null)
+                    bool left = _room is { } room && room.Remove(playerId, this);
+                    if (left && lastState is not null)
                     {
                         _disconnectedStates.Save(playerId, lastState);
+                    }
+
+                    // 접속이 끊기는 것도 던전을 나가는 것이다(게임 종료/로비/로그아웃/연결 끊김).
+                    if (left && _room is { HasKeyGates: true })
+                    {
+                        _killRewardSaver.EnqueueKeyRevoke(playerId);
                     }
 
                     // 퇴장 시 스킬 상태(접속 중 레벨업으로 얻은 스킬 등)를 저장한다. 새 세션이 이 상태를 넘겨받았어도 같은 버전은 MainServer가 걸러낸다.

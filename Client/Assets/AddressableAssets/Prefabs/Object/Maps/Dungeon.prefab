@@ -15932,6 +15932,8 @@ GameObject:
   - component: {fileID: 1240604122948027235}
   - component: {fileID: 6542021141461520790}
   - component: {fileID: 5221463686918096395}
+  - component: {fileID: 450208548702839617}
+  - component: {fileID: 4054314494783946331}
   m_Layer: 0
   m_Name: Dungeon
   m_TagString: Untagged
@@ -16027,6 +16029,39 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.MapIntro
   title: "\uC9C0\uD558 \uB358\uC804"
   subtitle: "\uAC00\uC7A5 \uAE4A\uC740 \uACF3\uC5D0 \uD751\uAE30\uC0AC\uAC00 \uC788\uB2E4"
+--- !u!114 &450208548702839617
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4698293593653839319}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 054c6122c3f90cb418c837588165c69e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.KeyGateView
+  gateId: Dungeon_GolemRoom
+  keyItemId: key_dungeon_golem
+  doors:
+  - {fileID: 919668363580190339}
+  - {fileID: 4619054685374176119}
+--- !u!114 &4054314494783946331
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4698293593653839319}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 054c6122c3f90cb418c837588165c69e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.KeyGateView
+  gateId: Dungeon_BossRoom
+  keyItemId: key_dungeon_boss
+  doors:
+  - {fileID: 372531323721224209}
 --- !u!1 &4815136785099559711
 GameObject:
   m_ObjectHideFlags: 0

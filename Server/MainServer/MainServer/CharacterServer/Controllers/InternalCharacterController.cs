@@ -68,6 +68,15 @@ namespace MainServer.CharacterServer.Controllers
             }
         }
 
+        // DELETE /api/internal/characters/{characterId}/items/{itemId} — 아이템을 수량과 상관없이 모두 삭제(던전 열쇠 회수).
+        [HttpDelete("{characterId:long}/items/{itemId}")]
+        public async Task<IActionResult> RemoveAllItem(long characterId, string itemId)
+        {
+            return await _characterService.RemoveAllItemAsync(characterId, itemId)
+                ? NoContent() // 204
+                : NotFound(new { message = "캐릭터를 찾을 수 없습니다." }); // 404
+        }
+
         // POST /api/internal/characters/{characterId}/items/{itemId}/consume — 소비 아이템(물약 등) 1개 차감.
         // GameServer가 효과(회복)를 적용하기 직전에 호출한다. 보유하지 않은 아이템이면 400.
         [HttpPost("{characterId:long}/items/{itemId}/consume")]

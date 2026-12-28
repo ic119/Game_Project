@@ -169,6 +169,29 @@ namespace GameServer.Networking
             }
         }
 
+
+        // 열쇠: 문 앞에 서 있을 때만 차감하고 그 문을 연다. 문이 열리면 남은 같은 열쇠도 모두 없앤다.
+        private async Task<UseItemFailReason> TryUseKeyAsync(long playerId, GameRoom room, string itemId, CancellationToken ct)
+        {
+            if (room.FindUsableKeyGate(playerId, itemId) is not { } gate)
+            {
+                return UseItemFailReason.NotUsable;
+            }
+
+            // 방금 받은 열쇠는 아직 저장 중일 수 있다 - 저장이 끝난 뒤에 차감한다.
+            await _killRewardSaver.WaitForPendingAsync(playerId, TimeSpan.FromSeconds(2), ct);
+            if (!await _mainServerApi.ConsumeItemAsync(playerId, itemId, ct))
+            {
+                return UseItemFailReason.Rejected;
+            }
+
+            room.OpenKeyGate(playerId, gate);
+
+            _killRewardSaver.EnqueueKeyRevoke(playerId, itemId);
+
+            return UseItemFailReason.None;
+        }
+
         // 성공이면 None, 아니면 거부 사유(클라이언트가 안내에 쓴다 - Game_UseItemResult.FailReason).
         private async Task<UseItemFailReason> TryUseItemAsync(long playerId, GameRoom room, string itemId, CancellationToken ct)
         {
@@ -178,6 +201,11 @@ namespace GameServer.Networking
                 return UseItemFailReason.TooFast;
             }
             _lastUseItemAtUtc = now;
+
+            if (room.IsKeyItem(itemId))
+            {
+                return await TryUseKeyAsync(playerId, room, itemId, ct);
+            }
 
             // 회복 아이템이 아니거나, 써도 효과가 없는 상태(사망/만피)면 차감하지 않는다.
             if (!ItemCatalog.TryGet(itemId, out ItemDefinition definition) || definition.HealPercent <= 0
