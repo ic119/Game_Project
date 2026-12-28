@@ -28,6 +28,25 @@ namespace Incheol.Presenter.Scene
             _ = SwapMapAsync(_newMapKey, _entryPointName);
         }
 
+        // 맵 로드 뒤의 단계들은 순식간에 끝나 글을 읽을 수 없으므로, 단계마다 이만큼은 화면에 남긴다.
+        private const float MapSwapStepSeconds = 0.4f;
+
+        // 맵 이동 로딩바에서 지도 로드가 차지하는 구간. 남은 구간은 뒤의 단계들이 나눠 채운다.
+        private const float MapLoadProgressEnd = 0.6f;
+
+        private static void ShowMapSwapStep(string description, float progress)
+        {
+            GameManager.Instance?.LoadingBarView?.UpdateTitle(description);
+            GameManager.Instance?.LoadingBarView?.UpdateProgress(progress);
+        }
+
+        private static string MapDisplayName(AddressableAssetKey mapKey) => mapKey switch
+        {
+            AddressableAssetKey.Dungeon => "던전",
+            AddressableAssetKey.Floor001 => "마을",
+            _ => "다음 지역"
+        };
+
         /// <summary>
         /// SwapMap의 실제 구현. 순서는 "새 맵 로드 -> 검증 -> 서버에 이동 요청 -> 서버 응답 대기 -> 승인되면 교체"다.
         /// 이전 맵은 서버가 승인한 뒤에야 제거한다. 그 전에 로드 실패/타임아웃/진입 지점 누락이면 요청을 보내지 않고 취소하고,
@@ -61,10 +80,9 @@ namespace Incheol.Presenter.Scene
             // 지연 구간에 걸어 둔 잠금(MapPortalController)을 풀기 전에 이미 이쪽 잠금이 걸려 있어 빈틈이 없다.
             InputBlocker.SetBlocked(this, true);
 
-            // LoadingBarView는 ObjectPoolManager가 씬 전환 없이 재사용하는 인스턴스라, BootstrapSceneManager가
-            // 마지막으로 남긴 타이틀("메인 씬으로 전환 준비 완료" 등)이 지워지지 않은 채 그대로 남아있다.
-            // 맵 전환에는 그 문구가 맞지 않으므로 빈 문자열로 지운다.
-            GameManager.Instance?.LoadingBarView?.UpdateTitle(string.Empty);
+            // LoadingBarView는 재사용되는 인스턴스라 이전에 남긴 문구가 그대로 있다. 첫 단계의 설명으로 덮어쓴다.
+            string mapName = MapDisplayName(_newMapKey);
+            ShowMapSwapStep($"{mapName}의 지도를 불러오는 중...", 0f);
 
             try
             {
@@ -81,7 +99,7 @@ namespace Incheol.Presenter.Scene
                 await AddressableAssetManager.Instance.WaitForLoadAsync(
                     newMapKeyString,
                     () => Time.unscaledTime - loadStartTime >= loadTimeoutSeconds,
-                    percentComplete => GameManager.Instance?.LoadingBarView?.UpdateProgress(percentComplete));
+                    percentComplete => GameManager.Instance?.LoadingBarView?.UpdateProgress(percentComplete * MapLoadProgressEnd));
 
                 if (this == null || localPlayerInstance == null)
                 {
@@ -95,6 +113,13 @@ namespace Incheol.Presenter.Scene
                     CancelMapSwap(timedOut
                         ? $"맵 로드 시간 초과({loadTimeoutSeconds:0}초) Key : {newMapKeyString}"
                         : $"맵 로드 실패 Key : {newMapKeyString}");
+                    return;
+                }
+
+                ShowMapSwapStep("도착할 위치를 확인하는 중...", MapLoadProgressEnd);
+                await Awaitable.WaitForSecondsAsync(MapSwapStepSeconds);
+                if (this == null || localPlayerInstance == null)
+                {
                     return;
                 }
 
@@ -126,6 +151,13 @@ namespace Incheol.Presenter.Scene
                 if (!GameServerConnectManager.Instance.IsConnected)
                 {
                     CancelMapSwap("서버와 연결되어 있지 않습니다.", showPopup: false);
+                    return;
+                }
+
+                ShowMapSwapStep($"서버에 {mapName} 이동을 요청하는 중...", 0.75f);
+                await Awaitable.WaitForSecondsAsync(MapSwapStepSeconds);
+                if (this == null || GameServerConnectManager.Instance == null || !GameServerConnectManager.Instance.IsConnected)
+                {
                     return;
                 }
 
@@ -162,12 +194,22 @@ namespace Incheol.Presenter.Scene
 
                     await Awaitable.NextFrameAsync();
                 }
+
+                // 맵은 이미 바뀌었다. 입력과 화면은 잠근 채로 마지막 안내를 보여준다.
+                if (swap.State == MapSwapState.Committed)
+                {
+                    ShowMapSwapStep("지형과 몬스터를 배치하는 중...", 0.9f);
+                    await Awaitable.WaitForSecondsAsync(MapSwapStepSeconds);
+                    ShowMapSwapStep($"{mapName}에 도착했습니다.", 1f);
+                    await Awaitable.WaitForSecondsAsync(MapSwapStepSeconds);
+                }
             }
             finally
             {
                 pendingMapSwap = null;
                 isSwappingMap = false;
                 InputBlocker.SetBlocked(this, false);
+                GameManager.Instance?.LoadingBarView?.UpdateTitle(string.Empty);
                 GameManager.Instance?.HideLoadingBar();
 
                 // 맵이 바뀌지 않았으면(취소) 아무 일도 하지 않는다.
@@ -326,8 +368,6 @@ namespace Incheol.Presenter.Scene
                     GameServerConnectManager.Instance.DispatchMapChangeEntities(ack);
                 }
             }
-
-            GameManager.Instance?.LoadingBarView?.UpdateProgress(1f);
         }
 
         /// <summary>
