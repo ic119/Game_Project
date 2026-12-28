@@ -25,4 +25,7 @@ public class MonsterData
 
     [Tooltip("보스 스킬 발동 연출(보스가 아니면 비워 둔다).")]
     public BossImpactData bossImpact = new BossImpactData();
+
+    [Tooltip("보스 등장/페이즈 전환 연출(보스가 아니면 끈다).")]
+    public BossPresentationData bossPresentation = new BossPresentationData();
 }

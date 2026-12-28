@@ -130,7 +130,14 @@ namespace Incheol.Modules
                 return;
             }
 
-            GameObject instance = ObjectPoolManager.Instance.Get(effect.key.ToString(), position, rotation);
+            string key = effect.key.ToString();
+            if (AddressableAssetManager.Instance == null || !AddressableAssetManager.Instance.GetHandler(key, out _))
+            {
+                ObjectPoolManager.Instance.Preload(key);
+                return;
+            }
+
+            GameObject instance = ObjectPoolManager.Instance.Get(key, position, rotation);
             if (instance == null)
             {
                 return;

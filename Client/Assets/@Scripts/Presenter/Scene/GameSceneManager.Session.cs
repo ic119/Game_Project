@@ -81,7 +81,7 @@ namespace Incheol.Presenter.Scene
 
             // 최초 입장이 확인된 시점이 로비에서 이어받은 로딩의 끝이다(맵 이동/재접속 때는 이미 숨긴 뒤라 아무 일도 하지 않는다).
             // 위 반영과 상관없이 입장 자체는 끝났으므로 반드시 닫는다 - 반영 조건 때문에 건너뛰면 로딩바가 타임아웃까지 남는다.
-            _ = loadingTracker.CompleteAsync();
+            _ = CompleteLoadingAsync();
         }
 
         /// <summary>

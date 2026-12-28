@@ -169,6 +169,12 @@ namespace Incheol.Presenter.Scene
                 isSwappingMap = false;
                 InputBlocker.SetBlocked(this, false);
                 GameManager.Instance?.HideLoadingBar();
+
+                // 맵이 바뀌지 않았으면(취소) 아무 일도 하지 않는다.
+                if (this != null)
+                {
+                    PlayMapIntro();
+                }
             }
         }
 

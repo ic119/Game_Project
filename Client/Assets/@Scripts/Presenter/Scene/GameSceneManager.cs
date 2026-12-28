@@ -21,6 +21,7 @@ namespace Incheol.Presenter.Scene
         private MiniMapController miniMapController;
         private UI_ChatView chatView;
         private UI_MonsterTargetView monsterTargetView;
+        private UI_BossHudView bossHudView;
         private UI_DropItemPopupView dropItemPopupView;
         private UI_PlayerRespawnPopupView respawnPopupView;
 
@@ -218,6 +219,7 @@ namespace Incheol.Presenter.Scene
         {
             InputBlocker.SetBlocked(this, false);
 
+            UnbindBossHud();
             loadingTracker.Hide();
 
             if (gameSceneView != null)
@@ -349,6 +351,8 @@ namespace Incheol.Presenter.Scene
                         instance.TryGetComponent(out gameSceneView);
                         instance.TryGetComponent(out chatView);
                         instance.TryGetComponent(out monsterTargetView);
+                        instance.TryGetComponent(out bossHudView);
+                        BindBossHud();
                         instance.TryGetComponent(out dropItemPopupView);
                         instance.TryGetComponent(out respawnPopupView);
                         if (respawnPopupView != null)

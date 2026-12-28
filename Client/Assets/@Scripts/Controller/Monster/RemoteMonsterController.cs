@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using Incheol.Models.Define;
 using Incheol.Modules.Networking;
 using Incheol.Utils;
@@ -199,6 +200,33 @@ namespace Incheol.Controller
 
             animator.SetInteger(AttackIndexHash, attackIndex);
             animator.SetTrigger(AttackHash);
+        }
+
+        /// <summary>작게 시작해 원래 크기로 솟아난다.</summary>
+        public void PlayAppear(float seconds)
+        {
+            Vector3 fullScale = transform.localScale;
+            transform.localScale = fullScale * 0.2f;
+            transform.DOScale(fullScale, seconds).SetEase(Ease.OutBack).SetLink(gameObject);
+        }
+
+        /// <summary>delay 뒤에 seconds 동안 줄어들어 사라진다. 줄어들기 시작할 때 onStart를 부른다.</summary>
+        public void PlayVanish(float delay, float seconds, Action onStart)
+        {
+            transform.DOKill();
+            transform.DOScale(Vector3.zero, seconds)
+                .SetDelay(delay)
+                .SetEase(Ease.InBack)
+                .OnStart(() => onStart?.Invoke())
+                .SetLink(gameObject);
+        }
+
+        public void PlayTaunt()
+        {
+            if (animator != null && animatorParameterHashes.Contains(TauntHash))
+            {
+                animator.SetTrigger(TauntHash);
+            }
         }
 
         /// <summary>

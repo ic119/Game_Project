@@ -258,6 +258,13 @@ namespace Incheol.Presenter.Scene
         /// </summary>
         private void HandleMonsterTargeted(RemoteMonsterController targetMonster)
         {
+            // 보스는 전용 체력바가 있으므로 일반 대상 정보창에는 띄우지 않는다.
+            if (bossHudView != null && bossHudView.IsShowingBoss(targetMonster))
+            {
+                monsterTargetView?.ClearTarget();
+                return;
+            }
+
             monsterTargetView?.BindTarget(targetMonster);
 
             if (targetMonster != null)

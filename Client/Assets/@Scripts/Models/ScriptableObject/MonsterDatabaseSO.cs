@@ -14,6 +14,13 @@ namespace Incheol.Models.SO
     {
         public List<MonsterData> monsters = new List<MonsterData>();
 
+        [Header("공통 등장/소멸 연출")]
+        [Tooltip("보스가 아닌 몬스터가 생길 때 발밑에서 재생한다.")]
+        public BossImpactEffect appearEffect = new BossImpactEffect();
+
+        [Tooltip("죽은 몬스터가 사라지기 시작할 때 재생한다.")]
+        public BossImpactEffect vanishEffect = new BossImpactEffect();
+
         private Dictionary<string, MonsterData> monsterDictionary;
 
         /// <summary>

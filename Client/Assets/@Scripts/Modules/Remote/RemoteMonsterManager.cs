@@ -72,6 +72,8 @@ namespace Incheol.Modules
 
         private void OnDisable()
         {
+            RestoreTimeScale();
+
             if (GameServerConnectManager.Instance == null)
             {
                 return;
@@ -94,6 +96,11 @@ namespace Incheol.Modules
             AddressableDatabaseLoader.Load(this, DatabaseAddressableName, (MonsterDatabaseSO loaded) =>
             {
                 database = loaded;
+                if (ObjectPoolManager.Instance != null)
+                {
+                    Preload(database.appearEffect);
+                    Preload(database.vanishEffect);
+                }
 
                 // DB 로드가 끝나기 전에 도착해 대기 중이던 스폰 요청(주로 Game_EnterAck의 ExistingMonsters)을 그제서야 처리한다.
                 while (pendingSpawnQueue.Count > 0)
@@ -192,6 +199,8 @@ namespace Incheol.Modules
                 controller.Warp(new Vector3(info.X, info.Y, info.Z), info.RotationY);
 
                 remoteMonsters[info.MonsterId] = controller;
+                PlayAppearance(controller, monsterData);
+                AttachBossEncounter(controller, monsterData);
             });
         }
 
@@ -315,6 +324,7 @@ namespace Incheol.Modules
             remoteMonsters.Remove(packet.MonsterId);
             ReleaseBossVisuals(packet.MonsterId);
             controller.PlayDeath();
+            PlayVanishing(controller);
             Destroy(controller.gameObject, dieAnimationDuration);
         }
 
