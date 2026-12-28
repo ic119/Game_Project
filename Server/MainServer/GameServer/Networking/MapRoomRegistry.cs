@@ -35,7 +35,8 @@ namespace GameServer.Networking
         {
             return _rooms.GetOrAdd(mapId, id => new Lazy<GameRoom>(
                 () => new GameRoom(id, MonsterSpawnCatalog.GetPointsForMap(id), _serverLifetimeCt, _rewardSaver, EncounterCatalog.GetForMap(id),
-                    EncounterCatalog.GetBossRewardsForMap(id), EncounterCatalog.GetKeyGatesForMap(id)),
+                    EncounterCatalog.GetBossRewardsForMap(id), EncounterCatalog.GetKeyGatesForMap(id),
+                    EncounterCatalog.GetDeathReturnForMap(id)),
                 LazyThreadSafetyMode.ExecutionAndPublication)).Value;
         }
     }

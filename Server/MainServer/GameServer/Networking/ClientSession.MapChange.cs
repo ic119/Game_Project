@@ -10,6 +10,7 @@ using System.Threading.Channels;
 using GameServer.Combat;
 using GameServer.Items;
 using GameServer.Maps;
+using GameServer.Monsters;
 using Shared.Networking;
 using Shared.Networking.Packets;
 
@@ -85,7 +86,14 @@ namespace GameServer.Networking
             // 사망 중에는 맵을 옮기지 않는다 - 부활 제한 시간 타이머(GameRoom.AutoReviveAfterTimeoutAsync)이 사망한 방에 걸려 있어,
             // 다른 방으로 옮겨 가면 부활 알림이 새 방에 전달되지 않는다. 클라이언트도 사망 중에는 포탈을 막지만, 로딩하는 사이에
             // 죽었을 수 있다 - 응답이 없으면 클라이언트가 계속 기다리므로 반드시 거부 응답을 보낸다.
-            if (info.CurrentHp <= 0)
+            // 예외는 던전 공략 실패다: 그 맵이 정한 귀환 맵으로는 포탈 없이 옮기며 부활시킨다.
+            DeathReturnDefinition? failureReturn = info.CurrentHp <= 0 ? previousRoom.DeathReturn : null;
+            if (failureReturn?.TargetMapId != request.MapId)
+            {
+                failureReturn = null;
+            }
+
+            if (info.CurrentHp <= 0 && failureReturn is null)
             {
                 RejectMapChange(request.MapId, MapChangeRejectReason.Dead, $"[GameServer] 맵 이동 거부 (PlayerId={playerId}) : 사망 중, {previousMapId} -> {request.MapId}");
                 return;
@@ -104,7 +112,7 @@ namespace GameServer.Networking
                 return;
             }
 
-            if (portal?.Destination is not { } destination)
+            if ((failureReturn?.Destination ?? portal?.Destination) is not { } destination)
             {
                 RejectMapChange(request.MapId, MapChangeRejectReason.NotAtPortal, $"[GameServer] 맵 이동 거부 (PlayerId={playerId}) : {previousMapId} -> {request.MapId}, 위치=({info.X:F1},{info.Z:F1})");
                 return;
@@ -122,6 +130,11 @@ namespace GameServer.Networking
             if (previousRoom.HasKeyGates)
             {
                 _killRewardSaver.EnqueueKeyRevoke(playerId);
+            }
+
+            if (failureReturn is not null)
+            {
+                GameRoom.RestoreForDeathReturn(info);
             }
 
             // HP 등 나머지 전투 스탯은 PlayerInfo 인스턴스를 그대로 재사용해 유지하고, 위치/맵만 갱신한다.

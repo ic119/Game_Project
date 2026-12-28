@@ -236,6 +236,7 @@ namespace Incheol.Presenter.Scene
             if (respawnPopupView != null)
             {
                 respawnPopupView.ReviveSelected -= HandleReviveSelected;
+                respawnPopupView.DungeonFailureConfirmed -= HandleDungeonFailureConfirmed;
             }
 
             mapPresenter.Dispose();
@@ -358,6 +359,7 @@ namespace Incheol.Presenter.Scene
                         if (respawnPopupView != null)
                         {
                             respawnPopupView.ReviveSelected += HandleReviveSelected;
+                            respawnPopupView.DungeonFailureConfirmed += HandleDungeonFailureConfirmed;
                         }
 
                         instance.TryGetComponent(out UI_MapViewPopupView mapViewPopupView);

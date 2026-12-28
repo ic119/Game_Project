@@ -10,6 +10,7 @@ using System.Threading.Channels;
 using GameServer.Combat;
 using GameServer.Items;
 using GameServer.Maps;
+using GameServer.Monsters;
 using GameServer.Skills;
 using Shared.Networking;
 using Shared.Networking.Packets;
@@ -189,8 +190,20 @@ namespace GameServer.Networking
         //   인정한 위치라 순간이동이 되지 않는다. 다른 맵으로 들어오면(로비에서 새로 시작 등) 그 맵의 부활 지점에서 시작한다.
         private static void RestorePreviousState(PlayerInfo info, PlayerStateSnapshot? state)
         {
-            if (state is null || state.CurrentHp <= 0)
+            if (state is null)
             {
+                return;
+            }
+
+            if (state.CurrentHp <= 0)
+            {
+                // 던전에서 죽은 채 다시 연결하면 사망 상태를 이어받는다 - 재접속으로 던전 안에서 되살아날 수 없다.
+                if (state.MapId == info.MapId && EncounterCatalog.GetDeathReturnForMap(info.MapId) is not null)
+                {
+                    info.CurrentHp = 0;
+                    (info.X, info.Y, info.Z, info.RotationY) = (state.X, state.Y, state.Z, state.RotationY);
+                }
+
                 return;
             }
 

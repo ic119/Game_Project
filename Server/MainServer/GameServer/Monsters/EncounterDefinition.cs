@@ -69,5 +69,6 @@ namespace GameServer.Monsters
         public List<EncounterDefinition> Encounters { get; init; } = new();
         public List<BossRewardDefinition> BossRewards { get; init; } = new();
         public List<KeyGateDefinition> KeyGates { get; init; } = new();
+        public DeathReturnDefinition? DeathReturn { get; init; }
     }
 }

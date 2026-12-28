@@ -22,10 +22,11 @@ namespace Incheol.Presenter.Scene
         /// GameSceneManager/UI_GameScene/GameServerConnectManager 접속은 그대로 유지된다.
         /// 맵/엔트리포인트 이름은 전부 인자로 받으므로, 새 맵을 추가할 때 이 메서드 자체는 건드릴 필요 없이
         /// AddressableAssetKey에 항목을 추가하고 MapPortalController에서 그 키를 가리키기만 하면 된다.
+        /// allowWhenDead는 던전 공략 실패 귀환에만 쓴다 - 그 밖의 맵 이동은 사망 중이면 서버가 거부한다.
         /// </summary>
-        public void SwapMap(AddressableAssetKey _newMapKey, string _entryPointName = "RespawnPoint")
+        public void SwapMap(AddressableAssetKey _newMapKey, string _entryPointName = "RespawnPoint", bool allowWhenDead = false)
         {
-            _ = SwapMapAsync(_newMapKey, _entryPointName);
+            _ = SwapMapAsync(_newMapKey, _entryPointName, allowWhenDead);
         }
 
         // 맵 로드 뒤의 단계들은 순식간에 끝나 글을 읽을 수 없으므로, 단계마다 이만큼은 화면에 남긴다.
@@ -59,7 +60,7 @@ namespace Incheol.Presenter.Scene
         /// try/finally로 감싸 어떤 경로로 리턴하든(성공/실패/조기 취소) isSwappingMap 해제, 입력 잠금 해제, 로딩바 숨김이
         /// 항상 실행되도록 보장한다 - 맵이 늘어나 이 메서드에 실패 분기가 추가되더라도 깜빡할 여지가 없다.
         /// </summary>
-        private async Awaitable SwapMapAsync(AddressableAssetKey _newMapKey, string _entryPointName)
+        private async Awaitable SwapMapAsync(AddressableAssetKey _newMapKey, string _entryPointName, bool allowWhenDead)
         {
             if (AddressableAssetManager.Instance == null || localPlayerInstance == null)
             {
@@ -132,7 +133,7 @@ namespace Incheol.Presenter.Scene
 
                 // 로딩하는 사이 사망했으면 요청하지 않는다 - 서버도 사망 중 맵 이동을 거부한다(사망 처리는 별도로 진행되므로
                 // 안내 팝업은 띄우지 않는다).
-                if (spawnedPlayerModel != null && spawnedPlayerModel.IsDead)
+                if (!allowWhenDead && spawnedPlayerModel != null && spawnedPlayerModel.IsDead)
                 {
                     DebugLogManager.GenerateErrorMessage<GameSceneManager>($"맵 로딩 중 사망해 맵 이동을 취소합니다. 요청한 맵 : {newMapKeyString}");
                     return;

@@ -15,6 +15,7 @@ namespace GameServer.Monsters
         private static Dictionary<string, List<EncounterDefinition>>? _byMap;
         private static readonly Dictionary<string, List<BossRewardDefinition>> _rewardsByMap = new();
         private static readonly Dictionary<string, List<KeyGateDefinition>> _gatesByMap = new();
+        private static readonly Dictionary<string, DeathReturnDefinition> _deathReturnByMap = new();
 
         public static void EnsureLoaded()
         {
@@ -47,6 +48,13 @@ namespace GameServer.Monsters
                         List<KeyGateDefinition> gates = ParseKeyGates(File.ReadAllText(path));
                         gates.ForEach(Validate);
                         _gatesByMap[mapId] = gates;
+
+                        if (ParseDeathReturn(File.ReadAllText(path)) is { } deathReturn)
+                        {
+                            Validate(deathReturn);
+                            _deathReturnByMap[mapId] = deathReturn;
+                        }
+
                         Log.LogInformation("방 봉쇄 전투 로드 완료 : {MapId} ({Count}개)", mapId, encounters.Count);
                     }
                     catch (Exception exception)
@@ -67,6 +75,17 @@ namespace GameServer.Monsters
 
         public static List<KeyGateDefinition> ParseKeyGates(string json) =>
             JsonSerializer.Deserialize<EncounterFile>(json, JsonOptions)?.KeyGates ?? new List<KeyGateDefinition>();
+
+        public static DeathReturnDefinition? ParseDeathReturn(string json) =>
+            JsonSerializer.Deserialize<EncounterFile>(json, JsonOptions)?.DeathReturn;
+
+        private static void Validate(DeathReturnDefinition deathReturn)
+        {
+            if (string.IsNullOrEmpty(deathReturn.TargetMapId) || deathReturn.Destination is null)
+            {
+                throw new InvalidOperationException("deathReturn에는 targetMapId와 destination이 모두 필요합니다.");
+            }
+        }
 
         private static void Validate(KeyGateDefinition gate)
         {
@@ -132,6 +151,13 @@ namespace GameServer.Monsters
         {
             EnsureLoaded();
             return _gatesByMap.TryGetValue(mapId, out var gates) ? gates : new List<KeyGateDefinition>();
+        }
+
+        // 이 맵에서 죽으면 공략 실패로 내보내는 맵인지. 아니면 null(그 맵에서 부활한다).
+        public static DeathReturnDefinition? GetDeathReturnForMap(string mapId)
+        {
+            EnsureLoaded();
+            return _deathReturnByMap.GetValueOrDefault(mapId);
         }
 
         public static List<EncounterDefinition> GetForMap(string mapId)

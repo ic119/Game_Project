@@ -15,6 +15,10 @@ namespace GameServer.Networking
     public partial class GameRoom
     {
         #region Method - Player Health
+        // 값이 있는 맵(던전)에서는 사망하면 공략 실패다: 자동/선택 부활 없이 사망한 채로 두고, 플레이어가 확인을 눌러
+        // 지정한 맵으로 이동할 때 부활시킨다(ClientSession.HandleMapChangeRequest).
+        public DeathReturnDefinition? DeathReturn { get; }
+
         // 플레이어 HP는 서버(이 GameRoom)가 유일한 권위다. 피해/레벨업/사망/부활은 모두 여기서 계산하고,
         // 클라이언트에는 결과(최종 피해량, 남은 체력)만 보낸다 - 클라이언트가 계산하던 예전 방식은
         // 피격을 무시하는 변조 클라이언트가 무적이 될 수 있었고, 서버/클라이언트 HP가 서로 어긋났다.
@@ -238,7 +242,9 @@ namespace GameServer.Networking
         // 사망 중에는 맵 이동이 막혀 있으므로(ClientSession.HandleMapChangeRequest) 다른 방으로 옮겨 갔을 일은 없다.
         private Task AutoReviveAfterTimeoutAsync(PlayerInfo player)
         {
-            return RunScheduledReviveAsync(player, ReviveTimeout, inPlace: false, chosen: false);
+            return DeathReturn is not null
+                ? Task.CompletedTask
+                : RunScheduledReviveAsync(player, ReviveTimeout, inPlace: false, chosen: false);
         }
 
         // delay 뒤 player를 부활시키도록 예약한다. 이미 예약이 있으면 취소하고 이것으로 교체한다.
@@ -271,7 +277,7 @@ namespace GameServer.Networking
         // 고른 방식(마을 TownReviveDelay / 제자리 InPlaceReviveDelay)의 대기 시간 뒤로 부활을 예약한다.
         public bool TryReviveByRequest(long playerId, bool inPlace)
         {
-            if (!_players.TryGetValue(playerId, out var entry))
+            if (DeathReturn is not null || !_players.TryGetValue(playerId, out var entry))
             {
                 return false;
             }
@@ -308,6 +314,18 @@ namespace GameServer.Networking
             catch (ObjectDisposedException)
             {
                 // 예약이 방금 끝나 이미 정리됐다 - 그 경로가 부활을 처리한다.
+            }
+        }
+
+        // 공략에 실패한 플레이어를 방에서 뺀 뒤, 다른 맵에 들이기 전에 체력/마나를 채운다. 새 맵 승인(Game_MapChangeAck)에
+        // 담겨 가므로 따로 알리지 않는다.
+        public static void RestoreForDeathReturn(PlayerInfo player)
+        {
+            lock (player)
+            {
+                player.CurrentHp = player.MaxHp;
+                player.CurrentMp = player.MaxMp;
+                player.ManaRegenRemainder = 0f;
             }
         }
 

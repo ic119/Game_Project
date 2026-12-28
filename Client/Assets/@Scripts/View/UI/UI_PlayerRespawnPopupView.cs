@@ -24,6 +24,19 @@ namespace Incheol.View.UI
         /// </summary>
         public event Action<bool> ReviveSelected;
 
+        /// <summary>
+        /// 던전 공략 실패 팝업(ShowDungeonFailed)에서 확인을 눌렀을 때 발생
+        /// </summary>
+        public event Action DungeonFailureConfirmed;
+
+        // 던전 공략 실패 팝업으로 떠 있으면 true. 마을 부활 버튼이 "확인" 버튼 역할을 한다.
+        private bool isDungeonFailure;
+
+        // 확인 버튼으로 바꾸기 전 마을 부활 버튼의 문구
+        private TextMeshProUGUI townButtonLabel;
+        private string townButtonText;
+        private Vector2 townButtonPosition;
+
         // 카운트다운 중일 경우 true
         private bool isCountingDown;
 
@@ -40,6 +53,13 @@ namespace Incheol.View.UI
         #region LifeCycle
         private void Awake()
         {
+            if (townReviveButton != null)
+            {
+                townButtonPosition = ((RectTransform)townReviveButton.transform).anchoredPosition;
+                townButtonLabel = townReviveButton.GetComponentInChildren<TextMeshProUGUI>(true);
+                townButtonText = townButtonLabel != null ? townButtonLabel.text : null;
+            }
+
             Hide();
 
             if (townReviveButton != null)
@@ -85,6 +105,7 @@ namespace Incheol.View.UI
         /// </summary>
         public void Show()
         {
+            SetDungeonFailureMode(false);
             isCountingDown = false;
             remainingSeconds = 0f;
             displayedSeconds = -1;
@@ -104,6 +125,43 @@ namespace Incheol.View.UI
             if (contentsText != null)
             {
                 contentsText.text = "부활방식을 골라주세요";
+            }
+        }
+
+        /// <summary>
+        /// 던전 공략 실패를 알리고 확인 버튼 하나만 보여 준다. 부활은 확인 뒤 마을로 이동하면서 일어난다.
+        /// 이동이 실패하면 다시 누를 수 있도록 버튼은 잠그지 않는다(중복 이동은 GameSceneManager가 막는다).
+        /// </summary>
+        public void ShowDungeonFailed()
+        {
+            Show();
+            SetDungeonFailureMode(true);
+
+            if (contentsText != null)
+            {
+                contentsText.text = "던전 공략에 실패했습니다";
+            }
+        }
+
+        private void SetDungeonFailureMode(bool _enabled)
+        {
+            isDungeonFailure = _enabled;
+
+            if (inPlaceReviveButton != null)
+            {
+                inPlaceReviveButton.gameObject.SetActive(!_enabled);
+            }
+
+            if (townReviveButton != null)
+            {
+                // 버튼이 하나뿐이면 가운데에 둔다.
+                ((RectTransform)townReviveButton.transform).anchoredPosition =
+                    _enabled ? new Vector2(0f, townButtonPosition.y) : townButtonPosition;
+            }
+
+            if (townButtonLabel != null)
+            {
+                townButtonLabel.text = _enabled ? "확인" : townButtonText;
             }
         }
 
@@ -168,6 +226,12 @@ namespace Incheol.View.UI
         {
             if (isCountingDown)
             { 
+                return;
+            }
+
+            if (isDungeonFailure)
+            {
+                DungeonFailureConfirmed?.Invoke();
                 return;
             }
 

@@ -141,6 +141,15 @@ namespace Incheol.Presenter.Scene
         }
 
         /// <summary>
+        /// 던전 공략 실패 팝업에서 확인을 눌렀을 때 던전 포털이 있는 마을로 이동한다. 서버가 이 이동을 승인하면서 부활시키고
+        /// 도착 위치(던전 포털 앞)를 정한다. 이동에 실패하면 팝업이 남아 있어 다시 누를 수 있다.
+        /// </summary>
+        private void HandleDungeonFailureConfirmed()
+        {
+            SwapMap(AddressableAssetKey.Floor001, allowWhenDead: true);
+        }
+
+        /// <summary>
         /// 서버가 나를 부활시켰을 때(Game_PlayerRevived - 선택한 마을/제자리 부활, 또는 제한 시간 초과로 인한 마을 부활)
         /// 서버가 정한 부활 위치로 옮긴 뒤 체력을 반영하고 조작을 다시 켠다. 서버도 이미 그 위치를 내 위치로 알고 있으므로 이후 이동 검증의 기준점과 일치한다.
         /// </summary>
@@ -192,7 +201,13 @@ namespace Incheol.Presenter.Scene
             SetLocalPlayerControlEnabled(!spawnedPlayerModel.IsDead);
 
             // 사망하면 부활까지 남은 시간을 팝업으로 보여주고, 부활하면(서버 부활 알림, 또는 재접속으로 살아 있는 상태로 입장) 닫는다.
-            if (spawnedPlayerModel.IsDead)
+            // 던전에서는 부활 방식을 고르지 않고 공략 실패로 마을에 돌아간다(서버의 Encounters/Dungeon.json deathReturn).
+            if (spawnedPlayerModel.IsDead && currentMapId == nameof(AddressableAssetKey.Dungeon))
+            {
+                chatView?.AddChatMessage("시스템", "던전 공략에 실패했습니다.");
+                respawnPopupView?.ShowDungeonFailed();
+            }
+            else if (spawnedPlayerModel.IsDead)
             {
                 chatView?.AddChatMessage("시스템", "사망했습니다. 부활 방식을 선택하세요.");
                 respawnPopupView?.Show();
