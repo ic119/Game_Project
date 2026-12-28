@@ -99,6 +99,9 @@ namespace Incheol.View.UI
         // 선택할 때의 itemId. 인벤토리가 다시 그려진 뒤에도 그 슬롯이 같은 아이템인지(=선택을 유지해도 되는지) 판단하는 기준이다.
         private string selectedItemId = null;
 
+        // 마지막 RefreshInventory가 받은 미장착 스택. 탭을 바꿀 때 서버/GameSceneManager를 거치지 않고 이 목록을 다시 걸러 그린다.
+        private IReadOnlyList<InventoryItemStack> unequippedItems = new List<InventoryItemStack>();
+
         public InventoryTabType CurrentTab => currentTab;
         public UI_InventorySlot SelectedSlot => selectedSlot;
 
@@ -223,8 +226,21 @@ namespace Incheol.View.UI
 
         public void SelectTab(InventoryTabType _tab)
         {
+            bool changed = currentTab != _tab;
             currentTab = _tab;
             tabBar.ShowSelected(currentTab);
+
+            if (changed)
+            {
+                // 칸에 다른 아이템이 들어오므로 일반 칸의 선택은 푼다. 좌측 장비 슬롯의 선택은 탭과 무관해 그대로 둔다.
+                if (selectedSlot != null && selectedSlot.SlotType == InventorySlotType.Inventory)
+                {
+                    ClearSelection();
+                }
+
+                RenderInventoryGrid();
+            }
+
             OnTabChanged?.Invoke(_tab);
         }
 
@@ -249,8 +265,9 @@ namespace Incheol.View.UI
 
             SetCurrency(_gold, 0);
 
-            InventoryStackPartitioner.Partition(_items, out List<InventoryItemStack> unequippedItems,
+            InventoryStackPartitioner.Partition(_items, out List<InventoryItemStack> unequipped,
                 out Dictionary<EquipmentSlotType, InventoryItemStack> equippedBySlot);
+            unequippedItems = unequipped;
 
             equipmentPanel.Refresh(equippedBySlot, _itemLookup);
 
@@ -264,18 +281,29 @@ namespace Incheol.View.UI
                 }
             }
 
-            int itemCount = unequippedItems.Count;
+            RenderInventoryGrid();
+
+            // 용량은 탭과 무관하게 가방에 든 전체 칸 수다.
+            SetCapacity(unequippedItems.Count, inventorySlots.Count);
+
+            SyncSelectionAfterRefresh();
+        }
+
+        // 현재 탭에 해당하는 스택만 앞 칸부터 채우고 남은 칸은 비운다.
+        private void RenderInventoryGrid()
+        {
+            List<InventoryItemStack> visibleItems = InventoryTabFilter.Filter(unequippedItems, currentTab, itemLookup);
 
             for (int i = 0; i < inventorySlots.Count; i++)
             {
-                if (i >= itemCount)
+                if (i >= visibleItems.Count)
                 {
                     inventorySlots[i].ClearSlot();
                     continue;
                 }
 
-                InventoryItemStack stack = unequippedItems[i];
-                ItemData itemData = _itemLookup?.Invoke(stack.itemId);
+                InventoryItemStack stack = visibleItems[i];
+                ItemData itemData = itemLookup?.Invoke(stack.itemId);
 
                 if (itemData != null)
                 {
@@ -286,10 +314,6 @@ namespace Incheol.View.UI
                     inventorySlots[i].SetItem(stack.itemId, stack.itemId, null, stack.count, ItemGrade.Common);
                 }
             }
-
-            SetCapacity(itemCount, inventorySlots.Count);
-
-            SyncSelectionAfterRefresh();
         }
 
         /// <summary>
