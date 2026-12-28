@@ -253,6 +253,23 @@ namespace Incheol.Controller
             isShaking = true;
         }
 
+        // ShakeAt: 추적 대상(내 캐릭터)이 이 거리 안이면 그대로 흔들고, 바깥 거리까지 선형으로 약해진다.
+        private const float FullShakeDistance = 6f;
+        private const float NoShakeDistance = 18f;
+
+        /// <summary>월드의 한 지점에서 일어난 충격으로 흔든다(보스 타격 등). 내 캐릭터에서 멀수록 약해진다.</summary>
+        public void ShakeAt(Vector3 source, float amplitude, float duration)
+        {
+            float falloff = 1f;
+            if (follow != null && follow.FollowTarget != null)
+            {
+                float distance = Vector3.Distance(source, follow.FollowTarget.position);
+                falloff = Mathf.InverseLerp(NoShakeDistance, FullShakeDistance, distance);
+            }
+
+            Shake(amplitude * falloff, duration);
+        }
+
         private float RemainingShakeRatio()
         {
             return shakeDuration > 0f ? Mathf.Clamp01(1f - (Time.time - shakeStartTime) / shakeDuration) : 0f;

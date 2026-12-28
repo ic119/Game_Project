@@ -22,4 +22,7 @@ public class MonsterData
     [Tooltip("몬스터 등급(표시용). ItemGrade를 그대로 재사용한다 - 등급 색상(ItemGradeUtils.GetGradeColor) 등 " +
         "기존 등급 표현 로직을 몬스터 UI(네임플레이트/도감 등)에도 그대로 적용할 수 있다.")]
     public ItemGrade grade = ItemGrade.Common;
+
+    [Tooltip("보스 스킬 발동 연출(보스가 아니면 비워 둔다).")]
+    public BossImpactData bossImpact = new BossImpactData();
 }

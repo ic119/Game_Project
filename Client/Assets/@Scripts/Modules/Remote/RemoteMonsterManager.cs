@@ -14,7 +14,7 @@ namespace Incheol.Modules
     /// 피격(Game_MonsterDamageBroadcast)/사망(Game_MonsterDieBroadcast) 이벤트를 받아 몬스터 프리팹을 스폰/갱신/제거한다.
     /// RemotePlayerManager와 같은 패턴이다: GameScene 동안만 존재하면 되므로 PersistAcrossScenes를 쓰지 않는다.
     /// </summary>
-    public class RemoteMonsterManager : SingletonObject<RemoteMonsterManager>
+    public partial class RemoteMonsterManager : SingletonObject<RemoteMonsterManager>
     {
         private const string DatabaseAddressableName = "MonsterDatabaseSO";
 
@@ -328,6 +328,8 @@ namespace Incheol.Modules
                 groundReferenceY = controller.transform.position.y;
             }
 
+            PrepareBossImpact(packet, controller);
+
             float durationSeconds = packet.DurationMs / 1000f;
             var center = new Vector3(packet.CenterX, groundReferenceY, packet.CenterZ);
 
@@ -373,6 +375,7 @@ namespace Incheol.Modules
             if (packet.Executed && remoteMonsters.TryGetValue(packet.MonsterId, out RemoteMonsterController controller) && controller != null)
             {
                 controller.PlayBossSkillExecute((BossSkillType)packet.SkillType);
+                PlayBossImpact(packet.MonsterId, (BossSkillType)packet.SkillType, controller);
             }
         }
 

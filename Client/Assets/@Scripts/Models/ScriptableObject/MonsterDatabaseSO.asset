@@ -16,27 +16,342 @@ MonoBehaviour:
   - monsterType: 1
     displayName: "\uBE68\uAC04 \uC5BC\uB8E9\uBC84\uC12F"
     grade: 0
+    bossImpact:
+      slam:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeStart:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeTrail:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeEnd:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      trailIntervalSeconds: 0.08
+      maxChargeSeconds: 1.5
   - monsterType: 2
     displayName: "\uC774\uB07C \uAC70\uBBF8"
     grade: 0
+    bossImpact:
+      slam:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeStart:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeTrail:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeEnd:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      trailIntervalSeconds: 0.08
+      maxChargeSeconds: 1.5
   - monsterType: 3
     displayName: "\uC624\uD06C \uC804\uC0AC"
     grade: 1
+    bossImpact:
+      slam:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeStart:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeTrail:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeEnd:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      trailIntervalSeconds: 0.08
+      maxChargeSeconds: 1.5
   - monsterType: 4
     displayName: "\uB291\uB300\uC778\uAC04"
     grade: 2
+    bossImpact:
+      slam:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeStart:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeTrail:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeEnd:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      trailIntervalSeconds: 0.08
+      maxChargeSeconds: 1.5
   - monsterType: 5
     displayName: "\uAC15\uCCA0 \uACE8\uB818"
     grade: 3
+    bossImpact:
+      slam:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeStart:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeTrail:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeEnd:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      trailIntervalSeconds: 0.08
+      maxChargeSeconds: 1.5
   - monsterType: 6
     displayName: "\uBCF4\uBB3C\uC0C1\uC790 \uAD34\uBB3C"
     grade: 1
+    bossImpact:
+      slam:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeStart:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeTrail:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeEnd:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      trailIntervalSeconds: 0.08
+      maxChargeSeconds: 1.5
   - monsterType: 7
     displayName: "\uB9DD\uB839"
     grade: 2
+    bossImpact:
+      slam:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeStart:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeTrail:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeEnd:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      trailIntervalSeconds: 0.08
+      maxChargeSeconds: 1.5
   - monsterType: 8
     displayName: "\uC950 \uC554\uC0B4\uC790"
     grade: 1
+    bossImpact:
+      slam:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeStart:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeTrail:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeEnd:
+        key: 0
+        scale: 1
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      trailIntervalSeconds: 0.08
+      maxChargeSeconds: 1.5
   - monsterType: 9
     displayName: "\uD751\uAE30\uC0AC"
     grade: 3
+    bossImpact:
+      slam:
+        key: 52
+        scale: 1
+        referenceSize: 6
+        sound: {fileID: 8300000, guid: a56023b0278784d4c9c03a385de5539d, type: 3}
+        soundVolume: 1
+        shakeAmplitude: 0.35
+        shakeDuration: 0.4
+      chargeStart:
+        key: 20
+        scale: 2.5
+        referenceSize: 0
+        sound: {fileID: 8300000, guid: b7567204c2bd677478657caaec542807, type: 3}
+        soundVolume: 1
+        shakeAmplitude: 0.1
+        shakeDuration: 0.15
+      chargeTrail:
+        key: 20
+        scale: 1.8
+        referenceSize: 0
+        sound: {fileID: 0}
+        soundVolume: 1
+        shakeAmplitude: 0
+        shakeDuration: 0
+      chargeEnd:
+        key: 46
+        scale: 2
+        referenceSize: 19.5
+        sound: {fileID: 8300000, guid: bd3d093d45a777c458921cd04ec9045f, type: 3}
+        soundVolume: 1
+        shakeAmplitude: 0.25
+        shakeDuration: 0.3
+      trailIntervalSeconds: 0.08
+      maxChargeSeconds: 1.5
