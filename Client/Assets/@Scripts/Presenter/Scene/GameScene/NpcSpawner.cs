@@ -16,6 +16,9 @@ namespace Incheol.Presenter.Scene
     {
         private const string DatabaseAddress = "NpcDatabaseSO";
 
+        // 마커 위로 이 높이(m) 안에 지면이 있으면 마커가 지면 아래에 묻힌 것으로 본다.
+        private const float GroundProbeHeight = 1f;
+
         private readonly GameSceneManager owner;
         private NpcDatabaseSO database;
         private UI_NpcDialogueView dialogueView;
@@ -87,8 +90,25 @@ namespace Incheol.Presenter.Scene
                 {
                     animator.applyRootMotion = false;
                 }
+                AddGravity(npc);
                 npc.AddComponent<NpcInteractionController>().Initialize(data, dialogueView);
             });
+        }
+
+        // 플레이어처럼 중력을 받아 지면에 내려앉게 한다. 플레이어에게 밀려 자리를 벗어나지 않도록 수평 이동과 회전은 고정한다.
+        private static void AddGravity(GameObject npc)
+        {
+            // 마커가 지면보다 아래에 있으면 바닥을 뚫고 떨어지므로, 그때는 지면 위로 올려 놓고 시작한다.
+            Vector3 position = npc.transform.position;
+            Vector3 ground = GroundUtils.SnapToGround(position, GroundProbeHeight, GroundProbeHeight, npc.transform);
+            if (ground.y > position.y)
+            {
+                npc.transform.position = ground;
+            }
+
+            var body = npc.AddComponent<Rigidbody>();
+            body.useGravity = true;
+            body.constraints = RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezeRotation;
         }
     }
 }
