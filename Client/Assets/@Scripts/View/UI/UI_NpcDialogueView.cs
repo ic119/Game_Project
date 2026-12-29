@@ -4,12 +4,13 @@ using Incheol.Utils;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 namespace Incheol.View.UI
 {
     /// <summary>
     /// NPC 대화창. F/Space/마우스 왼쪽 클릭으로 다음 대사, 마지막 대사에서 한 번 더 누르거나 Esc를 누르면 닫힌다.
-    /// 열려 있는 동안 InputBlocker로 이동/공격/단축키를 잠근다.
+    /// 열려 있는 동안 InputBlocker로 이동/공격/단축키를 잠근다. 상인은 구입/판매 버튼도 함께 보여준다.
     /// </summary>
     public class UI_NpcDialogueView : MonoBehaviour
     {
@@ -18,9 +19,14 @@ namespace Incheol.View.UI
         [SerializeField] private TextMeshProUGUI nameText;
         [SerializeField] private TextMeshProUGUI lineText;
         [SerializeField] private TextMeshProUGUI hintText;
+        [SerializeField] private Button buyButton;
+        [SerializeField] private Button sellButton;
 
         private IReadOnlyList<string> lines;
         private Action closed;
+        private Action buy;
+        private Action sell;
+        private Action chosen;
         private object owner;
         private int lineIndex;
         private int openedFrame;
@@ -30,7 +36,17 @@ namespace Incheol.View.UI
 
         private void Awake()
         {
+            // 버튼 연결이 실패해도 창이 켜진 채 남지 않도록 먼저 숨긴다.
             root.SetActive(false);
+
+            if (buyButton == null || sellButton == null)
+            {
+                Debug.LogError("[UI_NpcDialogueView] 프리팹에 구입/판매 버튼이 연결돼 있지 않습니다.", this);
+                return;
+            }
+
+            buyButton.onClick.AddListener(() => Choose(buy));
+            sellButton.onClick.AddListener(() => Choose(sell));
         }
 
         private void OnDisable()
@@ -38,7 +54,11 @@ namespace Incheol.View.UI
             Finish(notify: false);
         }
 
-        public void Open(object newOwner, string speakerName, IReadOnlyList<string> dialogueLines, Action onClosed)
+        /// <param name="onClosed">대사를 끝까지 넘기거나 Esc로 닫으면 부른다. 구입/판매 버튼으로 닫으면 부르지 않는다.</param>
+        /// <param name="onBuy">null이 아니면 구입 버튼을 보여준다.</param>
+        /// <param name="onSell">null이 아니면 판매 버튼을 보여준다.</param>
+        public void Open(object newOwner, string speakerName, IReadOnlyList<string> dialogueLines, Action onClosed,
+            Action onBuy = null, Action onSell = null)
         {
             if (IsOpen || newOwner == null || dialogueLines == null || dialogueLines.Count == 0)
             {
@@ -48,6 +68,11 @@ namespace Incheol.View.UI
             owner = newOwner;
             lines = dialogueLines;
             closed = onClosed;
+            buy = onBuy;
+            sell = onSell;
+            chosen = null;
+            SetVisible(buyButton, onBuy != null);
+            SetVisible(sellButton, onSell != null);
             lineIndex = 0;
             openedFrame = Time.frameCount;
             closeRequested = false;
@@ -79,7 +104,8 @@ namespace Incheol.View.UI
             {
                 closeRequested = true;
             }
-            else if (Input.GetKeyDown(KeyCode.F) || Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0))
+            else if (Input.GetKeyDown(KeyCode.F) || Input.GetKeyDown(KeyCode.Space)
+                || (Input.GetMouseButtonDown(0) && !IsPointerOver(buyButton) && !IsPointerOver(sellButton)))
             {
                 if (lineIndex + 1 < lines.Count)
                 {
@@ -102,6 +128,30 @@ namespace Incheol.View.UI
             }
         }
 
+        private void Choose(Action action)
+        {
+            if (IsOpen && action != null)
+            {
+                chosen = action;
+                closeRequested = true;
+            }
+        }
+
+        // 버튼을 누르는 클릭이 대사 넘기기로 처리되지 않게 한다. 대화창은 Screen Space - Overlay라 카메라가 필요 없다.
+        private static bool IsPointerOver(Button button)
+        {
+            return button != null && button.gameObject.activeInHierarchy
+                && RectTransformUtility.RectangleContainsScreenPoint((RectTransform)button.transform, Input.mousePosition);
+        }
+
+        private static void SetVisible(Button button, bool visible)
+        {
+            if (button != null)
+            {
+                button.gameObject.SetActive(visible);
+            }
+        }
+
         private void ShowLine()
         {
             lineText.text = lines[lineIndex];
@@ -115,7 +165,10 @@ namespace Incheol.View.UI
                 return;
             }
 
-            Action callback = closed;
+            Action callback = chosen ?? closed;
+            buy = null;
+            sell = null;
+            chosen = null;
             owner = null;
             lines = null;
             closed = null;

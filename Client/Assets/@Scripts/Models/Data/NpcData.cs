@@ -27,6 +27,9 @@ namespace Incheol.Models.Data
         [Tooltip("말을 걸 수 있는 거리(m)")]
         [Min(0.5f)] public float interactRadius = 2f;
 
+        [Tooltip("켜면 대화창에 구입/판매 버튼이 나온다. 파는 목록은 서버 Shops.json에서 NpcType 이름으로 정한다.")]
+        public bool opensShop;
+
         [Tooltip("대사. 한 칸이 대화창 한 쪽이며 위에서부터 차례로 보여준다.")]
         [TextArea(2, 5)] public List<string> dialogueLines = new();
     }

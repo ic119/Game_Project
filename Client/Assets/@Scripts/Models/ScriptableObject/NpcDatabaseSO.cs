@@ -15,6 +15,9 @@ namespace Incheol.Models.SO
         [Tooltip("모든 NPC가 함께 쓰는 대화창 프리팹")]
         public UI_NpcDialogueView dialogueViewPrefab;
 
+        [Tooltip("상인(NpcData.opensShop)이 함께 쓰는 상점 창 프리팹")]
+        public UI_ShopView shopViewPrefab;
+
         public List<NpcData> npcs = new();
 
         /// <summary>npcType의 데이터를 찾는다. 항목이 몇 개 안 되고 맵을 만들 때만 부르므로 차례로 찾는다.</summary>

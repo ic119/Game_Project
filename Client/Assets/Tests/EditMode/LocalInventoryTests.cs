@@ -352,5 +352,18 @@ namespace Incheol.Tests
             }
         }
         #endregion
+
+        [Test]
+        public void RemoveQuantity_ReducesUnequippedStack_AndRemovesItAtZero()
+        {
+            var sold = new LocalInventory();
+            sold.AddOrMerge("potion", 3);
+
+            sold.RemoveQuantity("potion", 2);
+            Assert.AreEqual(1, sold.Items[0].count);
+
+            sold.RemoveQuantity("potion", 1);
+            Assert.AreEqual(0, sold.Items.Count);
+        }
     }
 }

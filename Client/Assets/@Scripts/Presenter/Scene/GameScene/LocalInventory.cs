@@ -171,6 +171,22 @@ namespace Incheol.Presenter.Scene
             return items.RemoveAll(stack => match(stack.itemId)) > 0;
         }
 
+        /// <summary>itemId의 미장착 스택 수량을 quantity만큼 줄이고(판매), 0이 되면 제거한다.</summary>
+        public void RemoveQuantity(string itemId, int quantity)
+        {
+            InventoryItemStack stack = FindUnequipped(itemId);
+            if (stack == null)
+            {
+                return;
+            }
+
+            stack.count -= quantity;
+            if (stack.count <= 0)
+            {
+                items.Remove(stack);
+            }
+        }
+
         /// <summary>itemId의 미장착 스택 수량을 1 줄이고, 0이 되면 제거한다. 해당 스택이 없으면 false.</summary>
         public bool ConsumeOne(string itemId)
         {

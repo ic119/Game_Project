@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: NpcDatabaseSO
   m_EditorClassIdentifier: Game.Runtime::Incheol.Models.SO.NpcDatabaseSO
   dialogueViewPrefab: {fileID: 9059608847936415015, guid: 39ba9809bae58d846a8b47b13effa7e9, type: 3}
+  shopViewPrefab: {fileID: 1116050632074904733, guid: c35428a14eb82a74298db3092bdd7d88, type: 3}
   npcs:
   - npcType: 1
     displayName: "\uCD0C\uC7A5"
@@ -24,6 +25,7 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     miniMapIcon: {fileID: 21300000, guid: 8be9d7ebd2fef8b4d99a59a8bd090252, type: 3}
     interactRadius: 2
+    opensShop: 0
     dialogueLines:
     - "\uC5B4\uC11C \uC624\uAC8C, \uBAA8\uD5D8\uAC00. \uC6B0\uB9AC \uB9C8\uC744\uC5D0
       \uC628 \uAC83\uC744 \uD658\uC601\uD558\uB124."
@@ -39,6 +41,7 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     miniMapIcon: {fileID: 21300000, guid: b864b20b3562bd74ab180a1be72f4b8a, type: 3}
     interactRadius: 2
+    opensShop: 1
     dialogueLines:
     - "\uBB34\uAE30\uB77C\uBA74 \uB0B4\uAC8C \uB9E1\uAE30\uAC8C."
     - "\uC9C0\uAE08\uC740 \uD654\uB85C\uB97C \uC190\uBCF4\uB294 \uC911\uC774\uB77C
@@ -53,6 +56,7 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     miniMapIcon: {fileID: 21300000, guid: 92e6719a941b3b64aa51dd8a8c8b74e8, type: 3}
     interactRadius: 2
+    opensShop: 1
     dialogueLines:
     - "\uD544\uC694\uD55C \uBB3C\uAC74\uC774 \uC788\uC73C\uBA74 \uB9D0\uB9CC \uD574\uC694."
     - "\uACE7 \uC88B\uC740 \uBB3C\uAC74\uC774 \uB4E4\uC5B4\uC62C \uAC70\uC608\uC694."
@@ -66,6 +70,7 @@ MonoBehaviour:
       m_EditorAssetChanged: 0
     miniMapIcon: {fileID: 21300000, guid: 8bbebb8d21fd90742a0e7e03f8e11abe, type: 3}
     interactRadius: 2
+    opensShop: 1
     dialogueLines:
     - "\uB2E4\uCE5C \uB370\uB294 \uC5C6\uB098\uC694?"
     - "\uB358\uC804\uC5D0 \uAC00\uAE30 \uC804\uC5D0 \uBB3C\uC57D\uC744 \uAF2D \uCC59\uAE30\uC138\uC694."

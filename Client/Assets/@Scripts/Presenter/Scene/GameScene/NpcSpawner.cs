@@ -20,13 +20,15 @@ namespace Incheol.Presenter.Scene
         private const float GroundProbeHeight = 1f;
 
         private readonly GameSceneManager owner;
+        private readonly ShopPresenter shop;
         private NpcDatabaseSO database;
         private UI_NpcDialogueView dialogueView;
         private GameObject pendingMap;
 
-        public NpcSpawner(GameSceneManager owner)
+        public NpcSpawner(GameSceneManager owner, ShopPresenter shop)
         {
             this.owner = owner;
+            this.shop = shop;
             AddressableDatabaseLoader.Load<GameSceneManager, NpcDatabaseSO>(owner, DatabaseAddress, HandleDatabaseLoaded);
         }
 
@@ -62,6 +64,15 @@ namespace Incheol.Presenter.Scene
                 DebugLogManager.GenerateErrorMessage<GameSceneManager>("NpcDatabaseSO에 대화창 프리팹이 없습니다.");
             }
 
+            if (database.shopViewPrefab != null)
+            {
+                shop.AttachView(Object.Instantiate(database.shopViewPrefab, owner.transform));
+            }
+            else
+            {
+                DebugLogManager.GenerateErrorMessage<GameSceneManager>("NpcDatabaseSO에 상점 창 프리팹이 없습니다.");
+            }
+
             SpawnFor(pendingMap);
             pendingMap = null;
         }
@@ -91,7 +102,7 @@ namespace Incheol.Presenter.Scene
                     animator.applyRootMotion = false;
                 }
                 AddGravity(npc);
-                npc.AddComponent<NpcInteractionController>().Initialize(data, dialogueView);
+                npc.AddComponent<NpcInteractionController>().Initialize(data, dialogueView, shop);
             });
         }
 
