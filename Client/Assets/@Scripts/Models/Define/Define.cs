@@ -168,6 +168,16 @@ namespace Incheol.Models.Define
     }
 
     /// <summary>
+    /// 퀘스트 목표 종류. 서버 JSON에는 이름으로 내보낸다. 새 종류를 넣으면 GameServer의 판정도 함께 추가해야 한다.
+    /// </summary>
+    public enum QuestObjectiveType
+    {
+        Kill = 0,
+        Collect = 1,
+        Talk = 2
+    }
+
+    /// <summary>
     /// 몬스터 생성 및 스폰 설정 시 사용하기 위한 몬스터 관련 Key만 관리하는 Enum형 변수
     /// </summary>
     public enum MonsterType

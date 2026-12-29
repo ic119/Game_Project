@@ -206,6 +206,16 @@ namespace GameServer.Maps
             return problems;
         }
 
+        // 어느 맵에든 놓여 있는 NPC 종류. 퀘스트가 없는 NPC를 가리키는지 확인할 때 쓴다.
+        public static IReadOnlySet<string> NpcTypes
+        {
+            get
+            {
+                EnsureLoaded();
+                return _mapDataById!.Values.SelectMany(map => map.Npcs).Select(npc => npc.Type).ToHashSet();
+            }
+        }
+
         public static bool TryGet(string mapId, out MapData data)
         {
             EnsureLoaded();

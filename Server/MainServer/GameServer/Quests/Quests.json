@@ -1,0 +1,76 @@
+{
+    "quests": [
+        {
+            "questId": "village_001",
+            "title": "버섯 숲 정리",
+            "giverNpc": "VillageChief",
+            "turnInNpc": "VillageChief",
+            "requiredLevel": 1,
+            "prerequisiteQuestIds": [],
+            "objectives": [
+                {
+                    "type": "Kill",
+                    "targetId": "RedMushroom",
+                    "count": 10
+                }
+            ],
+            "rewards": {
+                "gold": 300,
+                "exp": 200,
+                "items": [
+                    {
+                        "itemId": "potion_hp_small",
+                        "count": 5
+                    }
+                ]
+            }
+        },
+        {
+            "questId": "village_002",
+            "title": "대장장이에게 안부를",
+            "giverNpc": "VillageChief",
+            "turnInNpc": "VillageChief",
+            "requiredLevel": 1,
+            "prerequisiteQuestIds": [
+                "village_001"
+            ],
+            "objectives": [
+                {
+                    "type": "Talk",
+                    "targetId": "BlackSmith",
+                    "count": 1
+                }
+            ],
+            "rewards": {
+                "gold": 100,
+                "exp": 50,
+                "items": []
+            }
+        },
+        {
+            "questId": "village_003",
+            "title": "약 재료 구하기",
+            "giverNpc": "PotionMerchant",
+            "turnInNpc": "PotionMerchant",
+            "requiredLevel": 2,
+            "prerequisiteQuestIds": [],
+            "objectives": [
+                {
+                    "type": "Collect",
+                    "targetId": "mushroom_spore",
+                    "count": 5
+                }
+            ],
+            "rewards": {
+                "gold": 200,
+                "exp": 100,
+                "items": [
+                    {
+                        "itemId": "potion_hp_medium",
+                        "count": 2
+                    }
+                ]
+            }
+        }
+    ]
+}

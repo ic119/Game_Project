@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bedb49a50a7fced4cb048a97c655aa0d, type: 3}
+  m_Name: QuestDatabaseSO
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Models.SO.QuestDatabaseSO
+  quests:
+  - questId: village_001
+    title: "\uBC84\uC12F \uC232 \uC815\uB9AC"
+    giverNpc: 1
+    turnInNpc: 1
+    requiredLevel: 1
+    prerequisiteQuestIds: []
+    objectives:
+    - type: 0
+      monster: 1
+      itemId: 
+      npc: 0
+      count: 10
+    rewards:
+      gold: 300
+      exp: 200
+      items:
+      - itemId: potion_hp_small
+        count: 5
+    offerLines:
+    - "\uB9C8\uC744 \uADFC\uCC98\uC5D0 \uBD89\uC740 \uBC84\uC12F\uC774 \uB108\uBB34
+      \uB298\uC5C8\uB124."
+    - "\uC5F4 \uB9C8\uB9AC\uB9CC \uC815\uB9AC\uD574 \uC8FC\uACA0\uB098?"
+    progressLines:
+    - "\uBD89\uC740 \uBC84\uC12F\uC740 \uC544\uC9C1 \uB0A8\uC544 \uC788\uB294 \uAC83
+      \uAC19\uAD70."
+    completeLines:
+    - "\uC218\uACE0\uD588\uB124. \uC57D\uC18C\uD558\uC9C0\uB9CC \uBC1B\uC544 \uC8FC\uAC8C."
+  - questId: village_002
+    title: "\uB300\uC7A5\uC7A5\uC774\uC5D0\uAC8C \uC548\uBD80\uB97C"
+    giverNpc: 1
+    turnInNpc: 1
+    requiredLevel: 1
+    prerequisiteQuestIds:
+    - village_001
+    objectives:
+    - type: 2
+      monster: 0
+      itemId: 
+      npc: 2
+      count: 1
+    rewards:
+      gold: 100
+      exp: 50
+      items: []
+    offerLines:
+    - "\uB300\uC7A5\uC7A5\uC774\uAC00 \uC694\uC998 \uD1B5 \uBCF4\uC774\uC9C8 \uC54A\uC544."
+    - "\uAC00\uC11C \uC548\uBD80\uB97C \uC880 \uBB3C\uC5B4\uBD10 \uC8FC\uAC8C."
+    progressLines:
+    - "\uB300\uC7A5\uC7A5\uC774\uB294 \uB9CC\uB098 \uBCF4\uC558\uB098?"
+    completeLines:
+    - "\uC798 \uC9C0\uB0B8\uB2E4\uB2C8 \uB2E4\uD589\uC774\uAD70."
+  - questId: village_003
+    title: "\uC57D \uC7AC\uB8CC \uAD6C\uD558\uAE30"
+    giverNpc: 4
+    turnInNpc: 4
+    requiredLevel: 2
+    prerequisiteQuestIds: []
+    objectives:
+    - type: 1
+      monster: 0
+      itemId: mushroom_spore
+      npc: 0
+      count: 5
+    rewards:
+      gold: 200
+      exp: 100
+      items:
+      - itemId: potion_hp_medium
+        count: 2
+    offerLines:
+    - "\uBB3C\uC57D\uC5D0 \uB123\uC744 \uBC84\uC12F \uD3EC\uC790\uAC00 \uB5A8\uC5B4\uC84C\uC5B4\uC694."
+    - "\uB2E4\uC12F \uAC1C\uB9CC \uAD6C\uD574 \uC8FC\uC2E4\uB798\uC694?"
+    progressLines:
+    - "\uD3EC\uC790\uB294 \uBD89\uC740 \uBC84\uC12F\uC5D0\uAC8C\uC11C \uC5BB\uC744
+      \uC218 \uC788\uC5B4\uC694."
+    completeLines:
+    - "\uACE0\uB9C8\uC6CC\uC694! \uC774\uAC74 \uB2F5\uB840\uC608\uC694."
