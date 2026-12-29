@@ -18,7 +18,7 @@ namespace Incheol.View.UI
     /// </summary>
     public class InventoryTabBar
     {
-        private static readonly Color ActiveColor = new Color(0.20f, 0.65f, 1.00f, 1.00f);
+        private static readonly Color ActiveColor = new Color(0.12f, 0.38f, 0.62f, 0.95f);
         private static readonly Color InactiveColor = new Color(0.18f, 0.24f, 0.35f, 0.95f);
 
         private readonly Button allButton;
