@@ -28,8 +28,8 @@ namespace Incheol.View.UI
     /// </summary>
     public class UI_QuestJournalView : MonoBehaviour
     {
-        private static readonly Color SelectedColor = new(0.24f, 0.5f, 0.34f);
-        private static readonly Color IdleColor = new(0.2f, 0.22f, 0.25f);
+        private static readonly Color SelectedColor = new(0.12f, 0.38f, 0.62f, 0.95f);
+        private static readonly Color IdleColor = new(0.18f, 0.24f, 0.35f, 0.95f);
 
         [Tooltip("켜고 끌 시각 요소의 루트. 이 컴포넌트가 붙은 오브젝트와 달라야 한다.")]
         [SerializeField] private GameObject root;
