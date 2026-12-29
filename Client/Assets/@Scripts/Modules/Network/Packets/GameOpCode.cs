@@ -65,6 +65,10 @@ namespace Incheol.Modules.Networking
         Game_SkillProgressNotify = 0x0238,
         Game_SkillGradeUpBroadcast = 0x0239,
         Game_PlayerDefenseUpdate = 0x023A,
-        Game_EncounterStateNotify = 0x023B
+        Game_EncounterStateNotify = 0x023B,
+        Game_ShopOpenRequest = 0x023C,
+        Game_ShopOpenResult = 0x023D,
+        Game_ShopTradeRequest = 0x023E,
+        Game_ShopTradeResult = 0x023F
     }
 }

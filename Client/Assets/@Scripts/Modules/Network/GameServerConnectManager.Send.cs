@@ -310,6 +310,38 @@ namespace Incheol.Modules
         }
 
         /// <summary>
+        /// 상인의 판매 목록과 매입가를 요청한다(Game_ShopOpenRequest). shopId는 상인의 NpcType 이름이다.
+        /// 결과는 OnShopOpened로 돌아온다. 접속 전이면 보내지 않고 false를 반환한다.
+        /// </summary>
+        public bool SendShopOpen(string shopId)
+        {
+            if (!isConnected)
+            {
+                return false;
+            }
+
+            var request = new GameShopOpenRequestPacket { PlayerId = localPlayerId, ShopId = shopId };
+            _ = SendAsync(GameOpCode.Game_ShopOpenRequest, request.Encode());
+            return true;
+        }
+
+        /// <summary>
+        /// 구매(isBuy) 또는 매입을 요청한다(Game_ShopTradeRequest). 가격 계산과 골드/아이템 변경은 서버가 하고,
+        /// 결과는 OnShopTraded로 돌아온다. 접속 전이면 보내지 않고 false를 반환한다.
+        /// </summary>
+        public bool SendShopTrade(string shopId, string itemId, int quantity, bool isBuy)
+        {
+            if (!isConnected)
+            {
+                return false;
+            }
+
+            var request = new GameShopTradeRequestPacket { PlayerId = localPlayerId, ShopId = shopId, ItemId = itemId, Quantity = quantity, IsBuy = isBuy };
+            _ = SendAsync(GameOpCode.Game_ShopTradeRequest, request.Encode());
+            return true;
+        }
+
+        /// <summary>
         /// 소비 아이템(물약 등) 사용을 GameServer에 요청한다(Game_UseItemRequest). 회복과 아이템 차감은 서버가 하고,
         /// 결과는 OnUseItemResult(차감 여부), 회복된 체력은 OnPlayerHpChanged로 돌아온다.
         /// 접속 전이면 보내지 않고 false를 반환한다 - 호출측이 응답을 기다리는 상태로 남지 않게 하기 위함이다.

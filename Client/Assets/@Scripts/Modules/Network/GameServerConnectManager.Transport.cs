@@ -399,6 +399,16 @@ namespace Incheol.Modules
                     pendingActions.Enqueue(() => OnUseItemResult?.Invoke(useItemResult));
                     break;
 
+                case GameOpCode.Game_ShopOpenResult:
+                    var shopOpenResult = GameShopOpenResultPacket.Decode(body);
+                    pendingActions.Enqueue(() => OnShopOpened?.Invoke(shopOpenResult));
+                    break;
+
+                case GameOpCode.Game_ShopTradeResult:
+                    var shopTradeResult = GameShopTradeResultPacket.Decode(body);
+                    pendingActions.Enqueue(() => OnShopTraded?.Invoke(shopTradeResult));
+                    break;
+
                 case GameOpCode.Game_PositionCorrection:
                     var positionCorrection = GamePositionCorrectionPacket.Decode(body);
                     pendingActions.Enqueue(() => OnPositionCorrected?.Invoke(positionCorrection));

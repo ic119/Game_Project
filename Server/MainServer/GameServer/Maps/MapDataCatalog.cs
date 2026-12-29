@@ -128,6 +128,14 @@ namespace GameServer.Maps
                         }
                     }
 
+                    foreach (MapNpc npc in data.Npcs)
+                    {
+                        if (string.IsNullOrEmpty(npc.Type) || npc.Radius <= 0f)
+                        {
+                            throw new InvalidOperationException($"'{mapId}'의 NPC 데이터가 올바르지 않습니다(type={npc.Type}, radius={npc.Radius}).");
+                        }
+                    }
+
                     ValidateGate(mapId, data);
 
                     result[mapId] = data;
@@ -216,6 +224,11 @@ namespace GameServer.Maps
         // 이 맵에 배치된 보물상자. GameRoom.TryOpenChest가 사거리/선착순 판정 기준으로 쓴다.
         public List<MapChest> Chests { get; init; } = new();
 
+        // 이 맵에 서 있는 NPC(Unity NpcSpawnPointMarker). 상점 거래의 거리 판정에 쓴다.
+        public List<MapNpc> Npcs { get; init; } = new();
+
+        public bool IsNearNpc(string type, float x, float z) => Npcs.Any(npc => npc.Type == type && npc.IsWithinRange(x, z));
+
         // 상자가 설 수 있는 후보 지점(Unity TreasureChestSpawnPointMarker). 형식이 MapChest와 같다 - 방이 만들어질 때
         // ChestSpawnSelector가 ChestSpawnCounts만큼 뽑아 Chests와 똑같이 취급한다(RoomChestState).
         public List<MapChest> ChestCandidates { get; init; } = new();
@@ -229,6 +242,30 @@ namespace GameServer.Maps
 
         // 게이트가 가는 곳(Unity DungeonGateSpawnPlan). 후보가 있으면 반드시 있어야 한다.
         public MapGatePlan? GatePlan { get; init; }
+    }
+
+    public class MapNpc
+    {
+        // 클라이언트 NpcType 이름. 상인이면 상점 id(Shops.json)와 같다.
+        public string Type { get; init; } = string.Empty;
+
+        public float X { get; init; }
+        public float Y { get; init; }
+        public float Z { get; init; }
+
+        // 말을 걸 수 있는 거리(m). 클라이언트 NpcData.interactRadius.
+        public float Radius { get; init; }
+
+        // 대화/상점 창을 여는 동안 서버가 아는 위치는 조금 뒤처질 수 있어 여유를 둔다.
+        private const float EntryTolerance = 1.5f;
+
+        public bool IsWithinRange(float x, float z)
+        {
+            float dx = x - X;
+            float dz = z - Z;
+            float range = Radius + EntryTolerance;
+            return dx * dx + dz * dz <= range * range;
+        }
     }
 
     public class MapGateCandidate

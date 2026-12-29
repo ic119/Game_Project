@@ -326,6 +326,11 @@ namespace GameServer.Networking
                     return Task.CompletedTask;
                 case OpCode.Game_UseItemRequest:
                     return HandleUseItemRequestAsync(body, ct);
+                case OpCode.Game_ShopOpenRequest:
+                    HandleShopOpenRequest(body);
+                    return Task.CompletedTask;
+                case OpCode.Game_ShopTradeRequest:
+                    return HandleShopTradeRequestAsync(body, ct);
                 default:
                     Log.LogWarning("처리되지 않은 OpCode: 0x{OpCode:X4}", opCode);
                     return Task.CompletedTask;

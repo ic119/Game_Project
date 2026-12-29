@@ -100,6 +100,16 @@ namespace GameServer.Shops
             return true;
         }
 
+        // 가격이 있는 모든 아이템의 매입가.
+        public IEnumerable<(string ItemId, int Price)> GetSellPrices()
+        {
+            foreach (string itemId in _priceByItemId.Keys)
+            {
+                TryGetSellPrice(itemId, out int price);
+                yield return (itemId, price);
+            }
+        }
+
         // 구매: 그 상점의 판매 목록에 있는 아이템만. 최대 중첩을 넘는 수량은 거부한다.
         public bool TryCreateBuy(string shopId, string itemId, int quantity, out TradeOrder order)
         {

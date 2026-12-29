@@ -132,6 +132,13 @@ namespace Shared.Networking
         // 방 봉쇄 전투의 상태(S2CEncounterState). 단계가 바뀔 때 방 전체에, 입장/맵 이동 직후 본인에게 보낸다.
         Game_EncounterStateNotify = 0x023B,
 
+        // 상점. 클라이언트가 상인 앞에서 목록을 요청하고(Game_ShopOpenRequest) 구매/매입을 요청한다(Game_ShopTradeRequest). 서버가 상인과의
+        // 거리, 판매 목록, 가격을 판정하며 결과는 본인에게만 보낸다. 골드/수량은 증감 값으로 알린다.
+        Game_ShopOpenRequest = 0x023C,
+        Game_ShopOpenResult = 0x023D,
+        Game_ShopTradeRequest = 0x023E,
+        Game_ShopTradeResult = 0x023F,
+
         // 0x03XX = Dungeon
     }
 }

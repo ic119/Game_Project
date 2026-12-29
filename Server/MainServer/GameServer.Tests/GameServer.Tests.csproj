@@ -47,6 +47,7 @@
     <None Include="..\GameServer\NavGrids\Dungeon.json" Link="RealData\Dungeon.nav.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\GameServer\Monsters\MonsterDefinitions.json" Link="RealData\MonsterDefinitions.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\GameServer\Encounters\Dungeon.json" Link="RealData\Dungeon.encounters.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\GameServer\MapData\Floor001.json" Link="RealData\Floor001.map.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\GameServer\Shops\Shops.json" Link="RealData\Shops.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\GameServer\Items\ItemDefinitions.json" Link="RealData\ItemDefinitions.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="NavGrids\*.json">

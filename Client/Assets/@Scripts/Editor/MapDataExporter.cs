@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using System.IO;
 using Incheol.Controller.Interaction;
+using Incheol.Models.Data;
 using Incheol.Models.Define;
+using Incheol.Models.SO;
 using UnityEditor;
 using UnityEngine;
 
@@ -106,6 +108,20 @@ namespace Incheol.Editor
             public PointJson destination;
         }
 
+        // 맵에 서 있는 NPC. 서버가 상점 거래의 거리 판정에 쓴다.
+        [System.Serializable]
+        private class NpcJson
+        {
+            // NpcType 이름. 상인이면 서버 Shops.json의 상점 id와 같다.
+            public string type;
+            public float x;
+            public float y;
+            public float z;
+
+            // 말을 걸 수 있는 거리(NpcData.interactRadius).
+            public float radius;
+        }
+
         [System.Serializable]
         private class MapDataJson
         {
@@ -116,6 +132,7 @@ namespace Incheol.Editor
             public List<ChestSpawnCountJson> chestSpawnCounts = new();
             public List<GateCandidateJson> gateCandidates = new();
             public GatePlanJson gatePlan = new();
+            public List<NpcJson> npcs = new();
         }
 
         [MenuItem("Tools/Map/Export Map Data From Selected Prefab")]
@@ -199,6 +216,11 @@ namespace Incheol.Editor
                     return Fail(showDialogs, $"'{mapId}' : {gateError}");
                 }
 
+                if (!TryBuildNpcs(root, fileData, out string npcError))
+                {
+                    return Fail(showDialogs, $"'{mapId}' : {npcError}");
+                }
+
                 string json = JsonUtility.ToJson(fileData, true);
                 string outputDirectory = Path.GetFullPath(Path.Combine(Application.dataPath, ServerMapDataRelativePath));
                 Directory.CreateDirectory(outputDirectory);
@@ -206,13 +228,53 @@ namespace Incheol.Editor
                 File.WriteAllText(outputPath, json);
 
                 string closedNote = closedPortalCount > 0 ? $", 닫힌 포탈 {closedPortalCount}개 제외" : string.Empty;
-                Debug.Log($"[MapDataExporter] '{mapId}' 맵 데이터(포탈 {fileData.portals.Count}개{closedNote}, 상자 {fileData.chests.Count}개, 상자 후보 {fileData.chestCandidates.Count}개, 게이트 후보 {fileData.gateCandidates.Count}개)를 내보냈습니다 : {outputPath}");
+                Debug.Log($"[MapDataExporter] '{mapId}' 맵 데이터(포탈 {fileData.portals.Count}개{closedNote}, 상자 {fileData.chests.Count}개, 상자 후보 {fileData.chestCandidates.Count}개, 게이트 후보 {fileData.gateCandidates.Count}개, NPC {fileData.npcs.Count}명)를 내보냈습니다 : {outputPath}");
                 return true;
             }
             finally
             {
                 PrefabUtility.UnloadPrefabContents(root);
             }
+        }
+
+        // NPC 위치는 마커에서, 말을 걸 수 있는 거리는 NpcDatabaseSO에서 읽는다.
+        private static bool TryBuildNpcs(GameObject root, MapDataJson fileData, out string error)
+        {
+            error = null;
+            NpcSpawnPointMarker[] markers = root.GetComponentsInChildren<NpcSpawnPointMarker>(true);
+            if (markers.Length == 0)
+            {
+                return true;
+            }
+
+            string[] guids = AssetDatabase.FindAssets("t:NpcDatabaseSO");
+            NpcDatabaseSO database = guids.Length == 0 ? null : AssetDatabase.LoadAssetAtPath<NpcDatabaseSO>(AssetDatabase.GUIDToAssetPath(guids[0]));
+            if (database == null)
+            {
+                error = "NpcDatabaseSO 에셋을 찾지 못했습니다.";
+                return false;
+            }
+
+            foreach (NpcSpawnPointMarker marker in markers)
+            {
+                if (!database.TryGetByType(marker.npcType, out NpcData data))
+                {
+                    error = $"NPC 마커 '{marker.gameObject.name}'의 '{marker.npcType}'이(가) NpcDatabaseSO에 없습니다.";
+                    return false;
+                }
+
+                Vector3 position = marker.transform.position;
+                fileData.npcs.Add(new NpcJson
+                {
+                    type = marker.npcType.ToString(),
+                    x = position.x,
+                    y = position.y,
+                    z = position.z,
+                    radius = data.interactRadius
+                });
+            }
+
+            return true;
         }
 
         private static bool Fail(bool showDialogs, string message)

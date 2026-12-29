@@ -175,6 +175,8 @@ namespace Incheol.Modules
         public event Action<GamePlayerEffectBroadcastPacket> OnPlayerEffectReceived;
         public event Action<GamePlayerRevivedPacket> OnPlayerRevived;
         public event Action<GameUseItemResultPacket> OnUseItemResult;
+        public event Action<GameShopOpenResultPacket> OnShopOpened;
+        public event Action<GameShopTradeResultPacket> OnShopTraded;
         public event Action<GamePositionCorrectionPacket> OnPositionCorrected;
 
         /// <summary>
