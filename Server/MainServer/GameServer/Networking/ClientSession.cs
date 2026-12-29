@@ -326,6 +326,8 @@ namespace GameServer.Networking
                     return Task.CompletedTask;
                 case OpCode.Game_UseItemRequest:
                     return HandleUseItemRequestAsync(body, ct);
+                case OpCode.Game_QuestActionRequest:
+                    return HandleQuestActionRequestAsync(body, ct);
                 case OpCode.Game_ShopOpenRequest:
                     HandleShopOpenRequest(body);
                     return Task.CompletedTask;

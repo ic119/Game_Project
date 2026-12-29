@@ -27,6 +27,7 @@
     <Compile Include="..\..\..\Client\Assets\@Scripts\Modules\Network\Packets\Game*.cs" Exclude="..\..\..\Client\Assets\@Scripts\Modules\Network\Packets\GamePacketFrame.cs" LinkBase="ClientNetworking" />
     <!-- MainServer의 거래 판정 규칙(의존성 없는 순수 함수)만 그대로 컴파일해 검증한다(ShopTradeRulesTests). -->
     <Compile Include="..\MainServer\CharacterServer\Services\ShopTradeRules.cs" LinkBase="MainServerRules" />
+    <Compile Include="..\MainServer\CharacterServer\Services\QuestCompletionRules.cs" LinkBase="MainServerRules" />
     <Compile Include="..\..\..\Client\Assets\@Scripts\Utils\ExpTable.cs" LinkBase="ClientUtils" />
     <Compile Include="..\..\..\Client\Assets\@Scripts\Utils\StatGrowth.cs" LinkBase="ClientUtils" />
     <Compile Include="..\..\..\Client\Assets\@Scripts\Utils\ManaFormula.cs" LinkBase="ClientUtils" />

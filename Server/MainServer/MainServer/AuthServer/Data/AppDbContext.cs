@@ -15,6 +15,7 @@ namespace MainServer.AuthServer.Data
         public DbSet<CharacterItem> CharacterItems => Set<CharacterItem>();
         public DbSet<KillRewardReceipt> KillRewardReceipts => Set<KillRewardReceipt>();
         public DbSet<CharacterSkill> CharacterSkills => Set<CharacterSkill>();
+        public DbSet<CharacterQuest> CharacterQuests => Set<CharacterQuest>();
 
         protected override void OnModelCreating(ModelBuilder _modelBuilder)
         {
@@ -77,6 +78,18 @@ namespace MainServer.AuthServer.Data
                 entity.HasOne(r => r.Character)
                       .WithMany()
                       .HasForeignKey(r => r.CharacterId)
+                      .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            _modelBuilder.Entity<CharacterQuest>(entity =>
+            {
+                entity.ToTable("character_quests");
+                entity.HasKey(q => new { q.CharacterId, q.QuestId });
+                entity.Property(q => q.QuestId).HasMaxLength(64);
+                entity.Property(q => q.Progress).HasMaxLength(100);
+                entity.HasOne(q => q.Character)
+                      .WithMany()
+                      .HasForeignKey(q => q.CharacterId)
                       .OnDelete(DeleteBehavior.Cascade);
             });
 

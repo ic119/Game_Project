@@ -72,6 +72,11 @@ namespace GameServer.Networking
                 ct => _mainServerApi.SaveSkillStateAsync(characterId, data, ct));
         }
 
+        // 퀘스트 진행 수량을 같은 캐릭터별 순서로 저장한다. 입장 시 WaitForPendingAsync가 이것도 기다린다.
+        public void EnqueueQuestProgress(long characterId, string questId, int[] progress) =>
+            EnqueueSave(characterId, "퀘스트 진행", $"CharacterId={characterId}, QuestId={questId}, Progress={string.Join(",", progress)}",
+                ct => _mainServerApi.SaveQuestProgressAsync(characterId, questId, progress, ct));
+
         private void EnqueueSave(long characterId, string kind, string description, Func<CancellationToken, Task<InternalApiResult>> save)
         {
             lock (_lock)

@@ -85,6 +85,44 @@ namespace MainServer.CharacterServer.Controllers
                 : Conflict(result); // 409
         }
 
+        // GET /api/internal/characters/{characterId}/quests — 수락/완료한 퀘스트와 진행 수량. GameServer가 입장 시 읽는다.
+        [HttpGet("{characterId:long}/quests")]
+        public async Task<IActionResult> GetQuests(long characterId)
+        {
+            var result = await _characterService.GetQuestsAsync(characterId);
+            return result is null
+                ? NotFound(new { message = "캐릭터를 찾을 수 없습니다." }) // 404
+                : Ok(result); // 200
+        }
+
+        // PUT /api/internal/characters/{characterId}/quests/{questId} — 퀘스트 수락과 진행 저장.
+        [HttpPut("{characterId:long}/quests/{questId}")]
+        public async Task<IActionResult> SaveQuestProgress(long characterId, string questId, [FromBody] SaveQuestProgressRequest request)
+        {
+            if (questId.Length > 64 || request._progress is null || request._progress.Count is 0 or > 8)
+                return BadRequest(new { message = "퀘스트 정보가 잘못됐습니다." }); // 400
+
+            return await _characterService.SaveQuestProgressAsync(characterId, questId, request)
+                ? NoContent() // 204
+                : NotFound(new { message = "캐릭터를 찾을 수 없습니다." }); // 404
+        }
+
+        // POST /api/internal/characters/{characterId}/quest-completions — 퀘스트 완료와 보상 저장. 받을 수 없으면 409와 사유.
+        [HttpPost("{characterId:long}/quest-completions")]
+        public async Task<IActionResult> CompleteQuest(long characterId, [FromBody] CompleteQuestRequest request)
+        {
+            if (request._completionId == Guid.Empty || string.IsNullOrEmpty(request._questId))
+                return BadRequest(new { message = "퀘스트 정보가 없습니다." }); // 400
+
+            var result = await _characterService.CompleteQuestAsync(characterId, request);
+            if (result is null)
+                return NotFound(new { message = "캐릭터를 찾을 수 없습니다." }); // 404
+
+            return result._reason == nameof(QuestRejectReason.None)
+                ? Ok(result) // 200
+                : Conflict(result); // 409
+        }
+
         // DELETE /api/internal/characters/{characterId}/items/{itemId} — 아이템을 수량과 상관없이 모두 삭제(던전 열쇠 회수).
         [HttpDelete("{characterId:long}/items/{itemId}")]
         public async Task<IActionResult> RemoveAllItem(long characterId, string itemId)

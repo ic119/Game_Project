@@ -16,6 +16,9 @@ namespace GameServer.Networking
     public readonly struct MonsterAttackResult
     {
         public bool MonsterDied { get; init; }
+
+        // 처치한 몬스터 종류(퀘스트 처치 목표용). 보스가 소환한 하수인은 세지 않아 null이다.
+        public string? KilledMonsterType { get; init; }
         public int? GainedExp { get; init; }
         public int NewLevel { get; init; }
         public bool DidLevelUp { get; init; }

@@ -8,6 +8,7 @@ using System.Threading.Channels;
 using GameServer.Combat;
 using GameServer.Items;
 using GameServer.Maps;
+using GameServer.Quests;
 using GameServer.Skills;
 using Shared.Networking;
 using Shared.Networking.Packets;
@@ -189,6 +190,11 @@ namespace GameServer.Networking
                     ExpToNextLevel = result.ExpToNextLevel
                 };
                 Send(OpCode.Game_ExpGainBroadcast, expGain.Encode());
+            }
+
+            if (result.KilledMonsterType is { } monsterType)
+            {
+                RecordQuestProgress(playerId, QuestObjectiveType.Kill, monsterType);
             }
 
             // 골드/아이템도 처치자 본인에게만 보낸다. 만렙이라 GainedExp가 없는 경우에도 드롭은 지급되므로

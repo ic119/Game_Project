@@ -69,6 +69,9 @@ namespace Incheol.Modules.Networking
         Game_ShopOpenRequest = 0x023C,
         Game_ShopOpenResult = 0x023D,
         Game_ShopTradeRequest = 0x023E,
-        Game_ShopTradeResult = 0x023F
+        Game_ShopTradeResult = 0x023F,
+        Game_QuestActionRequest = 0x0240,
+        Game_QuestActionResult = 0x0241,
+        Game_QuestLogUpdate = 0x0242
     }
 }

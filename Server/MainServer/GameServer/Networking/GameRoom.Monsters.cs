@@ -115,6 +115,8 @@ namespace GameServer.Networking
                 return hit with { MonsterDied = true };
             }
 
+            hit = hit with { KilledMonsterType = runtime.Info.MonsterType };
+
             // 처치자의 살아있는 PlayerInfo를 직접 찾아 경험치/레벨을 그 자리에서 갱신한다(플레이어 세션이
             // 유일하게 이 값을 들고 있는 주체 - GameServer는 DB가 없어 여기서만 값이 존재한다).
             if (!_players.TryGetValue(attackerId, out var attackerEntry))

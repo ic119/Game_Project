@@ -11,6 +11,7 @@ using GameServer.Combat;
 using GameServer.Items;
 using GameServer.Maps;
 using GameServer.Monsters;
+using GameServer.Quests;
 using GameServer.Skills;
 using Shared.Networking;
 using Shared.Networking.Packets;
@@ -66,6 +67,14 @@ namespace GameServer.Networking
             if (savedSkills is null)
             {
                 RejectEnter($"Game_EnterRequest 스킬 상태 조회 실패 (PlayerId={info.PlayerId})", "캐릭터 정보를 불러오지 못했습니다. 잠시 후 다시 접속해 주세요.");
+                return;
+            }
+
+            // 퀘스트 진행도 읽지 못하면 입장시키지 않는다 - 빈 상태로 시작하면 진행이 쌓이지 않고 완료한 퀘스트를 다시 수락하려 한다.
+            var savedQuests = await _mainServerApi.FetchQuestsAsync(info.PlayerId, ct);
+            if (savedQuests is null)
+            {
+                RejectEnter($"Game_EnterRequest 퀘스트 상태 조회 실패 (PlayerId={info.PlayerId})", "캐릭터 정보를 불러오지 못했습니다. 잠시 후 다시 접속해 주세요.");
                 return;
             }
 
@@ -163,6 +172,9 @@ namespace GameServer.Networking
             SendSkillBook();
             SendHotbar();
             SaveSkillBookIfChanged();
+
+            _questLog = new PlayerQuestLog(QuestCatalog.Current, savedQuests);
+            SendQuestLog();
 
             SendChestState(room);
         }

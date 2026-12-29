@@ -115,6 +115,87 @@ namespace GameServer.Networking
 
         private sealed record ShopTradeBody(string _reason, long _gold, int _quantity);
 
+        // 수락/완료한 퀘스트 조회. 입장 시 호출하며, 실패하면 null.
+        public async Task<List<(string QuestId, bool Completed, IReadOnlyList<int> Progress)>?> FetchQuestsAsync(long characterId, CancellationToken ct)
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Get, $"/api/internal/characters/{characterId}/quests");
+            request.Headers.Add(InternalApiKeyHeader, _internalApiKey);
+
+            try
+            {
+                using HttpResponseMessage response = await _httpClient.SendAsync(request, ct);
+                if (!response.IsSuccessStatusCode)
+                {
+                    Log.LogWarning("퀘스트 상태 조회 실패 (CharacterId={CharacterId}) : HTTP {StatusCode}", characterId, (int)response.StatusCode);
+                    return null;
+                }
+
+                QuestsBody? body = await response.Content.ReadFromJsonAsync<QuestsBody>(cancellationToken: ct);
+                return body?._quests?
+                    .Select(q => (q._questId, q._completed, (IReadOnlyList<int>)q._progress))
+                    .ToList();
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
+            {
+                Log.LogWarning("퀘스트 상태 조회 실패 (CharacterId={CharacterId}) : {Reason}", characterId, ex.Message);
+                return null;
+            }
+        }
+
+        // 퀘스트 수락/진행 저장. 목표마다 큰 값이 남으므로 실패하면 그대로 다시 보내도 된다.
+        public async Task<InternalApiResult> SaveQuestProgressAsync(long characterId, string questId, int[] progress, CancellationToken ct)
+        {
+            int? statusCode = await SendAsync(HttpMethod.Put, $"/api/internal/characters/{characterId}/quests/{Uri.EscapeDataString(questId)}",
+                JsonContent.Create(new { _progress = progress }), "퀘스트 진행 저장", characterId, ct);
+            return ToResult(statusCode);
+        }
+
+        // 퀘스트 완료 저장. completionId가 같은 요청은 MainServer가 한 번만 반영하므로, 결과가 Unknown이면 같은 id로 다시 보낸다.
+        public async Task<QuestCompletionResult> CompleteQuestAsync(Guid completionId, long characterId, string questId, int gold,
+            IReadOnlyList<QuestItemChange> consume, IReadOnlyList<QuestItemChange> items, CancellationToken ct)
+        {
+            static object ToBody(QuestItemChange item) => new { _itemId = item.ItemId, _qty = item.Quantity, _maxStack = item.MaxStack };
+
+            using var request = new HttpRequestMessage(HttpMethod.Post, $"/api/internal/characters/{characterId}/quest-completions")
+            {
+                Content = JsonContent.Create(new
+                {
+                    _completionId = completionId,
+                    _questId = questId,
+                    _gold = (long)gold,
+                    _consume = consume.Select(ToBody).ToList(),
+                    _items = items.Select(ToBody).ToList()
+                })
+            };
+            request.Headers.Add(InternalApiKeyHeader, _internalApiKey);
+
+            try
+            {
+                using HttpResponseMessage response = await _httpClient.SendAsync(request, ct);
+                int statusCode = (int)response.StatusCode;
+
+                if (statusCode is 200 or 409
+                    && await response.Content.ReadFromJsonAsync<QuestCompletionBody>(cancellationToken: ct) is { } body)
+                {
+                    return new QuestCompletionResult(statusCode == 200 ? QuestCompletionStatus.Success : QuestCompletionStatus.Rejected, body._reason);
+                }
+
+                Log.LogWarning("퀘스트 완료 저장 실패 (CharacterId={CharacterId}) : HTTP {StatusCode}", characterId, statusCode);
+                return new QuestCompletionResult(statusCode >= 500 ? QuestCompletionStatus.Unknown : QuestCompletionStatus.Failed, string.Empty);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
+            {
+                Log.LogWarning("퀘스트 완료 저장 실패 (CharacterId={CharacterId}) : {Reason}", characterId, ex.Message);
+                return new QuestCompletionResult(QuestCompletionStatus.Unknown, string.Empty);
+            }
+        }
+
+        private sealed record QuestBody(string _questId, bool _completed, List<int> _progress);
+
+        private sealed record QuestsBody(List<QuestBody> _quests);
+
+        private sealed record QuestCompletionBody(string _reason);
+
         // 아이템을 수량과 상관없이 모두 삭제(던전 열쇠 회수). 없어도 성공이다.
         public async Task<InternalApiResult> RemoveAllItemAsync(long characterId, string itemId, CancellationToken ct)
         {
@@ -245,6 +326,18 @@ namespace GameServer.Networking
     }
 
     public readonly record struct ShopTradeResult(ShopTradeStatus Status, string Reason, long Gold, int Quantity);
+
+    public readonly record struct QuestItemChange(string ItemId, int Quantity, int MaxStack);
+
+    public enum QuestCompletionStatus
+    {
+        Success,
+        Rejected,
+        Failed,
+        Unknown // 응답을 받지 못했거나 서버 오류 - 반영됐는지 알 수 없다.
+    }
+
+    public readonly record struct QuestCompletionResult(QuestCompletionStatus Status, string Reason);
 
     public enum InternalApiResult
     {

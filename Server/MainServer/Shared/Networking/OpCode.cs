@@ -139,6 +139,12 @@ namespace Shared.Networking
         Game_ShopTradeRequest = 0x023E,
         Game_ShopTradeResult = 0x023F,
 
+        // 퀘스트. 클라이언트가 수락/완료 보고/대화를 요청하고(Game_QuestActionRequest) 서버가 NPC와의 거리와 조건을 확인한다.
+        // Game_QuestLogUpdate는 본인의 퀘스트 상태 전체다(입장 직후와 바뀔 때마다).
+        Game_QuestActionRequest = 0x0240,
+        Game_QuestActionResult = 0x0241,
+        Game_QuestLogUpdate = 0x0242,
+
         // 0x03XX = Dungeon
     }
 }

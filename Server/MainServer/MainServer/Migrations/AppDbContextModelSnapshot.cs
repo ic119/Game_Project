@@ -186,6 +186,34 @@ namespace MainServer.Migrations
                     b.ToTable("character_items", (string)null);
                 });
 
+            modelBuilder.Entity("MainServer.CharacterServer.Entities.CharacterQuest", b =>
+                {
+                    b.Property<long>("CharacterId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("QuestId")
+                        .HasMaxLength(64)
+                        .HasColumnType("varchar(64)");
+
+                    b.Property<DateTime>("AcceptedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("Completed")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<DateTime?>("CompletedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Progress")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.HasKey("CharacterId", "QuestId");
+
+                    b.ToTable("character_quests", (string)null);
+                });
+
             modelBuilder.Entity("MainServer.CharacterServer.Entities.CharacterSkill", b =>
                 {
                     b.Property<long>("Id")
@@ -288,6 +316,17 @@ namespace MainServer.Migrations
                 });
 
             modelBuilder.Entity("MainServer.CharacterServer.Entities.CharacterItem", b =>
+                {
+                    b.HasOne("MainServer.CharacterServer.Entities.Character", "Character")
+                        .WithMany()
+                        .HasForeignKey("CharacterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Character");
+                });
+
+            modelBuilder.Entity("MainServer.CharacterServer.Entities.CharacterQuest", b =>
                 {
                     b.HasOne("MainServer.CharacterServer.Entities.Character", "Character")
                         .WithMany()
