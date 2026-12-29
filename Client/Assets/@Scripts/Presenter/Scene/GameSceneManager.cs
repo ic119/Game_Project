@@ -29,6 +29,7 @@ namespace Incheol.Presenter.Scene
         private InitialLoadingTracker loadingTracker;
         private GameSceneMapPresenter mapPresenter;
         private LocalPlayerSpawner playerSpawner;
+        private NpcSpawner npcSpawner;
 
         /// <summary>
         /// 사망 후 부활 방식을 고르는 시간이 지나면 서버가 마을 부활로 자동 처리한다(CombatTimings.ReviveTimeoutSeconds, 팝업에는 표시하지 않는다).
@@ -110,6 +111,7 @@ namespace Incheol.Presenter.Scene
         private void Start()
         {
             loadingTracker.Begin();
+            npcSpawner = new NpcSpawner(this);
             _ = LoadAndInstantiateGameSceneAssetsRoutineAsync();
         }
 
@@ -346,6 +348,7 @@ namespace Incheol.Presenter.Scene
                         MapLayer.Assign(instance);
                         currentMapId = keyString;
                         SpawnPlayerAtRespawnPoint(instance);
+                        npcSpawner.SpawnFor(instance);
                     }
 
                     if (key == AddressableAssetKey.UI_GameScene)

@@ -1,0 +1,54 @@
+using Incheol.Models.Data;
+using Incheol.View.UI;
+using UnityEngine;
+
+namespace Incheol.Controller.Interaction
+{
+    /// <summary>
+    /// 생성된 NPC의 대화 상호작용. 근접 감지와 키 입력은 자식 오브젝트의 UI_InteractionPrompt가 맡는다.
+    /// </summary>
+    public class NpcInteractionController : MonoBehaviour
+    {
+        private const string TalkActionLabel = "대화하기";
+
+        private NpcData data;
+        private UI_NpcDialogueView dialogueView;
+        private UI_InteractionPrompt prompt;
+
+        public void Initialize(NpcData npcData, UI_NpcDialogueView view)
+        {
+            data = npcData;
+            dialogueView = view;
+
+            // UI_InteractionPrompt는 자기 콜라이더를 트리거로 바꾸므로, 몸통 콜라이더가 있는 루트가 아니라 자식에 붙인다.
+            var area = new GameObject("InteractionArea");
+            area.transform.SetParent(transform, false);
+            area.AddComponent<SphereCollider>().radius = data.interactRadius;
+            prompt = area.AddComponent<UI_InteractionPrompt>();
+            prompt.SetActionLabel(TalkActionLabel);
+            prompt.OnInteract += Talk;
+        }
+
+        // 맵이 바뀌어 NPC가 사라지면 열려 있던 대화창도 닫는다.
+        private void OnDisable()
+        {
+            if (dialogueView != null)
+            {
+                dialogueView.Close(this);
+            }
+        }
+
+        private void Talk()
+        {
+            if (dialogueView == null || data.dialogueLines.Count == 0)
+            {
+                return;
+            }
+
+            prompt.Hide();
+
+            // 입력이 잠긴 동안 플레이어는 움직이지 않으므로, 대화가 끝나면 아직 범위 안이다.
+            dialogueView.Open(this, data.displayName, data.dialogueLines, prompt.Show);
+        }
+    }
+}

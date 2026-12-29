@@ -25,6 +25,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: be5efa312d8bde44293a6c17088d0bcd
+    m_Address: NpcDatabaseSO
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c93aa2ea7e4a08841b25866dda6bc37d
     m_Address: SceneDataModelSO
     m_ReadOnly: 0

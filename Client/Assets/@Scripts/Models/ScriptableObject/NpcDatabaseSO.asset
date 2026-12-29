@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f114fcaee47237e4ea066e19c1f3a227, type: 3}
+  m_Name: NpcDatabaseSO
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Models.SO.NpcDatabaseSO
+  dialogueViewPrefab: {fileID: 9059608847936415015, guid: 39ba9809bae58d846a8b47b13effa7e9, type: 3}
+  npcs:
+  - npcType: 1
+    displayName: "\uCD0C\uC7A5"
+    prefab:
+      m_AssetGUID: fa9f5e774996f7248bc36604c80842c4
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    interactRadius: 2
+    dialogueLines:
+    - "\uC5B4\uC11C \uC624\uAC8C, \uBAA8\uD5D8\uAC00. \uC6B0\uB9AC \uB9C8\uC744\uC5D0
+      \uC628 \uAC83\uC744 \uD658\uC601\uD558\uB124."
+    - "\uC694\uC998 \uB358\uC804 \uCABD\uC774 \uC2EC\uC0C1\uCE58 \uC54A\uC73C\uB2C8
+      \uC870\uC2EC\uD558\uAC8C."
+  - npcType: 2
+    displayName: "\uB300\uC7A5\uC7A5\uC774"
+    prefab:
+      m_AssetGUID: f1a9306c271756a41bb3726bb6d2459e
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    interactRadius: 2
+    dialogueLines:
+    - "\uBB34\uAE30\uB77C\uBA74 \uB0B4\uAC8C \uB9E1\uAE30\uAC8C."
+    - "\uC9C0\uAE08\uC740 \uD654\uB85C\uB97C \uC190\uBCF4\uB294 \uC911\uC774\uB77C
+      \uC870\uAE08 \uAE30\uB2E4\uB824\uC57C \uD558\uB124."
+  - npcType: 3
+    displayName: "\uC7A1\uD654 \uC0C1\uC778"
+    prefab:
+      m_AssetGUID: 50e306a0bda84c14bb5fa357ad153eba
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    interactRadius: 2
+    dialogueLines:
+    - "\uD544\uC694\uD55C \uBB3C\uAC74\uC774 \uC788\uC73C\uBA74 \uB9D0\uB9CC \uD574\uC694."
+    - "\uACE7 \uC88B\uC740 \uBB3C\uAC74\uC774 \uB4E4\uC5B4\uC62C \uAC70\uC608\uC694."
+  - npcType: 4
+    displayName: "\uBB3C\uC57D \uC0C1\uC778"
+    prefab:
+      m_AssetGUID: 5a5630290f6979946bfc09cb610781ee
+      m_SubObjectName: 
+      m_SubObjectType: 
+      m_SubObjectGUID: 
+      m_EditorAssetChanged: 0
+    interactRadius: 2
+    dialogueLines:
+    - "\uB2E4\uCE5C \uB370\uB294 \uC5C6\uB098\uC694?"
+    - "\uB358\uC804\uC5D0 \uAC00\uAE30 \uC804\uC5D0 \uBB3C\uC57D\uC744 \uAF2D \uCC59\uAE30\uC138\uC694."

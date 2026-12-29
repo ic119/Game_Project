@@ -1,5 +1,50 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &36489619835804620
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7746248049381372695}
+  - component: {fileID: 3487095558901930004}
+  m_Layer: 0
+  m_Name: Npc_GoodsMerchant
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7746248049381372695
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 36489619835804620}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.98486507, z: -0, w: -0.17332275}
+  m_LocalPosition: {x: -28.74, y: 5.65, z: 104.44}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 169594725850516659}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3487095558901930004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 36489619835804620}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4b358f8231fa57458f5a612d25f06b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.NpcSpawnPointMarker
+  npcType: 3
 --- !u!1 &251945005629873173
 GameObject:
   m_ObjectHideFlags: 0
@@ -207,6 +252,51 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
   lootTableKey: 3
   interactRadius: 1.5
+--- !u!1 &604569550617010107
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5488682772282595012}
+  - component: {fileID: 4046187858637100115}
+  m_Layer: 0
+  m_Name: Npc_VillageChief
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5488682772282595012
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 604569550617010107}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 1, z: -0, w: 0}
+  m_LocalPosition: {x: -36.37, y: 5.62, z: 133.7}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 169594725850516659}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4046187858637100115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 604569550617010107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4b358f8231fa57458f5a612d25f06b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.NpcSpawnPointMarker
+  npcType: 1
 --- !u!1 &753971591116199795
 GameObject:
   m_ObjectHideFlags: 0
@@ -619,6 +709,51 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
   lootTableKey: 1
   interactRadius: 1.5
+--- !u!1 &2073697716752445778
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3987928885627496311}
+  - component: {fileID: 8012344346085128174}
+  m_Layer: 0
+  m_Name: Npc_PotionMerchant
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3987928885627496311
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2073697716752445778}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.9659477, z: -0, w: -0.25873747}
+  m_LocalPosition: {x: -9.02, y: 5.04, z: 96.47}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 169594725850516659}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8012344346085128174
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2073697716752445778}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4b358f8231fa57458f5a612d25f06b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.NpcSpawnPointMarker
+  npcType: 4
 --- !u!1 &2125202132595946859
 GameObject:
   m_ObjectHideFlags: 0
@@ -1219,6 +1354,41 @@ MonoBehaviour:
   confineToArea: 0
   areaCenter: {x: 0, y: 0}
   areaSize: {x: 8, y: 8}
+--- !u!1 &3103448210492811394
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 169594725850516659}
+  m_Layer: 0
+  m_Name: NpcSpawnPoints
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &169594725850516659
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3103448210492811394}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5488682772282595012}
+  - {fileID: 7362508887228301513}
+  - {fileID: 7746248049381372695}
+  - {fileID: 3987928885627496311}
+  m_Father: {fileID: 6007807673566773243}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3194718169629548267
 GameObject:
   m_ObjectHideFlags: 0
@@ -3779,6 +3949,51 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Incheol.Controller.Interaction.TreasureChestSpawnPointMarker
   lootTableKey: 1
   interactRadius: 1.5
+--- !u!1 &7571967283788443696
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7362508887228301513}
+  - component: {fileID: 6877875402798982035}
+  m_Layer: 0
+  m_Name: Npc_BlackSmith
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7362508887228301513
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7571967283788443696}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.96590567, z: -0, w: 0.25889426}
+  m_LocalPosition: {x: -46.18, y: 5.58, z: 85.53}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 169594725850516659}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6877875402798982035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7571967283788443696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4b358f8231fa57458f5a612d25f06b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Game.Runtime::Incheol.Controller.Interaction.NpcSpawnPointMarker
+  npcType: 2
 --- !u!1 &7575371737433365152
 GameObject:
   m_ObjectHideFlags: 0
@@ -4004,6 +4219,7 @@ Transform:
   - {fileID: 3216022477461974152}
   - {fileID: 9106437629382833732}
   - {fileID: 2746160092338511127}
+  - {fileID: 169594725850516659}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6711899661056076775

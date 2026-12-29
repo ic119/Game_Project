@@ -1,0 +1,94 @@
+using Incheol.Controller.Interaction;
+using Incheol.Models.Data;
+using Incheol.Models.SO;
+using Incheol.Modules;
+using Incheol.Utils;
+using Incheol.View.UI;
+using UnityEngine;
+
+namespace Incheol.Presenter.Scene
+{
+    /// <summary>
+    /// 맵 안의 NpcSpawnPointMarker마다 NpcDatabaseSO에 등록된 프리팹을 생성한다. NPC는 서버와 무관한 클라이언트 전용 오브젝트다.
+    /// 첫 입장과 맵 이동에서 SpawnFor를 부른다. 데이터베이스가 아직 안 읽혔으면 읽힌 뒤에 생성한다.
+    /// </summary>
+    public class NpcSpawner
+    {
+        private const string DatabaseAddress = "NpcDatabaseSO";
+
+        private readonly GameSceneManager owner;
+        private NpcDatabaseSO database;
+        private UI_NpcDialogueView dialogueView;
+        private GameObject pendingMap;
+
+        public NpcSpawner(GameSceneManager owner)
+        {
+            this.owner = owner;
+            AddressableDatabaseLoader.Load<GameSceneManager, NpcDatabaseSO>(owner, DatabaseAddress, HandleDatabaseLoaded);
+        }
+
+        public void SpawnFor(GameObject map)
+        {
+            if (map == null)
+            {
+                return;
+            }
+
+            if (database == null)
+            {
+                pendingMap = map;
+                return;
+            }
+
+            foreach (NpcSpawnPointMarker marker in map.GetComponentsInChildren<NpcSpawnPointMarker>(true))
+            {
+                Spawn(marker);
+            }
+        }
+
+        private void HandleDatabaseLoaded(NpcDatabaseSO loaded)
+        {
+            database = loaded;
+
+            if (database.dialogueViewPrefab != null)
+            {
+                dialogueView = Object.Instantiate(database.dialogueViewPrefab, owner.transform);
+            }
+            else
+            {
+                DebugLogManager.GenerateErrorMessage<GameSceneManager>("NpcDatabaseSO에 대화창 프리팹이 없습니다.");
+            }
+
+            SpawnFor(pendingMap);
+            pendingMap = null;
+        }
+
+        private void Spawn(NpcSpawnPointMarker marker)
+        {
+            if (!database.TryGetByType(marker.npcType, out NpcData data) || data.prefab == null || !data.prefab.RuntimeKeyIsValid())
+            {
+                DebugLogManager.GenerateErrorMessage<GameSceneManager>($"NpcDatabaseSO에 '{marker.npcType}'의 데이터나 프리팹이 없습니다({marker.name}).");
+                return;
+            }
+
+            AddressableAssetManager.Instance.LoadPrefabAddress<GameObject>(data.prefab.AssetGUID, prefab =>
+            {
+                // 로드하는 사이에 맵이 바뀌었으면 마커가 이미 파괴됐다.
+                if (marker == null || prefab == null)
+                {
+                    return;
+                }
+
+                GameObject npc = AddressableAssetManager.Instance.InstantiatePrefab(prefab, marker.transform);
+                npc.transform.localPosition = Vector3.zero;
+                npc.transform.localRotation = Quaternion.identity;
+                // 대기 모션의 루트 이동으로 자리에서 밀리지 않게 한다.
+                if (npc.TryGetComponent(out Animator animator))
+                {
+                    animator.applyRootMotion = false;
+                }
+                npc.AddComponent<NpcInteractionController>().Initialize(data, dialogueView);
+            });
+        }
+    }
+}

@@ -155,6 +155,19 @@ namespace Incheol.Models.Define
     }
 
     /// <summary>
+    /// NPC 종류. NpcDatabaseSO의 항목과 맵의 NpcSpawnPointMarker가 이 값으로 짝을 짓는다.
+    /// 프리팹에 숫자로 저장되므로 값은 뒤에만 추가한다.
+    /// </summary>
+    public enum NpcType
+    {
+        None = 0,
+        VillageChief = 1,
+        BlackSmith = 2,
+        GoodsMerchant = 3,
+        PotionMerchant = 4
+    }
+
+    /// <summary>
     /// 몬스터 생성 및 스폰 설정 시 사용하기 위한 몬스터 관련 Key만 관리하는 Enum형 변수
     /// </summary>
     public enum MonsterType
