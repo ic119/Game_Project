@@ -68,6 +68,23 @@ namespace MainServer.CharacterServer.Controllers
             }
         }
 
+        // POST /api/internal/characters/{characterId}/trades — GameServer가 판정한 상점 거래 저장. 골드/수량이 모자라는 등
+        // 적용할 수 없으면 409와 사유를 돌려준다.
+        [HttpPost("{characterId:long}/trades")]
+        public async Task<IActionResult> ApplyShopTrade(long characterId, [FromBody] ShopTradeRequest request)
+        {
+            if (request._tradeId == Guid.Empty || string.IsNullOrEmpty(request._itemId))
+                return BadRequest(new { message = "거래 정보가 없습니다." }); // 400
+
+            var result = await _characterService.ApplyShopTradeAsync(characterId, request);
+            if (result is null)
+                return NotFound(new { message = "캐릭터를 찾을 수 없습니다." }); // 404
+
+            return result._reason == nameof(TradeRejectReason.None)
+                ? Ok(result) // 200
+                : Conflict(result); // 409
+        }
+
         // DELETE /api/internal/characters/{characterId}/items/{itemId} — 아이템을 수량과 상관없이 모두 삭제(던전 열쇠 회수).
         [HttpDelete("{characterId:long}/items/{itemId}")]
         public async Task<IActionResult> RemoveAllItem(long characterId, string itemId)

@@ -6,6 +6,7 @@ using GameServer.Maps;
 using GameServer.Monsters;
 using GameServer.Navigation;
 using GameServer.Networking;
+using GameServer.Shops;
 using GameServer.Skills;
 using Microsoft.Extensions.Configuration;
 
@@ -46,6 +47,7 @@ MonsterSpawnCatalog.EnsureLoaded();
 // 맵 데이터(상자) 검증이 드롭 테이블 존재 여부를 각각 대조해야 하기 때문이다.
 ItemCatalog.EnsureLoaded();
 DropTableCatalog.EnsureLoaded();
+ShopCatalog.EnsureLoaded();
 EncounterCatalog.EnsureLoaded();
 MapDataCatalog.EnsureLoaded();
 

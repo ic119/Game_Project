@@ -106,6 +106,15 @@ namespace GameServer.Items
             }
         }
 
+        public static IReadOnlyDictionary<string, ItemDefinition> All
+        {
+            get
+            {
+                EnsureLoaded();
+                return _definitionsByItemId!;
+            }
+        }
+
         public static bool Exists(string itemId)
         {
             EnsureLoaded();

@@ -1,0 +1,16 @@
+{
+  "sellPercent": 20,
+  "equipmentPriceByGrade": { "Common": 500, "Rare": 3000, "Epic": 15000, "Legendary": 60000 },
+  "itemPrices": {
+    "potion_hp_small": 50,
+    "potion_hp_medium": 150,
+    "potion_hp_large": 400,
+    "mushroom_spore": 20,
+    "rare_essence": 500
+  },
+  "shops": {
+    "BlackSmith": { "sellsEquipmentGrades": [ "Common", "Rare" ] },
+    "PotionMerchant": { "items": [ "potion_hp_small", "potion_hp_medium", "potion_hp_large" ] },
+    "GoodsMerchant": { "items": [] }
+  }
+}

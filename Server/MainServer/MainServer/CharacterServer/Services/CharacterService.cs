@@ -207,6 +207,47 @@ namespace MainServer.CharacterServer.Services
         private Task<bool> IsKillRewardAlreadySavedAsync(Guid rewardId) =>
             _db.KillRewardReceipts.AsNoTracking().AnyAsync(r => r.Id == rewardId);
 
+        // GameServer가 판정한 상점 거래를 저장한다. 골드와 아이템은 같은 트랜잭션에서 함께 바뀌거나 함께 그대로다.
+        // 같은 _tradeId는 한 번만 반영하며, 중복 기록은 처치 보상과 같은 수령 기록 테이블(KillRewardReceipt)을 함께 쓴다.
+        // 서버 간 API 전용이라 userId 소유권 검증을 하지 않는다.
+        public async Task<ShopTradeResponse?> ApplyShopTradeAsync(long characterId, ShopTradeRequest request)
+        {
+            await using var transaction = await BeginCharacterLockAsync(characterId);
+
+            var character = await _db.Characters.FirstOrDefaultAsync(c => c.Id == characterId);
+            if (character is null)
+                return null;
+
+            var stack = await _db.CharacterItems
+                .FirstOrDefaultAsync(ci => ci.CharacterId == characterId && ci.ItemId == request._itemId);
+            int owned = stack?.Quantity ?? 0;
+
+            if (await _db.KillRewardReceipts.AnyAsync(r => r.Id == request._tradeId))
+                return new ShopTradeResponse(nameof(TradeRejectReason.None), character.Gold, owned);
+
+            var reason = ShopTradeRules.Check(character.Gold, owned, stack?.EquipSlot is not null,
+                request._quantityDelta, request._goldDelta, request._maxStack);
+            if (reason != TradeRejectReason.None)
+                return new ShopTradeResponse(reason.ToString(), character.Gold, owned);
+
+            int quantity = owned + request._quantityDelta;
+            if (stack is null)
+                _db.CharacterItems.Add(new CharacterItem { CharacterId = characterId, ItemId = request._itemId, Quantity = quantity });
+            else if (quantity <= 0)
+                _db.CharacterItems.Remove(stack);
+            else
+                stack.Quantity = quantity;
+
+            character.Gold += request._goldDelta;
+            character.UpdatedAt = DateTime.UtcNow;
+            _db.KillRewardReceipts.Add(new KillRewardReceipt { Id = request._tradeId, CharacterId = characterId, CreatedAt = DateTime.UtcNow });
+
+            await _db.SaveChangesAsync();
+            await transaction.CommitAsync();
+
+            return new ShopTradeResponse(nameof(TradeRejectReason.None), character.Gold, quantity);
+        }
+
         // 인벤토리 UI에서 장착 가능한 슬롯 이름. 클라이언트 EquipmentSlotType(None 제외)과 철자를 맞춘다.
         public static readonly IReadOnlySet<string> ValidEquipSlots = new HashSet<string> { "Weapon", "Armor", "Helmet", "Accessory" };
 

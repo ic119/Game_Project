@@ -2,6 +2,7 @@ using GameServer.Logging;
 using Microsoft.Extensions.Logging;
 using System.Net.Http.Json;
 using GameServer.Combat;
+using GameServer.Shops;
 using GameServer.Skills;
 using Microsoft.Extensions.Configuration;
 
@@ -72,6 +73,47 @@ namespace GameServer.Networking
             int? statusCode = await PostAsync($"/api/internal/characters/{characterId}/items/{Uri.EscapeDataString(itemId)}/consume", null, "아이템 차감", characterId, ct);
             return statusCode is >= 200 and < 300;
         }
+
+        // 상점 거래 저장. tradeId가 같은 요청은 MainServer가 한 번만 반영하므로, 결과가 Unknown이면 같은 id로 다시 보낸다.
+        public async Task<ShopTradeResult> ApplyShopTradeAsync(Guid tradeId, long characterId, TradeOrder order, CancellationToken ct)
+        {
+            using var request = new HttpRequestMessage(HttpMethod.Post, $"/api/internal/characters/{characterId}/trades")
+            {
+                Content = JsonContent.Create(new
+                {
+                    _tradeId = tradeId,
+                    _itemId = order.ItemId,
+                    _quantityDelta = order.QuantityDelta,
+                    _goldDelta = order.GoldDelta,
+                    _maxStack = order.MaxStack
+                })
+            };
+            request.Headers.Add(InternalApiKeyHeader, _internalApiKey);
+
+            try
+            {
+                using HttpResponseMessage response = await _httpClient.SendAsync(request, ct);
+                int statusCode = (int)response.StatusCode;
+
+                // 200은 반영, 409는 골드/수량 부족 등으로 거부(사유가 본문에 있다).
+                if (statusCode is 200 or 409
+                    && await response.Content.ReadFromJsonAsync<ShopTradeBody>(cancellationToken: ct) is { } body)
+                {
+                    return new ShopTradeResult(statusCode == 200 ? ShopTradeStatus.Success : ShopTradeStatus.Rejected,
+                        body._reason, body._gold, body._quantity);
+                }
+
+                Log.LogWarning("상점 거래 저장 실패 (CharacterId={CharacterId}) : HTTP {StatusCode}", characterId, statusCode);
+                return new ShopTradeResult(statusCode >= 500 ? ShopTradeStatus.Unknown : ShopTradeStatus.Failed, string.Empty, 0, 0);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
+            {
+                Log.LogWarning("상점 거래 저장 실패 (CharacterId={CharacterId}) : {Reason}", characterId, ex.Message);
+                return new ShopTradeResult(ShopTradeStatus.Unknown, string.Empty, 0, 0);
+            }
+        }
+
+        private sealed record ShopTradeBody(string _reason, long _gold, int _quantity);
 
         // 아이템을 수량과 상관없이 모두 삭제(던전 열쇠 회수). 없어도 성공이다.
         public async Task<InternalApiResult> RemoveAllItemAsync(long characterId, string itemId, CancellationToken ct)
@@ -193,6 +235,16 @@ namespace GameServer.Networking
             }
         }
     }
+
+    public enum ShopTradeStatus
+    {
+        Success,
+        Rejected,
+        Failed,
+        Unknown // 응답을 받지 못했거나 서버 오류 - 반영됐는지 알 수 없다.
+    }
+
+    public readonly record struct ShopTradeResult(ShopTradeStatus Status, string Reason, long Gold, int Quantity);
 
     public enum InternalApiResult
     {
