@@ -18010,6 +18010,10 @@ MonoBehaviour:
   - HeadArmor
   - Hat
   defaultBodyVisualName: Body01
+  defaultHeadVisualName: Head01_Male
+  defaultEyebrowVisualName: Eyebrow01
+  fullCoverHelmetPrefixes:
+  - HeadArmor
 --- !u!114 &434855996250801196
 MonoBehaviour:
   m_ObjectHideFlags: 0
