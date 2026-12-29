@@ -110,7 +110,7 @@ namespace GameServer.Shops
             }
         }
 
-        // 구매: 그 상점의 판매 목록에 있는 아이템만. 최대 중첩을 넘는 수량은 거부한다.
+        // 구매: 그 상점의 판매 목록에 있는 아이템만. 한 번에 최대 중첩을 넘는 수량은 거부한다.
         public bool TryCreateBuy(string shopId, string itemId, int quantity, out TradeOrder order)
         {
             order = default;
@@ -120,7 +120,10 @@ namespace GameServer.Shops
                 return false;
             }
 
-            order = new TradeOrder(itemId, quantity, -(long)price * quantity, _items[itemId].MaxStack);
+            // 겹쳐 가지는 아이템(물약, 재료)은 이미 가진 수량과 상관없이 살 수 있다. 장비처럼 하나만 가지는 것만 막는다.
+            int maxStack = _items[itemId].MaxStack;
+            int holdLimit = maxStack > 1 ? int.MaxValue : maxStack;
+            order = new TradeOrder(itemId, quantity, -(long)price * quantity, holdLimit);
             return true;
         }
 

@@ -1,3 +1,4 @@
+using MainServer.CharacterServer.Services;
 using GameServer.Items;
 using GameServer.Shops;
 
@@ -41,7 +42,17 @@ public class ShopTableTests
     public void Buy_charges_price_times_quantity()
     {
         Assert.True(_table.TryCreateBuy("Potion", "potion", 3, out TradeOrder order));
-        Assert.Equal(new TradeOrder("potion", 3, -150, 99), order);
+        Assert.Equal(new TradeOrder("potion", 3, -150, int.MaxValue), order);
+    }
+
+    [Fact]
+    public void Buy_of_stackable_item_has_no_holding_limit_but_equipment_is_single()
+    {
+        Assert.True(_table.TryCreateBuy("Potion", "potion", 1, out TradeOrder potion));
+        Assert.Equal(TradeRejectReason.None, ShopTradeRules.Check(1000, 500, false, potion.QuantityDelta, potion.GoldDelta, potion.MaxStack));
+
+        Assert.True(_table.TryCreateBuy("Smith", "sword", 1, out TradeOrder sword));
+        Assert.Equal(TradeRejectReason.StackFull, ShopTradeRules.Check(100000, 1, false, sword.QuantityDelta, sword.GoldDelta, sword.MaxStack));
     }
 
     [Theory]
