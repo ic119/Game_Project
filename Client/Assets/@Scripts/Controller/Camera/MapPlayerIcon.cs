@@ -4,7 +4,7 @@ using UnityEngine.UI;
 namespace Incheol.Controller
 {
     /// <summary>
-    /// 지도 RawImage(미니맵/월드맵) 위에 올리는 플레이어 아이콘의 생성과 위치 갱신.
+    /// 미니맵 RawImage 위에 올리는 아이콘(플레이어/NPC)의 생성과 위치 갱신.
     /// </summary>
     public static class MapPlayerIcon
     {
@@ -38,6 +38,23 @@ namespace Incheol.Controller
             icon.anchoredPosition = new Vector2(
                 (viewportPoint.x - 0.5f) * rect.width,
                 (viewportPoint.y - 0.5f) * rect.height);
+        }
+
+        /// <summary>
+        /// Place와 같되, 지도 범위를 벗어나면 중심에서 대상을 향하는 방향을 유지한 채 가장자리에 붙인다.
+        /// 아이콘이 잘리지 않도록 크기의 절반만큼 안쪽에 둔다.
+        /// </summary>
+        public static void PlaceClamped(RectTransform icon, RawImage mapView, Camera mapCamera, Vector3 worldPosition)
+        {
+            Place(icon, mapView, mapCamera, worldPosition);
+
+            Vector2 offset = icon.anchoredPosition;
+            Vector2 limit = (mapView.rectTransform.rect.size - icon.sizeDelta) * 0.5f;
+            float overflow = Mathf.Max(Mathf.Abs(offset.x) / limit.x, Mathf.Abs(offset.y) / limit.y);
+            if (overflow > 1f)
+            {
+                icon.anchoredPosition = offset / overflow;
+            }
         }
     }
 }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Incheol.Models.Data;
 using Incheol.View.UI;
 using UnityEngine;
@@ -11,9 +12,21 @@ namespace Incheol.Controller.Interaction
     {
         private const string TalkActionLabel = "대화하기";
 
+        private static readonly List<NpcInteractionController> active = new();
+
         private NpcData data;
         private UI_NpcDialogueView dialogueView;
         private UI_InteractionPrompt prompt;
+
+        /// <summary>지금 맵에 켜져 있는 NPC 목록. 미니맵이 아이콘을 배치할 때 읽는다.</summary>
+        public static IReadOnlyList<NpcInteractionController> Active => active;
+
+        public Sprite MiniMapIcon => data?.miniMapIcon;
+
+        private void OnEnable()
+        {
+            active.Add(this);
+        }
 
         public void Initialize(NpcData npcData, UI_NpcDialogueView view)
         {
@@ -32,6 +45,8 @@ namespace Incheol.Controller.Interaction
         // 맵이 바뀌어 NPC가 사라지면 열려 있던 대화창도 닫는다.
         private void OnDisable()
         {
+            active.Remove(this);
+
             if (dialogueView != null)
             {
                 dialogueView.Close(this);

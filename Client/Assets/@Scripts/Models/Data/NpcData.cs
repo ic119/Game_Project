@@ -21,6 +21,9 @@ namespace Incheol.Models.Data
         [Tooltip("Addressables에 등록된 NPC 프리팹")]
         public AssetReferenceGameObject prefab;
 
+        [Tooltip("미니맵에 표시할 아이콘. 비우면 미니맵에 표시하지 않는다.")]
+        public Sprite miniMapIcon;
+
         [Tooltip("말을 걸 수 있는 거리(m)")]
         [Min(0.5f)] public float interactRadius = 2f;
 

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Incheol.Controller.Interaction;
 using Incheol.Modules;
 using Incheol.Utils;
 using UnityEngine;
@@ -15,6 +16,7 @@ namespace Incheol.Controller
     /// 미니맵 카메라 기준 뷰포트 좌표로 매 프레임 갱신한다. 카메라가 플레이어를 그대로 따라가므로
     /// 결과적으로 항상 중앙 부근에 위치하지만, 실제 월드 좌표를 투영하는 방식이라 이후 카메라를
     /// 맵 전체를 비추는 고정형으로 바꾸더라도 이 위치 계산 로직 자체는 그대로 재사용할 수 있다.
+    /// NPC 아이콘은 범위를 벗어나면 숨기지 않고 가장자리에 붙여 방향을 알려준다.
     /// </summary>
     public class MiniMapController : MonoBehaviour
     {
@@ -26,6 +28,9 @@ namespace Incheol.Controller
 
         [Header("Player Icon")]
         [SerializeField] private Vector2 playerIconSize = new Vector2(24f, 24f);
+
+        [Header("NPC Icon")]
+        [SerializeField] private Vector2 npcIconSize = new Vector2(28f, 28f);
 
         // 항상 정북(+Z)이 위로 오도록 고정된 회전값. 플레이어의 Y축 회전을 전혀 반영하지 않으므로
         // 플레이어가 회전해도 미니맵은 돌지 않는다.
@@ -41,6 +46,11 @@ namespace Incheol.Controller
         // 다른 플레이어별 아이콘. 원격 캐릭터가 파괴되면(퇴장/시야 이탈/맵 이동) 다음 프레임에 함께 지운다.
         private readonly Dictionary<RemoteCharacterController, RectTransform> remoteIcons = new();
         private readonly List<RemoteCharacterController> removedPlayers = new();
+
+        // NPC 아이콘은 전용 레이어에 모아 두어 항상 플레이어 아이콘들보다 아래에 그려지게 한다.
+        private RectTransform npcIconLayer;
+        private readonly Dictionary<NpcInteractionController, RectTransform> npcIcons = new();
+        private readonly List<NpcInteractionController> removedNpcs = new();
         #endregion
 
         #region LifeCycle
@@ -54,6 +64,7 @@ namespace Incheol.Controller
             UpdateCameraTransform();
             UpdatePlayerIconPosition();
             UpdateRemotePlayerIcons();
+            UpdateNpcIcons();
         }
 
         private void OnDestroy()
@@ -88,6 +99,13 @@ namespace Incheol.Controller
             }
 
             remoteIcons.Clear();
+
+            if (npcIconLayer != null)
+            {
+                Destroy(npcIconLayer.gameObject);
+            }
+
+            npcIcons.Clear();
         }
         #endregion
 
@@ -108,6 +126,7 @@ namespace Incheol.Controller
             remotePlayerIconSprite = _remotePlayerIconSprite;
 
             CreateMiniMapCamera();
+            CreateNpcIconLayer();
             playerIconRect = MapPlayerIcon.Create(miniMapView, "PlayerMiniMapIcon", _playerIconSprite, playerIconSize);
             UpdateCameraTransform();
             UpdatePlayerIconPosition();
@@ -133,6 +152,15 @@ namespace Incheol.Controller
             miniMapCamera.backgroundColor = Color.black;
 
             miniMapView.texture = renderTexture;
+        }
+
+        private void CreateNpcIconLayer()
+        {
+            npcIconLayer = new GameObject("NpcMiniMapIcons", typeof(RectTransform)).GetComponent<RectTransform>();
+            npcIconLayer.SetParent(miniMapView.rectTransform, false);
+            npcIconLayer.anchorMin = Vector2.zero;
+            npcIconLayer.anchorMax = Vector2.one;
+            npcIconLayer.offsetMin = npcIconLayer.offsetMax = Vector2.zero;
         }
 
         /// <summary>
@@ -182,8 +210,8 @@ namespace Incheol.Controller
                 if (!remoteIcons.TryGetValue(player, out RectTransform icon))
                 {
                     icon = MapPlayerIcon.Create(miniMapView, "RemotePlayerMiniMapIcon", remotePlayerIconSprite, playerIconSize);
-                    // 겹치면 내 아이콘이 위에 보이게 한다.
-                    icon.SetAsFirstSibling();
+                    // 겹치면 내 아이콘이 위에 보이게 한다. 맨 아래(0번)는 NPC 레이어다.
+                    icon.SetSiblingIndex(1);
                     remoteIcons.Add(player, icon);
                 }
 
@@ -197,6 +225,54 @@ namespace Incheol.Controller
                     MapPlayerIcon.Place(icon, miniMapView, miniMapCamera, position);
                 }
             }
+        }
+
+        /// <summary>
+        /// NPC마다 아이콘을 만들어 위치를 맞춘다. 맵이 바뀌어 사라진 NPC의 아이콘은 지운다.
+        /// </summary>
+        private void UpdateNpcIcons()
+        {
+            RemoveNpcIconsOfDespawned();
+
+            foreach (NpcInteractionController npc in NpcInteractionController.Active)
+            {
+                if (npc.MiniMapIcon == null)
+                {
+                    continue;
+                }
+
+                if (!npcIcons.TryGetValue(npc, out RectTransform icon))
+                {
+                    icon = MapPlayerIcon.Create(miniMapView, "NpcMiniMapIcon", npc.MiniMapIcon, npcIconSize);
+                    icon.SetParent(npcIconLayer, false);
+                    npcIcons.Add(npc, icon);
+                }
+
+                MapPlayerIcon.PlaceClamped(icon, miniMapView, miniMapCamera, npc.transform.position);
+            }
+        }
+
+        private void RemoveNpcIconsOfDespawned()
+        {
+            foreach (KeyValuePair<NpcInteractionController, RectTransform> pair in npcIcons)
+            {
+                if (pair.Key == null || !pair.Key.isActiveAndEnabled)
+                {
+                    removedNpcs.Add(pair.Key);
+                }
+            }
+
+            foreach (NpcInteractionController npc in removedNpcs)
+            {
+                if (npcIcons[npc] != null)
+                {
+                    Destroy(npcIcons[npc].gameObject);
+                }
+
+                npcIcons.Remove(npc);
+            }
+
+            removedNpcs.Clear();
         }
 
         private void RemovePlayerIconsOfDespawned()
