@@ -21,14 +21,16 @@ namespace Incheol.Presenter.Scene
 
         private readonly GameSceneManager owner;
         private readonly ShopPresenter shop;
+        private readonly QuestPresenter quests;
         private NpcDatabaseSO database;
         private UI_NpcDialogueView dialogueView;
         private GameObject pendingMap;
 
-        public NpcSpawner(GameSceneManager owner, ShopPresenter shop)
+        public NpcSpawner(GameSceneManager owner, ShopPresenter shop, QuestPresenter quests)
         {
             this.owner = owner;
             this.shop = shop;
+            this.quests = quests;
             AddressableDatabaseLoader.Load<GameSceneManager, NpcDatabaseSO>(owner, DatabaseAddress, HandleDatabaseLoaded);
         }
 
@@ -54,6 +56,7 @@ namespace Incheol.Presenter.Scene
         private void HandleDatabaseLoaded(NpcDatabaseSO loaded)
         {
             database = loaded;
+            quests.AttachNpcs(loaded);
 
             if (database.dialogueViewPrefab != null)
             {
@@ -102,7 +105,7 @@ namespace Incheol.Presenter.Scene
                     animator.applyRootMotion = false;
                 }
                 AddGravity(npc);
-                npc.AddComponent<NpcInteractionController>().Initialize(data, dialogueView, shop);
+                npc.AddComponent<NpcInteractionController>().Initialize(data, dialogueView, shop, quests);
             });
         }
 

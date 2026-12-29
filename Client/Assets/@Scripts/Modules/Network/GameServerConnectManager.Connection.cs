@@ -155,6 +155,7 @@ namespace Incheol.Modules
 
             // 다음 입장에서 서버가 스킬북/핫바를 다시 내려 주므로 이전 캐릭터의 값은 비운다.
             Skills.Clear();
+            QuestLog = null;
 
             if (!isConnected)
             {

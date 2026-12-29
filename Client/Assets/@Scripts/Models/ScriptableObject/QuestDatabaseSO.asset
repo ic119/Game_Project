@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bedb49a50a7fced4cb048a97c655aa0d, type: 3}
   m_Name: QuestDatabaseSO
   m_EditorClassIdentifier: Game.Runtime::Incheol.Models.SO.QuestDatabaseSO
+  trackerViewPrefab: {fileID: 9068439349429518535, guid: f5f9a2ef7ff387b4ba4b6545d3ec5f54, type: 3}
   quests:
   - questId: village_001
     title: "\uBC84\uC12F \uC232 \uC815\uB9AC"

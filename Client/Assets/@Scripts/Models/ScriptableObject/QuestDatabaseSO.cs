@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Incheol.Models.Data;
+using Incheol.View.UI;
 using UnityEngine;
 
 namespace Incheol.Models.SO
@@ -10,6 +11,9 @@ namespace Incheol.Models.SO
     [CreateAssetMenu(fileName = "QuestDatabaseSO", menuName = "ScriptableObjectAssets/QuestDatabase")]
     public class QuestDatabaseSO : ScriptableObject
     {
+        [Tooltip("화면 오른쪽의 진행 중 퀘스트 목록 프리팹")]
+        public UI_QuestTrackerView trackerViewPrefab;
+
         public List<QuestData> quests = new();
     }
 }

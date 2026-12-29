@@ -177,6 +177,11 @@ namespace Incheol.Modules
         public event Action<GameUseItemResultPacket> OnUseItemResult;
         public event Action<GameShopOpenResultPacket> OnShopOpened;
         public event Action<GameShopTradeResultPacket> OnShopTraded;
+        public event Action<GameQuestActionResultPacket> OnQuestActionResult;
+        public event Action<GameQuestLogUpdatePacket> OnQuestLogUpdated;
+
+        /// <summary>서버가 마지막으로 알려 준 본인의 퀘스트 상태. 입장 직후 패킷이 구독보다 먼저 올 수 있어 여기서 들고 있는다.</summary>
+        public GameQuestLogUpdatePacket QuestLog { get; private set; }
         public event Action<GamePositionCorrectionPacket> OnPositionCorrected;
 
         /// <summary>

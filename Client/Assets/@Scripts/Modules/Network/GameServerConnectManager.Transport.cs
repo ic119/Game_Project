@@ -409,6 +409,20 @@ namespace Incheol.Modules
                     pendingActions.Enqueue(() => OnShopTraded?.Invoke(shopTradeResult));
                     break;
 
+                case GameOpCode.Game_QuestActionResult:
+                    var questActionResult = GameQuestActionResultPacket.Decode(body);
+                    pendingActions.Enqueue(() => OnQuestActionResult?.Invoke(questActionResult));
+                    break;
+
+                case GameOpCode.Game_QuestLogUpdate:
+                    var questLogUpdate = GameQuestLogUpdatePacket.Decode(body);
+                    pendingActions.Enqueue(() =>
+                    {
+                        QuestLog = questLogUpdate;
+                        OnQuestLogUpdated?.Invoke(questLogUpdate);
+                    });
+                    break;
+
                 case GameOpCode.Game_PositionCorrection:
                     var positionCorrection = GamePositionCorrectionPacket.Decode(body);
                     pendingActions.Enqueue(() => OnPositionCorrected?.Invoke(positionCorrection));

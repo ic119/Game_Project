@@ -31,6 +31,7 @@ namespace Incheol.Presenter.Scene
         private LocalPlayerSpawner playerSpawner;
         private NpcSpawner npcSpawner;
         private ShopPresenter shopPresenter;
+        private QuestPresenter questPresenter;
 
         /// <summary>
         /// 사망 후 부활 방식을 고르는 시간이 지나면 서버가 마을 부활로 자동 처리한다(CombatTimings.ReviveTimeoutSeconds, 팝업에는 표시하지 않는다).
@@ -113,7 +114,9 @@ namespace Incheol.Presenter.Scene
         {
             loadingTracker.Begin();
             shopPresenter = new ShopPresenter(localInventory, () => spawnedPlayerModel, RefreshInventoryDisplay);
-            npcSpawner = new NpcSpawner(this, shopPresenter);
+            questPresenter = new QuestPresenter(this, localInventory, () => spawnedPlayerModel, RefreshInventoryDisplay,
+                message => chatView?.AddChatMessage("시스템", message));
+            npcSpawner = new NpcSpawner(this, shopPresenter, questPresenter);
             _ = LoadAndInstantiateGameSceneAssetsRoutineAsync();
         }
 
@@ -207,6 +210,8 @@ namespace Incheol.Presenter.Scene
                 ToggleSkillTree();
             }
 
+            questPresenter?.Tick();
+
             if (monsterTargetView != null && monsterTargetView.HasTarget &&
                 Time.time - lastMonsterTargetedTime > MonsterTargetLostTimeoutSeconds)
             {
@@ -219,6 +224,7 @@ namespace Incheol.Presenter.Scene
             InputBlocker.SetBlocked(this, false);
 
             shopPresenter?.Dispose();
+            questPresenter?.Dispose();
             UnbindBossHud();
             loadingTracker.Hide();
 
