@@ -98,7 +98,7 @@ namespace Incheol.Presenter.Scene
         private void Awake()
         {
             loadingTracker = new InitialLoadingTracker(this, AbortInitialLoad);
-            mapPresenter = new GameSceneMapPresenter(transform, () => currentMapInstance);
+            mapPresenter = new GameSceneMapPresenter(transform);
             playerSpawner = new LocalPlayerSpawner(this);
 
             if (transform.position != Vector3.zero)
@@ -205,11 +205,6 @@ namespace Incheol.Presenter.Scene
                 ToggleSkillTree();
             }
 
-            if (!InputBlocker.IsBlocked && Input.GetKeyDown(KeyCode.M))
-            {
-                mapPresenter.ToggleMapPopup();
-            }
-
             if (monsterTargetView != null && monsterTargetView.HasTarget &&
                 Time.time - lastMonsterTargetedTime > MonsterTargetLostTimeoutSeconds)
             {
@@ -240,8 +235,6 @@ namespace Incheol.Presenter.Scene
                 respawnPopupView.ReviveSelected -= HandleReviveSelected;
                 respawnPopupView.DungeonFailureConfirmed -= HandleDungeonFailureConfirmed;
             }
-
-            mapPresenter.Dispose();
 
             if (localPlayerAttackController != null)
             {
@@ -366,8 +359,7 @@ namespace Incheol.Presenter.Scene
                             respawnPopupView.DungeonFailureConfirmed += HandleDungeonFailureConfirmed;
                         }
 
-                        instance.TryGetComponent(out UI_MapViewPopupView mapViewPopupView);
-                        mapPresenter.AttachView(gameSceneView, mapViewPopupView);
+                        mapPresenter.AttachView(gameSceneView);
 
                         if (gameSceneView != null)
                         {
