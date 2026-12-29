@@ -210,6 +210,11 @@ namespace Incheol.Presenter.Scene
                 ToggleSkillTree();
             }
 
+            if (!InputBlocker.IsBlocked && Input.GetKeyDown(KeyCode.Q))
+            {
+                questPresenter?.ToggleJournal();
+            }
+
             questPresenter?.Tick();
 
             if (monsterTargetView != null && monsterTargetView.HasTarget &&

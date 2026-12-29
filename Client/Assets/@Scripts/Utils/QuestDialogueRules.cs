@@ -48,14 +48,21 @@ namespace Incheol.Utils
                         entries.Add((quest, QuestNpcState.InProgress));
                     }
                 }
-                else if (quest.giverNpc == npc && !completed.Contains(quest.questId) && level >= quest.requiredLevel
-                    && quest.prerequisiteQuestIds.All(completed.Contains))
+                else if (quest.giverNpc == npc && CanOffer(quest, level, active, completed))
                 {
                     entries.Add((quest, QuestNpcState.Offer));
                 }
             }
 
             return entries.OrderBy(entry => entry.State).ToList();
+        }
+
+        /// <summary>지금 수락할 수 있는 퀘스트인지(받는 곳은 상관없다).</summary>
+        public static bool CanOffer(QuestData quest, int level, IReadOnlyDictionary<string, IReadOnlyList<int>> active,
+            ICollection<string> completed)
+        {
+            return !active.ContainsKey(quest.questId) && !completed.Contains(quest.questId) && level >= quest.requiredLevel
+                && quest.prerequisiteQuestIds.All(completed.Contains);
         }
 
         /// <summary>이 NPC 머리 위에 띄울 표시. 보고할 것 > 수락할 것 > 말을 걸 것 > 진행 중 순서로 하나만 고른다.</summary>

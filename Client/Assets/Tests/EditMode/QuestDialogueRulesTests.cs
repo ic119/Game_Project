@@ -77,6 +77,20 @@ namespace Incheol.Tests
         }
 
         [Test]
+        public void CanOffer_excludes_taken_completed_and_locked()
+        {
+            var none = new Dictionary<string, IReadOnlyList<int>>();
+            var hunting = new Dictionary<string, IReadOnlyList<int>> { ["hunt"] = new[] { 0, 0 } };
+
+            Assert.IsTrue(QuestDialogueRules.CanOffer(Hunt, 1, none, Array.Empty<string>()));
+            Assert.IsFalse(QuestDialogueRules.CanOffer(Hunt, 1, hunting, Array.Empty<string>()));
+            Assert.IsFalse(QuestDialogueRules.CanOffer(Hunt, 1, none, new[] { "hunt" }));
+            Assert.IsFalse(QuestDialogueRules.CanOffer(Visit, 2, none, Array.Empty<string>()));
+            Assert.IsFalse(QuestDialogueRules.CanOffer(Visit, 1, none, new[] { "hunt" }));
+            Assert.IsTrue(QuestDialogueRules.CanOffer(Visit, 2, none, new[] { "hunt" }));
+        }
+
+        [Test]
         public void Talking_to_the_target_counts_for_its_own_turn_in()
         {
             CollectionAssert.AreEqual(new[] { ("visit", QuestNpcState.TurnIn) },

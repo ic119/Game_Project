@@ -14,6 +14,9 @@ namespace Incheol.Models.SO
         [Tooltip("화면 오른쪽의 진행 중 퀘스트 목록 프리팹")]
         public UI_QuestTrackerView trackerViewPrefab;
 
+        [Tooltip("Q키 퀘스트 창 프리팹")]
+        public UI_QuestJournalView journalViewPrefab;
+
         public List<QuestData> quests = new();
     }
 }

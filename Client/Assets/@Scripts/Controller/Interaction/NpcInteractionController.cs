@@ -98,6 +98,7 @@ namespace Incheol.Controller.Interaction
                 return;
             }
 
+            quests?.CloseJournal();
             List<DialogueChoice> questChoices = quests?.Talk(data.npcType, OpenQuest, prompt.Show);
             if (lines.Count == 0 && questChoices != null && questChoices.Count > 0)
             {

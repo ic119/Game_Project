@@ -34,6 +34,7 @@ namespace Incheol.Presenter.Scene
         private MonsterDatabaseSO monsters;
         private NpcDatabaseSO npcs;
         private UI_QuestTrackerView tracker;
+        private UI_QuestJournalView journal;
         private float nextRefreshTime;
 
         public QuestPresenter(MonoBehaviour owner, LocalInventory inventory, Func<PlayerCharacterModel> playerProvider,
@@ -47,6 +48,15 @@ namespace Incheol.Presenter.Scene
             AddressableDatabaseLoader.Load<MonoBehaviour, QuestDatabaseSO>(owner, QuestDatabaseAddress, loaded =>
             {
                 quests = loaded;
+                if (loaded.journalViewPrefab != null)
+                {
+                    journal = UnityEngine.Object.Instantiate(loaded.journalViewPrefab, owner.transform);
+                }
+                else
+                {
+                    DebugLogManager.GenerateErrorMessage<GameSceneManager>("QuestDatabaseSO에 퀘스트 창 프리팹이 없습니다.");
+                }
+
                 if (loaded.trackerViewPrefab != null)
                 {
                     tracker = UnityEngine.Object.Instantiate(loaded.trackerViewPrefab, owner.transform);
@@ -74,6 +84,32 @@ namespace Incheol.Presenter.Scene
 
         /// <summary>대화 목표의 NPC 이름을 쓰기 위해 NpcSpawner가 넘겨 준다.</summary>
         public void AttachNpcs(NpcDatabaseSO database) => npcs = database;
+
+        /// <summary>Q키: 퀘스트 창을 열고 닫는다.</summary>
+        public void ToggleJournal()
+        {
+            if (journal == null)
+            {
+                return;
+            }
+
+            if (journal.IsVisible)
+            {
+                journal.Hide();
+                return;
+            }
+
+            journal.Show();
+            nextRefreshTime = 0f; // 다음 Tick에서 바로 채운다.
+        }
+
+        public void CloseJournal()
+        {
+            if (journal != null)
+            {
+                journal.Hide();
+            }
+        }
 
         /// <summary>
         /// 진행 목록과 NPC 머리 위 표시를 갱신한다. 진행/인벤토리/레벨/맵이 각각 바뀌므로 일정 간격으로 다시 계산한다.
@@ -108,6 +144,15 @@ namespace Incheol.Presenter.Scene
             if (tracker != null)
             {
                 tracker.SetText(BuildTrackerText(active));
+            }
+
+            if (journal != null && journal.IsVisible)
+            {
+                journal.SetEntries(
+                    quests.quests.Where(quest => active.ContainsKey(quest.questId))
+                        .Select(quest => ActiveEntry(quest, active[quest.questId])).ToList(),
+                    quests.quests.Where(quest => QuestDialogueRules.CanOffer(quest, player.Level, active, log.Completed))
+                        .Select(AvailableEntry).ToList());
             }
         }
 
@@ -190,13 +235,35 @@ namespace Incheol.Presenter.Scene
 
             var lines = new List<string>(source);
             string objectives = string.Join(", ", quest.objectives.Select((objective, i) => Describe(objective, state, progress, i)));
+            lines.Add($"목표 : {objectives}\n보상 : {DescribeRewards(quest)}");
+            return lines;
+        }
+
+        private static string DescribeRewards(QuestData quest)
+        {
             var rewards = new List<string>();
             if (quest.rewards.gold > 0) rewards.Add($"골드 {quest.rewards.gold}");
             if (quest.rewards.exp > 0) rewards.Add($"경험치 {quest.rewards.exp}");
             rewards.AddRange(quest.rewards.items.Select(item => $"{ItemName(item.itemId)} {item.count}개"));
+            return rewards.Count > 0 ? string.Join(", ", rewards) : "없음";
+        }
 
-            lines.Add($"목표 : {objectives}\n보상 : {(rewards.Count > 0 ? string.Join(", ", rewards) : "없음")}");
-            return lines;
+        private QuestJournalEntry ActiveEntry(QuestData quest, IReadOnlyList<int> progress)
+        {
+            bool ready = QuestDialogueRules.IsReady(quest, NpcType.None, progress, OwnedCount);
+            string status = ready
+                ? $"<color=#8CE68C>{NpcName(quest.turnInNpc)}에게 보고하세요.</color>"
+                : $"보고할 곳 : {NpcName(quest.turnInNpc)}";
+            return new QuestJournalEntry(quest.questId, quest.title, BuildDetail(quest, QuestNpcState.InProgress, progress, status));
+        }
+
+        private QuestJournalEntry AvailableEntry(QuestData quest) => new(quest.questId, quest.title,
+            BuildDetail(quest, QuestNpcState.Offer, null, $"{NpcName(quest.giverNpc)}에게 말을 걸어 수락하세요."));
+
+        private string BuildDetail(QuestData quest, QuestNpcState state, IReadOnlyList<int> progress, string status)
+        {
+            string objectives = string.Join("\n", quest.objectives.Select((objective, i) => $"  {Describe(objective, state, progress, i)}"));
+            return $"<size=130%><color=#FFD24A>{quest.title}</color></size>\n{status}\n\n목표\n{objectives}\n\n보상\n  {DescribeRewards(quest)}";
         }
 
         private IReadOnlyList<DialogueChoice> BuildButtons(QuestData quest, QuestNpcState state, Action closed)
