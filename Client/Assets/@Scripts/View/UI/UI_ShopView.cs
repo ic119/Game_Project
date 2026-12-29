@@ -28,9 +28,9 @@ namespace Incheol.View.UI
     /// </summary>
     public class UI_ShopView : MonoBehaviour
     {
-        private static readonly Color RowColor = new Color(1f, 1f, 1f, 0.06f);
-        private static readonly Color SelectedRowColor = new Color(1f, 0.85f, 0.3f, 0.3f);
-        private static readonly Color NormalMessageColor = new Color(0.6f, 0.9f, 1f, 1f);
+        private static readonly Color RowColor = new Color(0.18f, 0.24f, 0.35f, 0.95f);
+        private static readonly Color SelectedRowColor = new Color(0.12f, 0.38f, 0.62f, 0.95f);
+        private static readonly Color NormalMessageColor = new Color(0.35f, 0.85f, 1f, 1f);
         private static readonly Color WarningMessageColor = new Color(1f, 0.45f, 0.4f, 1f);
 
         [Tooltip("켜고 끌 시각 요소의 루트. 이 컴포넌트가 붙은 오브젝트와 달라야 한다.")]
