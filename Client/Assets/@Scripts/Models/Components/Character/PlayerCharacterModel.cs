@@ -11,8 +11,7 @@ public class PlayerCharacterModel : MonoBehaviour
     [SerializeField] private UI_NameLabel nameLabel;
 
     [Header("무기")]
-    [Tooltip("현재 장착된 무기 타입(전투 로직/공격 이펙트 조회 기준). 실제로 어떤 메시가 보이는지는 " +
-        "EquipmentController가 equipVisualName을 기준으로 독립적으로 처리한다.")]
+    [Tooltip("현재 장착된 무기 타입(전투 로직/공격 이펙트 조회 기준). 실제로 어떤 메시가 보이는지는 EquipmentController가 equipVisualName을 기준으로 독립적으로 처리한다.")]
     [SerializeField] private WeaponType currentWeaponType = WeaponType.OneHanded;
 
     [Tooltip("인벤토리 연동 전, 기본으로 장착할 무기 메시 오브젝트 이름(rightArmEqiupment 하위, 기본 OHS01_Stick).")]
@@ -115,7 +114,6 @@ public class PlayerCharacterModel : MonoBehaviour
         combatStatComponent = GetComponent<CombatStatComponent>();
         equipmentController = GetComponent<EquipmentController>();
 
-        // 마나 컴포넌트는 나중에 추가됐다. 캐릭터 프리팹에 아직 붙어 있지 않아도 동작하도록 없으면 만든다.
         manaComponent = GetComponent<ManaComponent>();
         if (manaComponent == null)
         {
@@ -144,8 +142,6 @@ public class PlayerCharacterModel : MonoBehaviour
 
     private void OnEnable()
     {
-        // 로컬/원격 플레이어 모두 서버가 알린 피격(ApplyServerHp wasHit=true)이 HealthComponent.OnDamaged로 오므로
-        // 여기 한 곳에서 피격 모션을 재생하면 다른 플레이어 화면에서도 똑같이 보인다.
         if (healthComponent != null)
         {
             healthComponent.OnDamaged += PlayHitReaction;
@@ -355,14 +351,9 @@ public class PlayerCharacterModel : MonoBehaviour
         }
     }
 
-    // BasicCharacterStance(Base Layer)의 Die 상태에는 들어오고 나가는 전이가 없어서, 파라미터 대신 상태를 직접
-    // 재생한다 - 한 번 Die로 들어가면 IsIdle/IsMove 값과 상관없이 부활 때 Idle을 다시 재생할 때까지 쓰러져 있다.
     private static readonly int DieStateHash = Animator.StringToHash("Die");
     private static readonly int IdleStateHash = Animator.StringToHash("Idle");
 
-    // 사망 직전에 진행 중이던 공격/대쉬 모션을 걷어낸다. Attack Layer는 weight가 1로 남으면 Die 위에 덮어 그려지고,
-    // Base Layer의 AnyState -> Dash(IsDash) 전이는 IsDash가 켜진 채면 Die 재생 직후 다시 Dash로 끌고 간다.
-    // 사망하면 PlayerAttackController/PlayerMoveController가 꺼져 스스로 정리하지 못하므로 여기서 대신 정리한다.
     private const string AttackLayerName = "Attack Layer";
     private static readonly int ComboIndexHash = Animator.StringToHash("ComboIndex");
     private static readonly int IsDashHash = Animator.StringToHash("IsDash");
